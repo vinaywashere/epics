@@ -40,7 +40,7 @@ else{let width=Math.max(innerWidth*1.3,innerHeight*180/fov*2);cv.style.backgroun
 }
 function stopTour(){spin=false;cancelAnimationFrame(frame);$('spin').textContent='Auto tour'}
 function turn(){if(spin){stopTour();return}spin=true;$('spin').textContent='Pause';let last=performance.now();function tick(t){angle+=Math.min(50,t-last)*.00013;last=t;drawSphere();if(spin)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
-function aim(n){stopTour();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*Math.PI*2;let start=angle,delta=Math.atan2(Math.sin(end-start),Math.cos(end-start)),t0=performance.now(),old=tilt,zoom0=fov
+function aim(n){if(cinema.active){cinema.focus(n);$("caption").textContent=n?n+" · "+cast[n]:"Drag to orbit";return}stopTour();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*Math.PI*2;let start=angle,delta=Math.atan2(Math.sin(end-start),Math.cos(end-start)),t0=performance.now(),old=tilt,zoom0=fov
 $('caption').textContent=n?n+' · '+cast[n]:'Drag to look around · Scroll or pinch to zoom'
 let target=n?63:84
 function step(t){let v=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((t-t0)/600,0,1);let k=v*v*(3-2*v);angle=start+delta*k;tilt=old*(1-k);fov=zoom0+(target-zoom0)*k;drawSphere();if(v<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
@@ -54,10 +54,10 @@ src=new Image();src.onload=()=>{if(id!==serial)return
 if(render){let c=document.createElement('canvas');c.width=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));c.height=c.width/2;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);if(gl.getError())render=null}
 if(!render){cv.style.backgroundImage='url('+src.src+')';cv.style.backgroundRepeat='repeat-x';if(gl)cv.width=0}
 ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent='Drag to look around · Pick a name to find them';cv.focus()}
-src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png'
+src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png';cinema.change()
 }
-vr.onclose=()=>{stopTour();serial++;ready=false}
-function zoomView(x){stopTour();fov+=x;drawSphere()}
+vr.onclose=()=>{cinema.clear();stopTour();serial++;ready=false}
+function zoomView(x){if(cinema.active)return cinema.zoom(x);stopTour();fov+=x;drawSphere()}
 const fingers=new Map()
 function gap(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 cv.onpointerdown=e=>{stopTour();cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)}

@@ -13,3 +13,17 @@
 #vtitle{font:28px Georgia}#caption{font-size:16px;max-width:680px;line-height:1.4}
 #vr #faces button{border-color:#ffd99988;color:#ffe1a9;background:#0a1e20df}
 @media(max-width:700px),(max-height:540px){#vt,#vb{padding:10px;gap:7px}#vr button{padding:9px;font-size:13px}#vr #exit{top:5px;right:6px;padding:6px 11px}#locations{margin-top:5px}#vtitle{font-size:21px}#caption{font-size:14px}#enter{left:8px;top:8px;padding:9px 12px}}
+#stage{display:none;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#vr.theatre #stage{display:block;background:linear-gradient(#041a25aa,#0c191988,#070e18dd)}
+#vr.theatre #sphere{filter:blur(7px) brightness(.68)}
+#vr.theatre #spin,#vr [hidden]{display:none!important}
+#vr #actions button:first-child{background:#ffe1a5;color:#20150b}
+#vr #sounds button{padding:5px 11px;font-size:13px}
+#vr #sounds button[aria-pressed=false]{text-decoration:line-through}
+#vt{gap:7px;padding:12px}#vb{gap:8px;padding:12px}
+#vr .rail{max-width:calc(100vw - 28px)}
+#vr #caption{background:#07171abd;border-radius:8px;padding:6px 12px}
+@media(max-height:560px){#vt,#vb{gap:3px;padding:4px}#vr #vtitle{display:none}#vr #locations{margin:0}#vr #locations button,#vr #actions button,#vr #faces button,#vr #vb button{padding:5px 9px}#vr #sounds{position:absolute;left:5px;top:40px;flex-direction:column}#vr #caption{padding:3px}#vr #exit{top:2px}#vr #faces{display:none}}
+
+@media(min-width:960px) and (min-height:561px){#vr #sounds{position:absolute;left:16px;top:15px;flex-direction:column;align-items:start}#vr #actions{gap:6px}#vr #actions button{padding:7px 13px}}
+#vr .rail button{flex-shrink:0}
