@@ -1,0 +1,69 @@
+const tours=[
+['Ayodhya','The coronation',19,300,{Rama:286,Sita:317,Hanuman:375,Vasishta:217,Lakshmana:403,Bharata:433,Shatrughna:456,Kausalya:128,Kaikeyi:151,Sumitra:172}],
+['Panchavati','The golden deer',7,268,{Sita:297,Rama:257,Lakshmana:214,Maricha:527}],
+['Kishkindha','A pact by fire',10,284,{Rama:242,Sugriva:320,Hanuman:387,Lakshmana:183}],
+['Lanka','The ring in the grove',12,300,{Sita:254,Hanuman:347,Trijata:63}]]
+const vr=$('vr'),cv=$('sphere'),gl=cv.getContext('webgl',{antialias:false,alpha:false})
+let scene=0,angle=0,tilt=0,fov=82,serial=0,src,render,frame,spin=false,ready=false
+function setup(){
+if(!gl)return
+let pr=gl.createProgram()
+function add(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)}
+add(gl.VERTEX_SHADER,'attribute vec2 p; varying vec2 v; void main(){v=p;gl_Position=vec4(p,0.,1.);}')
+add(gl.FRAGMENT_SHADER,`precision highp float;
+varying vec2 v;uniform sampler2D tex;uniform vec4 cam;
+void main(){
+vec3 d=normalize(vec3(v.x*cam.x*cam.y,v.y*cam.y,1.));
+float y=d.y*cos(cam.z)+d.z*sin(cam.z);
+float z=d.z*cos(cam.z)-d.y*sin(cam.z);
+float u=fract(.5+(atan(d.x,z)+cam.w)/6.2831853);
+float t=.5-asin(clamp(y,-1.,1.))/3.14159265;
+float edge=min(u,1.-u);
+vec3 c=texture2D(tex,vec2(u,t)).rgb;
+if(edge<.018)c=mix(c,texture2D(tex,vec2(1.-u,t)).rgb,.5*(1.-smoothstep(0.,.018,edge)));
+gl_FragColor=vec4(c,1.);
+}`)
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr)
+let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
+let pos=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0)
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+let cam=gl.getUniformLocation(pr,'cam')
+render=()=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(cam,cv.width/cv.height,Math.tan(fov*Math.PI/360),tilt,angle);gl.drawArrays(gl.TRIANGLES,0,3)}
+}
+try{setup()}catch(e){console.warn(e)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+function draw(){
+if(!ready||!vr.open)return
+tilt=clamp(tilt,-1.48,1.48);fov=clamp(fov,36,106);angle%=Math.PI*2
+if(render){let scale=Math.min(devicePixelRatio||1,4096/innerWidth,4096/innerHeight);let w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render()}
+else{let width=Math.max(innerWidth*1.3,innerHeight*180/fov*2);cv.style.backgroundSize=width+'px auto';cv.style.backgroundPosition=(innerWidth/2-width*(.5+angle/6.283))+'px '+(innerHeight/2-width/4+clamp(tilt*width/6.283,innerHeight/2-width/4,width/4-innerHeight/2))+'px'}
+}
+function stop(){spin=false;cancelAnimationFrame(frame);$('spin').textContent='Auto tour'}
+function turn(){if(spin){stop();return}spin=true;$('spin').textContent='Pause';let last=performance.now();function tick(t){angle+=Math.min(50,t-last)*.00013;last=t;draw();if(spin)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+function aim(n){stop();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*Math.PI*2;let start=angle,delta=Math.atan2(Math.sin(end-start),Math.cos(end-start)),t0=performance.now(),old=tilt,zoom0=fov
+$('caption').textContent=n?n+' · '+cast[n]:'Drag to look around · Scroll or pinch to zoom'
+let target=n?63:84
+function step(t){let v=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((t-t0)/600,0,1);let k=v*v*(3-2*v);angle=start+delta*k;tilt=old*(1-k);fov=zoom0+(target-zoom0)*k;draw();if(v<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
+function visit(i){
+stop();scene=i;let a=tours[i],id=++serial;ready=false;cv.style.opacity=0
+if(!vr.open)vr.showModal()
+$('vtitle').textContent=a[1];$('locations').innerHTML=tours.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="visit('+j+')">'+name+'</button>').join('')
+$('faces').innerHTML=Object.keys(a[4]).map(n=>'<button onclick="aim(this.textContent)">'+n+'</button>').join('')
+$('caption').textContent='Opening '+a[0]+'…';angle=(a[3]/600-.5)*Math.PI*2;tilt=0;fov=84
+src=new Image();src.onload=()=>{if(id!==serial)return
+if(render){let c=document.createElement('canvas');c.width=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));c.height=c.width/2;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);if(gl.getError())render=null}
+if(!render){cv.style.backgroundImage='url('+src.src+')';cv.style.backgroundRepeat='repeat-x';if(gl)cv.width=0}
+ready=true;draw();cv.style.opacity=1;$('caption').textContent='Drag to look around · Pick a name to find them';cv.focus()}
+src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png'
+}
+vr.onclose=()=>{stop();serial++;ready=false}
+function zoomView(x){stop();fov+=x;draw()}
+const fingers=new Map()
+function gap(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)}
+cv.onlostpointercapture=e=>fingers.delete(e.pointerId)
+cv.onpointermove=e=>{let p=fingers.get(e.pointerId);if(!p)return;let d=fingers.size===2?gap():0;fingers.set(e.pointerId,e);if(d)fov*=d/Math.max(1,gap());else{let k=fov*Math.PI/180/innerHeight;angle-=(e.x-p.x)*k;tilt+=(e.y-p.y)*k}draw()}
+cv.onwheel=e=>{e.preventDefault();zoomView(Math.sign(e.deltaY)*4)}
+vr.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();stop();if(e.key==='Home')return aim();angle+=.08*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.08*((e.key==='ArrowUp')-(e.key==='ArrowDown'));zoomView(4*((e.key==='-')-(e.key==='+')))}
+window.addEventListener('resize',draw)
+function enter(){let j=tours.findIndex(t=>D[t[2]][0]===D[idx][0]);visit(j<0?0:j)}
