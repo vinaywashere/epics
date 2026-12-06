@@ -32,20 +32,20 @@ render=()=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(cam,cv.width/cv.hei
 }
 try{setup()}catch(e){console.warn(e)}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
-function draw(){
+function drawSphere(){
 if(!ready||!vr.open)return
 tilt=clamp(tilt,-1.48,1.48);fov=clamp(fov,36,106);angle%=Math.PI*2
 if(render){let scale=Math.min(devicePixelRatio||1,4096/innerWidth,4096/innerHeight);let w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}render()}
 else{let width=Math.max(innerWidth*1.3,innerHeight*180/fov*2);cv.style.backgroundSize=width+'px auto';cv.style.backgroundPosition=(innerWidth/2-width*(.5+angle/6.283))+'px '+(innerHeight/2-width/4+clamp(tilt*width/6.283,innerHeight/2-width/4,width/4-innerHeight/2))+'px'}
 }
-function stop(){spin=false;cancelAnimationFrame(frame);$('spin').textContent='Auto tour'}
-function turn(){if(spin){stop();return}spin=true;$('spin').textContent='Pause';let last=performance.now();function tick(t){angle+=Math.min(50,t-last)*.00013;last=t;draw();if(spin)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
-function aim(n){stop();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*Math.PI*2;let start=angle,delta=Math.atan2(Math.sin(end-start),Math.cos(end-start)),t0=performance.now(),old=tilt,zoom0=fov
+function stopTour(){spin=false;cancelAnimationFrame(frame);$('spin').textContent='Auto tour'}
+function turn(){if(spin){stopTour();return}spin=true;$('spin').textContent='Pause';let last=performance.now();function tick(t){angle+=Math.min(50,t-last)*.00013;last=t;drawSphere();if(spin)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+function aim(n){stopTour();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*Math.PI*2;let start=angle,delta=Math.atan2(Math.sin(end-start),Math.cos(end-start)),t0=performance.now(),old=tilt,zoom0=fov
 $('caption').textContent=n?n+' · '+cast[n]:'Drag to look around · Scroll or pinch to zoom'
 let target=n?63:84
-function step(t){let v=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((t-t0)/600,0,1);let k=v*v*(3-2*v);angle=start+delta*k;tilt=old*(1-k);fov=zoom0+(target-zoom0)*k;draw();if(v<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
+function step(t){let v=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((t-t0)/600,0,1);let k=v*v*(3-2*v);angle=start+delta*k;tilt=old*(1-k);fov=zoom0+(target-zoom0)*k;drawSphere();if(v<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
 function visit(i){
-stop();scene=i;let a=tours[i],id=++serial;ready=false;cv.style.opacity=0
+stopTour();scene=i;let a=tours[i],id=++serial;ready=false;cv.style.opacity=0
 if(!vr.open)vr.showModal()
 $('vtitle').textContent=a[1];$('locations').innerHTML=tours.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="visit('+j+')">'+name+'</button>').join('')
 $('faces').innerHTML=Object.keys(a[4]).map(n=>'<button onclick="aim(this.textContent)">'+n+'</button>').join('')
@@ -53,17 +53,18 @@ $('caption').textContent='Opening '+a[0]+'…';angle=(a[3]/600-.5)*Math.PI*2;til
 src=new Image();src.onload=()=>{if(id!==serial)return
 if(render){let c=document.createElement('canvas');c.width=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));c.height=c.width/2;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);if(gl.getError())render=null}
 if(!render){cv.style.backgroundImage='url('+src.src+')';cv.style.backgroundRepeat='repeat-x';if(gl)cv.width=0}
-ready=true;draw();cv.style.opacity=1;$('caption').textContent='Drag to look around · Pick a name to find them';cv.focus()}
+ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent='Drag to look around · Pick a name to find them';cv.focus()}
 src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png'
 }
-vr.onclose=()=>{stop();serial++;ready=false}
-function zoomView(x){stop();fov+=x;draw()}
+vr.onclose=()=>{stopTour();serial++;ready=false}
+function zoomView(x){stopTour();fov+=x;drawSphere()}
 const fingers=new Map()
 function gap(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
-cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)}
+cv.onpointerdown=e=>{stopTour();cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)}
 cv.onlostpointercapture=e=>fingers.delete(e.pointerId)
-cv.onpointermove=e=>{let p=fingers.get(e.pointerId);if(!p)return;let d=fingers.size===2?gap():0;fingers.set(e.pointerId,e);if(d)fov*=d/Math.max(1,gap());else{let k=fov*Math.PI/180/innerHeight;angle-=(e.x-p.x)*k;tilt+=(e.y-p.y)*k}draw()}
+cv.onpointermove=e=>{let p=fingers.get(e.pointerId);if(!p)return;let d=fingers.size===2?gap():0;fingers.set(e.pointerId,e);if(d)fov*=d/Math.max(1,gap());else{let k=fov*Math.PI/180/innerHeight;angle-=(e.x-p.x)*k;tilt+=(e.y-p.y)*k}drawSphere()}
 cv.onwheel=e=>{e.preventDefault();zoomView(Math.sign(e.deltaY)*4)}
-vr.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();stop();if(e.key==='Home')return aim();angle+=.08*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.08*((e.key==='ArrowUp')-(e.key==='ArrowDown'));zoomView(4*((e.key==='-')-(e.key==='+')))}
-window.addEventListener('resize',draw)
+vr.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();stopTour();if(e.key==='Home')return aim();angle+=.08*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.08*((e.key==='ArrowUp')-(e.key==='ArrowDown'));zoomView(4*((e.key==='-')-(e.key==='+')))}
+window.addEventListener('resize',drawSphere)
 function enter(){let j=tours.findIndex(t=>D[t[2]][0]===D[idx][0]);visit(j<0?0:j)}
+
