@@ -1,4 +1,213 @@
-const placeOrder=[0,5,8,10,1,2,3,4,6,7,9,11];const tours=placeOrder.map((p,j)=>[P[p][0],P[p][0],D.findIndex(r=>r[0]===p),[300,268,284,300][j]||300,{}]);
+const tours=[
+  [
+    "Ayodhya · The exile",
+    "Ayodhya · The exile",
+    1,
+    300,
+    {},
+    "v0.png"
+  ],
+  [
+    "Shringaverapura · Across the Ganga",
+    "Shringaverapura · Across the Ganga",
+    2,
+    300,
+    {},
+    "v4.png"
+  ],
+  [
+    "Prayaga · The confluence",
+    "Prayaga · The confluence",
+    3,
+    300,
+    {},
+    "v5.png"
+  ],
+  [
+    "Chitrakuta · Bharata’s plea",
+    "Chitrakuta · Bharata’s plea",
+    4,
+    300,
+    {},
+    "v6.png"
+  ],
+  [
+    "Dandaka · The forest years",
+    "Dandaka · The forest years",
+    5,
+    300,
+    {},
+    "v7.png"
+  ],
+  [
+    "Panchavati · Shurpanakha",
+    "Panchavati · Shurpanakha",
+    6,
+    300,
+    {},
+    "v1.png"
+  ],
+  [
+    "Lanka · Shurpanakha before Ravana",
+    "Lanka · Shurpanakha before Ravana",
+    7,
+    300,
+    {},
+    "court.webp",
+    "Shurpanakha brings news of Janasthana to her brother. In his golden court, Ravana resolves to seize Sita."
+  ],
+  [
+    "Panchavati · The golden deer",
+    "Panchavati · The golden deer",
+    7,
+    300,
+    {},
+    "v1.png"
+  ],
+  [
+    "Janasthana · Jatayu’s last stand",
+    "Janasthana · Jatayu’s last stand",
+    8,
+    300,
+    {},
+    "v8.png"
+  ],
+  [
+    "Pampa · Shabari’s welcome",
+    "Pampa · Shabari’s welcome",
+    9,
+    300,
+    {},
+    "v9.png"
+  ],
+  [
+    "Kishkindha · The alliance",
+    "Kishkindha · The alliance",
+    10,
+    300,
+    {},
+    "v2.png"
+  ],
+  [
+    "Southern shore · Hanuman’s leap",
+    "Southern shore · Hanuman’s leap",
+    11,
+    300,
+    {},
+    "v10.png"
+  ],
+  [
+    "Lanka · The island kingdom",
+    "Lanka · The island kingdom",
+    12,
+    300,
+    {},
+    "v3.png",
+    "Hanuman crosses the sea alone. Beyond Lanka’s walls, he searches the royal city for Sita."
+  ],
+  [
+    "Ashoka Vatika · Rama’s ring",
+    "Ashoka Vatika · Rama’s ring",
+    12,
+    300,
+    {},
+    "grove.webp"
+  ],
+  [
+    "Lanka · The war council",
+    "Lanka · The war council",
+    13,
+    300,
+    {},
+    "council.webp",
+    "Vibhishana begs his brother to return Sita. Ravana spurns him. Vibhishana leaves the court and seeks refuge with Rama."
+  ],
+  [
+    "Southern shore · The bridge to Lanka",
+    "Southern shore · The bridge to Lanka",
+    13,
+    300,
+    {},
+    "v10.png"
+  ],
+  [
+    "Lanka · Kumbhakarna wakes",
+    "Lanka · Kumbhakarna wakes",
+    14,
+    300,
+    {},
+    "giant.webp",
+    "Drums shake the sleeping giant awake. Kumbhakarna rebukes his brother’s folly, then marches out to fight for him. Rama brings him down."
+  ],
+  [
+    "Nikumbhila · Indrajit’s last battle",
+    "Nikumbhila · Indrajit’s last battle",
+    14,
+    300,
+    {},
+    "prince.webp",
+    "Ravana’s son Indrajit draws on ritual and illusion in war. Guided by Vibhishana, Lakshmana confronts the prince near Nikumbhila and defeats him."
+  ],
+  [
+    "Lanka · The final duel",
+    "Lanka · The final duel",
+    15,
+    300,
+    {},
+    "duel.webp",
+    "Outside Lanka’s gates, Rama and Ravana face each other in chariots. Rama’s final arrow brings down the king."
+  ],
+  [
+    "Lanka · Mandodari’s lament",
+    "Lanka · Mandodari’s lament",
+    15,
+    300,
+    {},
+    "lament.webp",
+    "Mandodari mourns her husband on the battlefield. The queen’s lament gives Lanka a voice in the terrible cost of Ravana’s choices."
+  ],
+  [
+    "Pushpaka · Departure from Lanka",
+    "Pushpaka · Departure from Lanka",
+    16,
+    300,
+    {},
+    "flight.webp",
+    "With Vibhishana crowned in Lanka, Rama and Sita board the Pushpaka. The bridge they crossed in war lies below them on the flight home."
+  ],
+  [
+    "Kishkindha · Friends join the return",
+    "Kishkindha · Friends join the return",
+    16,
+    300,
+    {},
+    "v2.png"
+  ],
+  [
+    "Prayaga · The homeward stop",
+    "Prayaga · The homeward stop",
+    17,
+    300,
+    {},
+    "v5.png"
+  ],
+  [
+    "Nandigrama · Bharata’s reunion",
+    "Nandigrama · Bharata’s reunion",
+    18,
+    300,
+    {},
+    "v11.png"
+  ],
+  [
+    "Ayodhya · The coronation",
+    "Ayodhya · The coronation",
+    19,
+    300,
+    {},
+    "crown.webp"
+  ]
+];
 const vr=$('vr'),cv=$('sphere'),gl=cv.getContext('webgl',{antialias:false,alpha:false})
 let scene=0,angle=0,tilt=0,fov=82,serial=0,src,render,frame,spin=false,ready=false
 function setup(){
@@ -40,17 +249,18 @@ function aim(n){stopTour();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*
 $('caption').textContent=n?n+' · '+cast[n]:'Drag to look around · Scroll or pinch to zoom'
 let target=n?63:84
 function step(t){let v=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((t-t0)/600,0,1);let k=v*v*(3-2*v);angle=start+delta*k;tilt=old*(1-k);fov=zoom0+(target-zoom0)*k;drawSphere();if(v<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
-function visit(i){if(D[idx][0]!==placeOrder[i])go(tours[i][2]);
+function visit(i){go(tours[i][2]);
 stopTour();scene=i;let a=tours[i],id=++serial;ready=false;cv.style.opacity=0
 if(!vr.open)vr.showModal()
 $('vtitle').textContent=a[1];$('locations').innerHTML=tours.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="visit('+j+')">'+name+'</button>').join('')
-placeButtons(i)
+$('locations').children[i].scrollIntoView({block:'nearest',inline:'nearest'})
+$('faces').innerHTML=(i?'<button onclick="visit('+(i-1)+')">Previous view</button>':'')+(i+1<tours.length?'<button onclick="visit('+(i+1)+')">Next view</button>':'')
 $('caption').textContent='Opening '+a[0]+'…';angle=(a[3]/600-.5)*Math.PI*2;tilt=0;fov=84
 src=new Image();src.onload=()=>{if(id!==serial)return
 if(render){let c=document.createElement('canvas');c.width=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));c.height=c.width/2;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);if(gl.getError())render=null}
 if(!render){cv.style.backgroundImage='url('+src.src+')';cv.style.backgroundRepeat='repeat-x';if(gl)cv.width=0}
-ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent=D[idx][4];cv.focus()}
-src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png';
+ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent=a[6] || D[idx][4];cv.focus()}
+src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src=a[5];
 }
 vr.onclose=()=>{stopTour();serial++;ready=false}
 function zoomView(x){stopTour();fov+=x;drawSphere()}
@@ -62,5 +272,5 @@ cv.onpointermove=e=>{let p=fingers.get(e.pointerId);if(!p)return;let d=fingers.s
 cv.onwheel=e=>{e.preventDefault();zoomView(Math.sign(e.deltaY)*4)}
 vr.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();stopTour();if(e.key==='Home')return aim();angle+=.08*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.08*((e.key==='ArrowUp')-(e.key==='ArrowDown'));zoomView(4*((e.key==='-')-(e.key==='+')))}
 window.addEventListener('resize',drawSphere)
-function enter(){let j=tours.findIndex(t=>D[t[2]][0]===D[idx][0]);visit(j<0?0:j)}
+function enter(){let j=tours.findIndex(t=>t[2]===idx);visit(j<0?0:j)}
 
