@@ -1,9 +1,5 @@
-const reading=new Audio()
-function stopNote(){reading.pause();$('listen').textContent=$('playFilm').textContent='▷ Listen to note'}
-function listenNote(){if(!reading.paused){stopNote();return}let file='note'+idx+'.wav';if(reading.getAttribute('src')!==file)reading.src=file;reading.play().then(()=>{$('listen').textContent=$('playFilm').textContent='Pause reading'}).catch(()=>{stopNote();$('listen').textContent='Retry audio'})}
-reading.onended=stopNote
 function episodes(p){return D.map((r,j)=>r[0]===p?j:-1).filter(j=>j>=0)}
-function refreshPlace(i){stopNote();reading.removeAttribute('src');let ids=episodes(D[i][0]);$('chapters').innerHTML=ids.length>1?'<small>At this place</small>'+ids.map(j=>'<button onclick="go('+j+')">'+(i===j?'◆ ':'◇ ')+D[j][3]+'</button>').join(''):''}
+function refreshPlace(i){let ids=episodes(D[i][0]);$('chapters').innerHTML=ids.length>1?'<small>At this place</small>'+ids.map(j=>'<button onclick="go('+j+')">'+(i===j?'◆ ':'◇ ')+D[j][3]+'</button>').join(''):''}
 function atPlace(p){const ids=episodes(p);if(ids.length===1){go(ids[0]);return}show(P[p][0],ids.map(j=>'<button onclick="go('+j+')"><small>'+D[j][2]+'</small><br>'+D[j][3]+'</button>').join(''))}
 function placeButtons(i){let ids=episodes(placeOrder[i]);$('faces').innerHTML=ids.map(j=>'<button class="'+(j===idx?'selected':'')+'" onclick="chooseEpisode('+j+')">'+D[j][3]+'</button>').join('')}
 function chooseEpisode(j){go(j);placeButtons(scene);$('caption').textContent=D[j][4]}

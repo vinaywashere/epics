@@ -1,5 +1,5 @@
-#listen,#feature{border-radius:24px;font-weight:600;font-size:15px;letter-spacing:.2px}
-#listen{background:linear-gradient(120deg,#fbd998,#e7b461);color:#142925;padding:12px 22px;flex:none}
+#feature{border-radius:24px;font-weight:600;font-size:15px;letter-spacing:.2px}
+
 #feature{position:absolute;z-index:4;right:18px;top:18px;border:1px solid #f3c681;background:linear-gradient(90deg,#250f0d 15%,#481609c9),url(ravana.png) center 30%/cover;box-shadow:0 4px 20px #210b0760;padding:12px 18px;color:#ffdda0}
 #feature b{margin-right:6px}
 #painting{width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#061615;border:none;border-radius:0;padding:0;color:#fff4d6;isolation:isolate}
@@ -26,7 +26,7 @@
 #modal .sceneChoice{display:flex;align-items:center;gap:14px;padding:10px;font:18px Georgia}
 .sceneChoice .art{width:96px;flex:none}
 .sceneChoice small{display:block;font:12px Arial;letter-spacing:1px;margin-bottom:5px}
-@media(max-width:760px){#feature{top:8px;right:8px;font-size:13px;padding:9px}#enter{font-size:13px}#listen{grid-row:4}#painting #panel,#painting.duel #panel{top:43%;width:min(110vw,95dvh)}#sceneBase{padding:40px 8px 20px}#sceneHead{padding:18px 15px}#painting button{font-size:14px;padding:9px 11px}#deck{gap:5px}#utterance{font-size:21px}}
+@media(max-width:760px){#feature{top:8px;right:8px;font-size:13px;padding:9px}#enter{font-size:13px}#painting #panel,#painting.duel #panel{top:43%;width:min(110vw,95dvh)}#sceneBase{padding:40px 8px 20px}#sceneHead{padding:18px 15px}#painting button{font-size:14px;padding:9px 11px}#deck{gap:5px}#utterance{font-size:21px}}
 @media(max-height:540px){#sceneHead,#sceneBase{padding:8px 16px}#sceneBase{gap:4px;padding-top:20px}#sceneName,#utterance{font-size:19px}#painting button{padding:6px 12px;font-size:14px}#say{margin:0}#sceneHead small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.face{transition:none}}
 

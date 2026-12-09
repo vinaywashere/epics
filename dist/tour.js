@@ -52,7 +52,7 @@ if(!render){cv.style.backgroundImage='url('+src.src+')';cv.style.backgroundRepea
 ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent=D[idx][4];cv.focus()}
 src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png';
 }
-vr.onclose=()=>{stopNote();stopTour();serial++;ready=false}
+vr.onclose=()=>{stopTour();serial++;ready=false}
 function zoomView(x){stopTour();fov+=x;drawSphere()}
 const fingers=new Map()
 function gap(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
