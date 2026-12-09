@@ -5,7 +5,8 @@ const tours=[
     1,
     300,
     {},
-    "v0.png"
+    "journey-1.webp",
+    "Rama leaves Ayodhya in exile. Sita and Lakshmana choose to walk beside him."
   ],
   [
     "Shringaverapura · Across the Ganga",
@@ -21,7 +22,7 @@ const tours=[
     3,
     300,
     {},
-    "v5.png"
+    "journey-3.webp"
   ],
   [
     "Chitrakuta · Bharata’s plea",
@@ -29,7 +30,8 @@ const tours=[
     4,
     300,
     {},
-    "v6.png"
+    "journey-4.webp",
+    "Bharata asks Rama to return. Rama keeps his vow and entrusts his sandals to his brother."
   ],
   [
     "Dandaka · The forest years",
@@ -37,7 +39,8 @@ const tours=[
     5,
     300,
     {},
-    "v7.png"
+    "journey-5.webp",
+    "After years among the forest sages, the travellers reach Agastya. He gives Rama weapons and points the way to Panchavati."
   ],
   [
     "Panchavati · Shurpanakha",
@@ -45,7 +48,8 @@ const tours=[
     6,
     300,
     {},
-    "v1.png"
+    "journey-6.webp",
+    "At the forest hut, Shurpanakha turns on Sita. Lakshmana steps between them."
   ],
   [
     "Lanka · Shurpanakha before Ravana",
@@ -62,7 +66,8 @@ const tours=[
     7,
     300,
     {},
-    "v1.png"
+    "journey-8.webp",
+    "Maricha takes the form of a golden deer. Sita spots it beside the hut, and Rama follows it into the woods."
   ],
   [
     "Janasthana · Jatayu’s last stand",
@@ -70,7 +75,8 @@ const tours=[
     8,
     300,
     {},
-    "v8.png"
+    "journey-9.webp",
+    "Jatayu rises to intercept Ravana as he carries Sita away. The great vulture risks his life to stop the abduction."
   ],
   [
     "Pampa · Shabari’s welcome",
@@ -78,7 +84,8 @@ const tours=[
     9,
     300,
     {},
-    "v9.png"
+    "journey-10.webp",
+    "At her lakeside hermitage, Shabari offers forest fruits to Rama and Lakshmana."
   ],
   [
     "Kishkindha · The alliance",
@@ -94,7 +101,8 @@ const tours=[
     11,
     300,
     {},
-    "v10.png"
+    "journey-12.webp",
+    "With Jambavan and the vanaras watching, Hanuman gathers his strength and leaps toward Lanka."
   ],
   [
     "Lanka · The island kingdom",
@@ -102,7 +110,7 @@ const tours=[
     12,
     300,
     {},
-    "v3.png",
+    "journey-13.webp",
     "Hanuman crosses the sea alone. Beyond Lanka’s walls, he searches the royal city for Sita."
   ],
   [
@@ -128,7 +136,8 @@ const tours=[
     13,
     300,
     {},
-    "v10.png"
+    "journey-16.webp",
+    "Nala directs the building of Ram Setu. Hanuman and the vanara army carry boulders and timber into the surf as Rama and Lakshmana look on."
   ],
   [
     "Lanka · Kumbhakarna wakes",
@@ -181,7 +190,8 @@ const tours=[
     16,
     300,
     {},
-    "v2.png"
+    "journey-22.webp",
+    "At Kishkindha, Sita welcomes Tara and the vanara women aboard the Pushpaka for the journey to Ayodhya."
   ],
   [
     "Prayaga · The homeward stop",
@@ -189,7 +199,8 @@ const tours=[
     17,
     300,
     {},
-    "v5.png"
+    "journey-23.webp",
+    "At Bharadwaja’s hermitage, Rama sends Hanuman ahead to bring Bharata news of his return."
   ],
   [
     "Nandigrama · Bharata’s reunion",
@@ -197,7 +208,7 @@ const tours=[
     18,
     300,
     {},
-    "v11.png"
+    "journey-24.webp"
   ],
   [
     "Ayodhya · The coronation",
@@ -272,5 +283,5 @@ cv.onpointermove=e=>{let p=fingers.get(e.pointerId);if(!p)return;let d=fingers.s
 cv.onwheel=e=>{e.preventDefault();zoomView(Math.sign(e.deltaY)*4)}
 vr.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key))return;e.preventDefault();stopTour();if(e.key==='Home')return aim();angle+=.08*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.08*((e.key==='ArrowUp')-(e.key==='ArrowDown'));zoomView(4*((e.key==='-')-(e.key==='+')))}
 window.addEventListener('resize',drawSphere)
-function enter(){let j=tours.findIndex(t=>t[2]===idx);visit(j<0?0:j)}
+function enter(){const preferred={7:"journey-8.webp",12:"grove.webp",13:"journey-16.webp"};let j=tours.findIndex(t=>t[2]===idx && (!preferred[idx] || t[5]===preferred[idx]));visit(j<0?0:j)}
 
