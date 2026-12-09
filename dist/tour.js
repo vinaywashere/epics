@@ -1,8 +1,4 @@
-const tours=[
-['Ayodhya','The coronation',19,300,{Rama:286,Sita:317,Hanuman:375,Vasishta:217,Lakshmana:403,Bharata:433,Shatrughna:456,Kausalya:128,Kaikeyi:151,Sumitra:172}],
-['Panchavati','The golden deer',7,268,{Sita:297,Rama:257,Lakshmana:214,Maricha:527}],
-['Kishkindha','A pact by fire',10,284,{Rama:242,Sugriva:320,Hanuman:387,Lakshmana:183}],
-['Lanka','The ring in the grove',12,300,{Sita:254,Hanuman:347,Trijata:63}]]
+const placeOrder=[0,5,8,10,1,2,3,4,6,7,9,11];const tours=placeOrder.map((p,j)=>[P[p][0],P[p][0],D.findIndex(r=>r[0]===p),[300,268,284,300][j]||300,{}]);
 const vr=$('vr'),cv=$('sphere'),gl=cv.getContext('webgl',{antialias:false,alpha:false})
 let scene=0,angle=0,tilt=0,fov=82,serial=0,src,render,frame,spin=false,ready=false
 function setup(){
@@ -44,19 +40,19 @@ function aim(n){stopTour();let a=tours[scene];let end=((n?a[4][n]:a[3])/600-.5)*
 $('caption').textContent=n?n+' · '+cast[n]:'Drag to look around · Scroll or pinch to zoom'
 let target=n?63:84
 function step(t){let v=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((t-t0)/600,0,1);let k=v*v*(3-2*v);angle=start+delta*k;tilt=old*(1-k);fov=zoom0+(target-zoom0)*k;drawSphere();if(v<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
-function visit(i){
+function visit(i){if(D[idx][0]!==placeOrder[i])go(tours[i][2]);
 stopTour();scene=i;let a=tours[i],id=++serial;ready=false;cv.style.opacity=0
 if(!vr.open)vr.showModal()
 $('vtitle').textContent=a[1];$('locations').innerHTML=tours.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="visit('+j+')">'+name+'</button>').join('')
-$('faces').innerHTML=Object.keys(a[4]).map(n=>'<button onclick="aim(this.textContent)">'+n+'</button>').join('')
+placeButtons(i)
 $('caption').textContent='Opening '+a[0]+'…';angle=(a[3]/600-.5)*Math.PI*2;tilt=0;fov=84
 src=new Image();src.onload=()=>{if(id!==serial)return
 if(render){let c=document.createElement('canvas');c.width=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE));c.height=c.width/2;let ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);if(gl.getError())render=null}
 if(!render){cv.style.backgroundImage='url('+src.src+')';cv.style.backgroundRepeat='repeat-x';if(gl)cv.width=0}
-ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent='Drag to look around · Pick a name to find them';cv.focus()}
-src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png';cinema.change()
+ready=true;drawSphere();cv.style.opacity=1;$('caption').textContent=D[idx][4];cv.focus()}
+src.onerror=()=>{if(id===serial)$('caption').textContent='Scene unavailable. Select the location to retry.'};src.src='v'+i+'.png';
 }
-vr.onclose=()=>{cinema.clear();stopTour();serial++;ready=false}
+vr.onclose=()=>{stopNote();stopTour();serial++;ready=false}
 function zoomView(x){stopTour();fov+=x;drawSphere()}
 const fingers=new Map()
 function gap(){let [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}

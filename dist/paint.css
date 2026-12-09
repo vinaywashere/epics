@@ -9,8 +9,8 @@
 #painting.duel #panel{width:min(100vw,177.7dvh);aspect-ratio:1672/941}
 #folio,.face,#light{inset:0;width:100%;height:100%}
 #folio,#wash{background-size:200% 300%;background-repeat:no-repeat}
-.face{opacity:0;background-size:cover;transition:opacity .35s}
-#Rama{background-image:url(rama.png)}#Ravana{background-image:url(ravana.png)}
+.face{opacity:0;background-size:cover;transition:none}
+
 #sceneHead,#sceneBase{left:0;right:0;padding:24px clamp(18px,4vw,72px);display:flex;align-items:center;justify-content:space-between;gap:10px}
 #sceneHead{top:0;background:linear-gradient(#070e10ee,transparent);padding-bottom:54px;align-items:start}
 #sceneName{color:#fff6de;font:normal clamp(23px,2.6vw,44px) Georgia;text-shadow:0 2px 8px #100;margin-top:5px}
@@ -29,3 +29,10 @@
 @media(max-width:760px){#feature{top:8px;right:8px;font-size:13px;padding:9px}#enter{font-size:13px}#listen{grid-row:4}#painting #panel,#painting.duel #panel{top:43%;width:min(110vw,95dvh)}#sceneBase{padding:40px 8px 20px}#sceneHead{padding:18px 15px}#painting button{font-size:14px;padding:9px 11px}#deck{gap:5px}#utterance{font-size:21px}}
 @media(max-height:540px){#sceneHead,#sceneBase{padding:8px 16px}#sceneBase{gap:4px;padding-top:20px}#sceneName,#utterance{font-size:19px}#painting button{padding:6px 12px;font-size:14px}#say{margin:0}#sceneHead small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.face{transition:none}}
+
+#relief{width:100%;height:100%;inset:0;position:absolute;opacity:0}
+#folio{top:50%;height:118.45%;transform:translateY(-50%)}
+#panel{background:#071c21}
+#painting #viewArt[aria-pressed=true]{background:#ebc681;color:#112928}
+@media(max-width:760px){#painting.duel #panel{width:min(135vw,101dvh);top:41%}#sceneBase{padding-top:15px}#painting #deck button{font-size:13px;padding:8px 10px}#sceneName{font-size:22px}}
+@media(max-height:530px){#painting.duel #panel{top:49%;width:min(100vw,162dvh)}#sceneHead{padding:5px 12px}#deck{gap:4px}#painting #deck button{padding:4px 9px}#sceneBase{gap:1px;padding-bottom:4px}#utterance{margin:0;font-size:17px}}
