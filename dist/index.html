@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#092829">
   <title>Vanvas · The Ramayana Atlas</title>
-  <link rel="preload" as="image" href="map.png">
+  <link rel="preload" as="image" href="bharata.png">
   <link rel="preload" as="image" href="ayodhya.jpg">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="tour.css">
@@ -29,7 +29,7 @@
   </header>
   <main>
     <article aria-label="Episode">
-      <div class="scroll">
+      <div class="episode-body">
         <button id="art" aria-label="Enlarge painting"><img id="painting" alt=""><i data-icon="expand"></i></button>
         <div class="copy" aria-live="polite">
           <div class="eyebrow" id="era"></div>
@@ -49,9 +49,9 @@
     </article>
     <section id="map" aria-label="Map of the journey" tabindex="0">
       <div id="world">
-        <svg id="route" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true">
-          <path id="outbound" d="M252 124 Q247 140 232 148 L241 157 Q226 160 207 176 Q179 196 189 223 Q142 223 114 252 L128 267 Q108 296 145 332 L157 316 Q185 346 195 406 Q224 410 244 458"/>
-          <path id="returning" d="M244 458 Q253 417 208 399 Q208 350 157 316 Q122 288 114 252 Q197 258 207 176 L241 157 Q255 148 248 132 L252 124"/>
+        <svg id="route" viewBox="0 0 1100 550" aria-hidden="true">
+          <path id="outbound" d="M600 134 Q581 136 559 152 L570 166 Q545 165 523 184 Q496 205 514 231 C482 246 438 218 410 249 L424 267 Q413 308 448 343 L466 326 C497 356 471 407 513 457 Q539 446 560 496"/>
+          <path id="returning" d="M560 496 Q553 448 513 457 C508 407 524 367 466 326 Q432 303 410 249 Q482 262 523 184 L570 166 Q586 161 589 142 L600 134"/>
         </svg>
         <div id="markers"></div>
       </div>

@@ -38,13 +38,14 @@ let mapX = 0
 let mapY = 0
 let mapWidth, mapHeight
 const pins = new Map()
+const {width:artWidth, height:artHeight}=$('route').viewBox.baseVal
 const west = new Set(['ganga','chitrakuta','panchavati','pampa','nandigrama'])
 const offsets = { ayodhya:-10, nandigrama:-10, ganga:4, prayaga:5, chitrakuta:6, shore:4, pampa:4 }
 for (const [id,[name,x,y]] of Object.entries(places)) {
   const pin=document.createElement('button')
   pin.className='pin'+(west.has(id)?' west':'')
-  pin.style.left=x/5+'%'
-  pin.style.top=y/5+'%'
+  pin.style.left=x/artWidth*100+'%'
+  pin.style.top=y/artHeight*100+'%'
   pin.style.setProperty('--dy',(offsets[id]||0)+'px')
   pin.innerHTML='<span>'+name+'</span>'
   pin.setAttribute('aria-label',name)
@@ -58,24 +59,28 @@ function clamp(value,low,high) {
 function drawMap() {
   const width=mapWidth*scale
   const height=mapHeight*scale
-  mapX=clamp(mapX,map.clientWidth-width,0)
-  mapY=clamp(mapY,map.clientHeight-height,0)
+  const marginX=map.clientWidth-width
+  const marginY=map.clientHeight-height
+  mapX=marginX>0 ? marginX/2 : clamp(mapX,marginX,0)
+  mapY=marginY>0 ? marginY/2 : clamp(mapY,marginY,0)
+  world.classList.toggle('framed',marginX>1 || marginY>1)
   world.style.width=width+'px'
   world.style.height=height+'px'
   world.style.transform='translate('+mapX+'px,'+mapY+'px)'
   const active=journey[current].place
+  const compact=height<590 || map.clientWidth*scale<525
   for (const [key,pin] of pins) {
     const selected=key===active
     pin.classList.toggle('active',selected)
     pin.setAttribute('aria-pressed',selected)
-    const compact=height<590 || width<525
     pin.hidden=!selected && ((height<960 && key==='nandigrama' && active!=='nandigrama') ||
       (active==='nandigrama' && key==='ayodhya' && height<960) ||
       (compact && ['ganga','janasthana','pampa'].includes(key)))
-    const nearLeft=key==='panchavati' && mapX+width*places[key][1]/500<130
+    const labelRoom=mobile.matches && !selected ? 92 : 130
+    const nearLeft=key==='panchavati' && mapX+width*places[key][1]/artWidth<labelRoom
     pin.classList.toggle('west',west.has(key) && !nearLeft && !(selected && compact && key==='ganga'))
   }
-  if (height<590 || width<525) {
+  if (compact) {
     if (active==='janasthana') pins.get('panchavati').hidden=true
     if (active==='pampa') pins.get('kishkindha').hidden=true
     if (active==='ganga') pins.get('prayaga').hidden=true
@@ -85,9 +90,10 @@ function drawMap() {
 }
 function fit() {
   scale=1
-  mapHeight=map.clientHeight
-  mapWidth=Math.max(map.clientWidth,mapHeight*.92)
-  mapX=(map.clientWidth-mapWidth)/2
+  // Reveal the painted margins on wide displays. Use the same scale on both axes.
+  mapHeight=Math.min(map.clientHeight,map.clientWidth*1.6)
+  mapWidth=mapHeight*artWidth/artHeight
+  mapX=map.clientWidth/2-mapWidth*.48
   mapY=0
   drawMap()
 }
@@ -102,8 +108,8 @@ function zoom(factor,x=map.clientWidth/2,y=map.clientHeight/2) {
 function centreOnPlace() {
   const [,x,y]=places[journey[current].place]
   scale=Math.max(1.8,scale)
-  mapX=map.clientWidth/2-mapWidth*scale*x/500
-  mapY=map.clientHeight/2-mapHeight*scale*y/500
+  mapX=map.clientWidth/2-mapWidth*scale*x/artWidth
+  mapY=map.clientHeight/2-mapHeight*scale*y/artHeight
   drawMap()
 }
 const fingers=new Map()
@@ -182,7 +188,7 @@ function portraitStyle(name) {
 }
 function person(name) {
   const face='<span class="face" style="'+portraitStyle(name)+'"></span>'
-  return '<button class="person" data-person="'+name+'">'+face+name+'</button>'
+  return '<button class="person" data-person="'+name+'" title="'+name+'">'+face+name+'</button>'
 }
 function chapterName(i) {
   return i===0?'Prologue':chapters[journey[i].chapter]
@@ -210,7 +216,6 @@ function showEpisode(i,focus=false) {
   $('position').textContent=String(i+1).padStart(2,'0')+' / '+journey.length
   $('progress').style.width=(i+1)/journey.length*100+'%'
   $('next').textContent=i===journey.length-1?'Return to the start':i===0?'Begin the journey':'Next episode'
-  document.querySelector('.scroll').scrollTop=0
   if (focus) centreOnPlace()
   else if (scale>1 || i===journey.length-1) fit()
   else drawMap()

@@ -1,17 +1,17 @@
 // The map, chapter list, character index and viewer all use this reading order.
 const places = {
-  ayodhya: ['Ayodhya', 252, 124],
-  ganga: ['Shringaverapura', 232, 148],
-  prayaga: ['Prayaga', 241, 157],
-  chitrakuta: ['Chitrakuta', 207, 176],
-  dandaka: ['Dandaka', 189, 223],
-  panchavati: ['Panchavati', 114, 252],
-  janasthana: ['Janasthana', 128, 267],
-  pampa: ['Pampa', 145, 332],
-  kishkindha: ['Kishkindha', 157, 316],
-  shore: ['Southern shore', 195, 406],
-  lanka: ['Lanka', 244, 458],
-  nandigrama: ['Nandigrama', 248, 132]
+  ayodhya: ['Ayodhya', 600, 134],
+  ganga: ['Shringaverapura', 559, 152],
+  prayaga: ['Prayaga', 570, 166],
+  chitrakuta: ['Chitrakuta', 523, 184],
+  dandaka: ['Dandaka', 514, 231],
+  panchavati: ['Panchavati', 410, 249],
+  janasthana: ['Janasthana', 424, 267],
+  pampa: ['Pampa', 448, 343],
+  kishkindha: ['Kishkindha', 466, 326],
+  shore: ['Southern shore', 513, 457],
+  lanka: ['Lanka', 560, 496],
+  nandigrama: ['Nandigrama', 589, 142]
 }
 
 const chapters = ['The exile', 'The forest years', 'The search', 'Inside Lanka', 'The war', 'The return']
