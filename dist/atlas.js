@@ -1,110 +1,319 @@
-const P=[['Ayodhya',252,124],['Shringaverapura',233,146],['Prayaga',238,157],['Chitrakuta',209,173],['Dandaka',190,222],['Panchavati',114,251],['Janasthana',127,267],['Pampa',146,330],['Kishkindha',155,316],['Southern shore',195,406],['Lanka',243,459],['Nandigrama',248,132]]
-const D=[
-[0,0,'Prologue','A prince of the Sarayu','Born in Ayodhya, Rama wins Sita’s hand in Mithila. They return to a city ready to crown him.'],
-[0,0,'Exile · Year 1','A crown exchanged for bark','Kaikeyi claims two promises. Bharata will rule. Rama must leave for fourteen years. Sita and Lakshmana go with him.'],
-[1,1,'Exile · Year 1','A friend at the river','After a night by the Tamasa, Guha welcomes the three. His boat carries them across the Ganga.'],
-[2,1,'Exile · Year 1','Where the rivers meet','Where the Ganga meets the Yamuna, sage Bharadwaja points the travellers toward Chitrakuta.'],
-[3,1,'Early exile','Sandals on a throne','Dasharatha is dead. Rama won’t break his promise. Bharata takes his sandals home to rule in his name.'],
-[4,1,'Forest years','Ten monsoons pass','Atri and Anasuya welcome the three. Ten years pass among forest sages before Agastya guides them to Panchavati.'],
-[5,2,'Late exile','A hut by the Godavari','Shurpanakha threatens Sita. Lakshmana disfigures her. Her brothers Khara and Dushana attack, and Rama defeats them.'],
-[5,2,'Late exile','The deer is a disguise','Maricha lures Rama away as a golden deer. A false cry draws Lakshmana away. Disguised as a hermit, Ravana abducts Sita.'],
-[6,2,'The search','A witness with broken wings','Jatayu tries to stop Ravana. With his last breaths, the great bird tells Rama who took Sita.'],
-[7,3,'The search','A promise kept','Kabandha tells the brothers to seek Sugriva. Beside Lake Pampa, Shabari’s long wait ends as she offers Rama fruit.'],
-[8,3,'The alliance','A meeting that changes everything','Hanuman introduces Rama to Sugriva. Rama kills Vali during the brothers’ duel. Sugriva regains his throne and sends out search parties.'],
-[9,4,'The search','Who can cross the sea?','Sampati spots Sita in Lanka. Jambavan reminds Hanuman of his strength. Hanuman leaps across the sea alone.'],
-[10,4,'Hanuman’s mission','A ring beneath the ashoka trees','Beneath the ashoka trees, Hanuman gives Sita Rama’s ring. She sends back a jewel. Now Rama knows she lives.'],
-[9,4,'The crossing','A way across the water','Vibhishana leaves Ravana’s court and joins Rama. Nala guides the vanaras as they build a bridge to Lanka.'],
-[10,4,'The war','A mountain for a medicine','Rama defeats Kumbhakarna. Lakshmana kills Indrajit, then falls wounded. Unable to identify the healing herbs, Hanuman brings the whole peak.'],
-[10,4,'The war','Ravana falls','Rama defeats Ravana. Vibhishana becomes king. When Rama questions Sita’s fidelity, she enters fire. Agni returns her unharmed and declares her faithful.'],
-[8,5,'The return','The forest from the sky','From the Pushpaka, Rama shows Sita the bridge and Lake Pampa. At Kishkindha, Tara and the vanara women join them.'],
-[2,5,'The return','Old paths below','Panchavati and Chitrakuta slip past below. At Bharadwaja’s hermitage, Rama sends Hanuman ahead to tell Bharata.'],
-[11,5,'End of year 14','The sandals come home','Bharata places the sandals back on Rama’s feet. After fourteen years, he returns the kingdom to his brother.'],
-[0,5,'Homecoming','The coronation at last','Vasishta crowns Rama. Sita sits beside him. Around them stand the friends who made the journey home possible.']]
-let idx=0,z=1,x=0,y=0,size,drag
-const $=id=>document.getElementById(id),m=$('map'),w=$('world')
-function draw(){
-let s=size*z; x=Math.max(Math.min(0,m.clientWidth-s),Math.min(Math.max(0,m.clientWidth-s),x));y=Math.max(m.clientHeight-s,Math.min(0,y))
-w.style.cssText='width:'+s+'px;height:'+s+'px;left:'+x+'px;top:'+y+'px'
-let current=D[idx][0],path='M252 124 L233 146 238 157 209 173 Q175 193 190 222 Q155 236 114 251 L127 267 Q125 305 146 330 L155 316 Q180 346 195 406 Q227 414 243 459'
-w.innerHTML='<svg viewBox="0 0 500 500" fill="none"><path d="'+path+'" stroke="#521d0c" stroke-width="4"/><path d="'+path+'" stroke="#ff9e39" stroke-width="2.4"/><path d="M243 459 Q238 423 195 406 Q198 350 155 316 Q113 280 114 251 Q185 251 209 173 L238 157 248 132 252 124" stroke="#073e43" stroke-width="3"/><path d="M243 459 Q238 423 195 406 Q198 350 155 316 Q113 280 114 251 Q185 251 209 173 L238 157 248 132 252 124" stroke="#91fff2" stroke-width="2" stroke-dasharray="4 3"/></svg>'
-let used=[]
-for(let i of new Set([current,0,3,5,8,9,10,4,2,7,1,6,11])){
-let [n,a,b]=P[i],west=[3,5,7,1,6,11].includes(i)&&s>680
-if(i!==current&&used.some(([c,d,l])=>Math.abs(b-d)*s/500<34&&Math.abs(a-c)*s/500<(west===l?150:35)))continue
-used.push([a,b,west]);let el=document.createElement('button');el.className='pin '+(west?'west ':'')+(current===i?'active':'');el.style.left=a/5+'%';el.style.top=b/5+'%';el.innerHTML='<span>'+n+'</span>';el.onclick=()=>atPlace(i);w.append(el)
-}}
-function center(){let [,a,b]=P[D[idx][0]];x=m.clientWidth/2-a*size*z/500;y=m.clientHeight/2-b*size*z/500;draw()}
-function fit(){size=Math.max(m.clientHeight,Math.min(m.clientWidth,m.clientHeight*1.04));z=1;x=(m.clientWidth-size)/2;y=(m.clientHeight-size)/2;draw()}
-function zoom(f,a=m.clientWidth/2,b=m.clientHeight/2){let old=z;z=Math.max(1,Math.min(5,z*f));if(z===1)return fit();x=a-(a-x)*z/old;y=b-(b-y)*z/old;draw()}
-function go(i,focus=true){if(window.refreshPlace)refreshPlace(i);idx=i;let [p,k,e,t,d]=D[i];$('era').textContent=e;$('place').textContent=P[p][0];$('title').textContent=t;$('story').textContent=d;$('count').textContent=(i+1)+' / '+D.length;$('progress').style.width=100*(i+1)/D.length+'%';paint($('art'),scenes[i]);$('art').ariaLabel='Enlarge illustration · '+t;$('people').innerHTML=chips(groups[i]);$('prev').disabled=!i;$('next').textContent=i===19?'Explore again':i?'Next chapter':'Begin the journey';$('modal').close();if(focus&&i!==19){z=2.35;center()}else fit();document.querySelector('article').scrollTop=0}
-function show(h,c){$('heading').textContent=h;$('content').innerHTML=c;$('modal').showModal();$('modal').scrollTop=0}
-function list(){show('Journey timeline',D.map(([p,k,e,t],i)=>'<button onclick="go('+i+')"><small>'+(i+1)+' · '+P[p][0]+'</small><br>'+t+'</button>').join(''))}
-function about(){show('Reading this atlas','<p>A short retelling of Valmiki’s Ramayana, from Rama’s birth to his coronation. Other tellings vary.</p><p>The painted map and AI illustrations imagine the epic. Locations and paths are approximate traditional associations. Character cards use scenes from the story. Some figures are described only in text. The southern shore combines two crossings. Lanka’s location is debated.</p><p>Select a pin to explore its episodes. All panoramas are artistic reconstructions. Drag to pan, use + and − to zoom, and ⛶ for the full journey.</p><a href="https://sanskritdocuments.org/sites/valmikiramayan/yuddha/sarga123/yuddhaitrans123.htm" target="_blank" rel="noopener">Read the return flight · Yuddha Kanda 123</a>')}
-m.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX-x,e.clientY-y];m.setPointerCapture(e.pointerId)}
-m.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];draw()}}
-m.onlostpointercapture=()=>drag=null
-m.onwheel=e=>{e.preventDefault();let r=m.getBoundingClientRect();zoom(e.deltaY>0?.85:1.18,e.clientX-r.left,e.clientY-r.top)}
-const scenes=[0,6,1,7,8,9,10,2,11,12,3,13,14,15,16,17,18,19,20,5]
-const cast={
-Rama:'The prince who keeps his father’s word, even when it costs him the crown.',
-Sita:'Janaka’s daughter chooses exile with Rama. In captivity, she refuses Ravana and sends a jewel as proof of life.',
-Lakshmana:'Rama’s brother leaves his own home to guard the couple through fourteen years of exile.',
-Bharata:'He refuses the throne his mother secured and governs in Rama’s name.',
-Shatrughna:'The youngest brother stands beside Bharata and helps prepare Ayodhya for Rama’s return.',
-Dasharatha:'Bound by two old promises, the king sends his beloved son away and dies grieving.',
-Kausalya:'Rama’s mother blesses her son for the long journey despite her grief.',
-Sumitra:'She urges her son Lakshmana to treat Rama and Sita as his own parents.',
-Kaikeyi:'Bharata’s mother claims two boons from Dasharatha. Her son must rule and Rama must leave.',
-Manthara:'Kaikeyi’s attendant convinces her that Rama’s coronation will endanger Bharata’s future.',
-Janaka:'King of Mithila and Sita’s father, he welcomes Rama into his family after the great bow breaks.',
-Urmila:'Sita’s sister and Lakshmana’s wife remains in Ayodhya when he follows Rama.',
-Guha:'The Nishada chief offers shelter, friendship and a boat across the Ganga.',
-Bharadwaja:'The sage guides the exiles to Chitrakuta and welcomes them again on their way home.',
-Atri:'The forest sage opens his hermitage to the travellers as they leave Chitrakuta.',
-Anasuya:'Atri’s wife gives Sita gifts and listens to the story of her marriage.',
-Agastya:'The sage recommends Panchavati, a peaceful place beside the Godavari.',
-Shurpanakha:'Ravana’s sister seeks Rama’s love. After Lakshmana wounds her, she calls on her brothers for revenge.',
-Khara:'He leads the attack on Rama at Janasthana and falls in battle.',
-Dushana:'Khara’s commander joins the attack and dies fighting Rama.',
-Maricha:'He warns Ravana against the abduction but finally takes the form of a golden deer.',
-Ravana:'Lanka’s king abducts Sita. Pride keeps him from heeding repeated pleas to let her go.',
-Jatayu:'An old friend of Dasharatha, the vulture gives his life trying to save Sita.',
-Kabandha:'Released from a curse, he tells the grieving brothers to seek Sugriva.',
-Shabari:'She waits for Rama at her teacher’s hermitage and welcomes him with forest fruit.',
-Hanuman:'Sugriva’s envoy becomes Rama’s trusted messenger. He crosses the sea and finds Sita.',
-Sugriva:'An exiled vanara king regains his throne with Rama’s help and sends out the search parties.',
-Vali:'Sugriva’s powerful brother dies in their duel after Rama intervenes. He entrusts Angada to Sugriva.',
-Tara:'Vali’s queen warns him against the duel and later calms an angry Lakshmana.',
-Angada:'Vali’s son leads the southern search and later carries a final appeal to Ravana.',
-Jambavan:'The wise bear elder reminds Hanuman of the strength he already possesses.',
-Sampati:'Jatayu’s brother spots Sita across the ocean and gives the search party its destination.',
-Trijata:'A rakshasi guarding Sita dreams of Rama’s victory and urges the others to show mercy.',
-Mandodari:'Ravana’s queen restrains him when he threatens Sita and later mourns his fall.',
-Vibhishana:'Rejected for urging Ravana to return Sita, he joins Rama and later rules Lanka.',
-Nala:'The vanara engineer directs the building of the bridge to Lanka.',
-Samudra:'The ocean deity appears before Rama and identifies Nala as the builder who can bridge the sea.',
-Kumbhakarna:'He condemns his brother Ravana’s decision but fights for him and falls to Rama.',
-Indrajit:'Ravana’s son uses illusion in battle. Lakshmana defeats him with help from Vibhishana.',
-Sushena:'The vanara healer names the herbs needed to revive Lakshmana.',
-Matali:'Indra’s charioteer guides Rama through the final encounter with Ravana.',
-Indra:'The celestial king sends Matali and his chariot to assist Rama.',
-Agni:'The fire deity brings Sita out of the flames and declares her faithful.',
-Vasishta:'The royal priest presides over the coronation that Ayodhya has awaited for fourteen years.'}
-const groups=[
-'Rama Sita Dasharatha Kausalya Janaka Lakshmana Bharata Shatrughna',
-'Rama Sita Lakshmana Kaikeyi Dasharatha Manthara Sumitra Urmila Kausalya Bharata',
-'Guha Rama Sita Lakshmana','Bharadwaja Rama Sita Lakshmana','Bharata Rama Shatrughna Lakshmana Sita Dasharatha',
-'Atri Anasuya Agastya Rama Sita Lakshmana','Shurpanakha Khara Dushana Lakshmana Sita Rama','Maricha Ravana Sita Rama Lakshmana',
-'Jatayu Rama Ravana Sita Lakshmana','Shabari Kabandha Rama Lakshmana','Hanuman Sugriva Vali Tara Rama Lakshmana Angada',
-'Jambavan Sampati Angada Hanuman','Sita Hanuman Trijata Ravana Mandodari','Nala Samudra Vibhishana Rama Hanuman Sugriva Lakshmana',
-'Hanuman Sushena Lakshmana Indrajit Kumbhakarna Ravana Rama Vibhishana','Rama Ravana Matali Indra Vibhishana Sita Agni Mandodari',
-'Tara Sita Rama Sugriva Hanuman Lakshmana','Bharadwaja Hanuman Rama Sita Lakshmana','Bharata Rama Shatrughna Hanuman Sita Lakshmana',
-'Vasishta Rama Sita Lakshmana Bharata Shatrughna Hanuman Sugriva Vibhishana Kausalya Sumitra Kaikeyi'].map(v=>v.split(' '))
-function paint(el,n){el.style.backgroundImage='url('+(n<6?'art':'p'+(Math.floor(n/6)-1))+'.png)';el.style.backgroundPosition=(n%2*100)+'% '+Math.floor(n%6/2)*50+'%'}
-function chips(names){return names.map(n=>'<button data-person="'+n+'">'+n+'</button>').join('')}
-function gallery(){show('Characters','<input id="find" type="search" aria-label="Find a character" placeholder="Search '+Object.keys(cast).length+' characters"><div id="results" class="chips"></div>');let q=$('find');q.oninput=()=>{$('results').innerHTML=chips(Object.keys(cast).sort().filter(n=>n.toLowerCase().includes(q.value.trim().toLowerCase())))||'No matching character'};q.oninput()}
-function profile(n){let ids=groups.flatMap((g,i)=>g.includes(n)?[i]:[]);let i=ids.includes(idx)?idx:ids[0];show(n,'<div class="art" id="portrait"></div><p>'+cast[n]+'</p><small>In the story</small>'+ids.map(j=>'<button onclick="go('+j+')">'+P[D[j][0]][0]+' · '+D[j][3]+'</button>').join('')+'<button onclick="gallery()">All characters</button>');paint($('portrait'),({Ravana:22,Sita:23,Sugriva:21,Hanuman:4,Rama:0,Bharata:8,Shabari:12,Jatayu:11,Shurpanakha:10,Bharadwaja:7,Nala:15,Dasharatha:6})[n]??scenes[i])}
-document.addEventListener('click',e=>{if(e.target.dataset.person)profile(e.target.dataset.person)})
-function enlarge(){show(D[idx][3],'<div class="art" id="large"></div>');paint($('large'),scenes[idx])}
+const $ = id => document.getElementById(id)
+const map = $('map')
+const world = $('world')
+const panel = $('panel')
+const mobile = matchMedia('(max-width:800px)')
+const icons = {
+  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
+  people:'M15 20v-1a6 6 0 00-12 0v1M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7M15 4a3.5 3.5 0 010 7M17 13a5 5 0 014 5v2',
+  list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+  sphere:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M12 2c-6 4-6 16 0 20 6-4 6-16 0-20M2 12c4-5 16-5 20 0-4 5-16 5-20 0',
+  info:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M11 11h1v6M11 17h2M12 7v.4',
+  prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M5 5l14 14M19 5L5 19',
+  expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',
+  fit:'M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M8 12a4 4 0 108 0 4 4 0 10-8 0',
+  plus:'M4 12h16M12 4v16',minus:'M4 12h16',play:'M6 4l13 8-13 8z',pause:'M8 4v16M16 4v16',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+}
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>'
+}
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML=icon(el.dataset.icon))
+function rays(count, shape) {
+  return Array.from({length:count},(_,i)=>'<g transform="rotate('+i*360/count+')">'+shape+'</g>').join('')
+}
+document.querySelector('.sun').innerHTML = '<svg viewBox="-26 -26 52 52" fill="none" stroke="currentColor" aria-hidden="true">'+
+  rays(12,'<path d="M0 -25 Q1 -18 4 -14 L0 -11 -4 -14 Q-1 -18 0 -25Z" fill="currentColor" stroke-width=".6"/><path d="M5 -19l1 -3"/>')+
+  '<circle r="10"/><circle r="7" fill="currentColor"/></svg>'
+$('compass').innerHTML = '<svg viewBox="-55 -66 110 122" stroke="currentColor" fill="none">'+
+  '<text y="-50" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel,Georgia" font-size="14">N</text>'+
+  '<circle r="39" fill="#052525" fill-opacity=".5"/><circle r="35" stroke-width=".6"/>'+
+  rays(32,'<path d="M0 -35v3"/>')+rays(8,'<path d="M0 -31L6 0H-6Z" fill="#0a3333"/><path d="M0 -31L6 0H0Z" fill="currentColor"/>')+
+  rays(4,'<path d="M0 -46L5 0H-5Z" fill="#0a3333"/><path d="M0 -46L5 0H0Z" fill="currentColor"/>')+
+  '<circle r="5" fill="#782c19"/><circle r="2" fill="currentColor"/></svg>'
 
-window.onresize=fit;go(0,false)
+let current = 0
+let scale = 1
+let mapX = 0
+let mapY = 0
+let mapWidth, mapHeight
+const pins = new Map()
+const west = new Set(['ganga','chitrakuta','panchavati','pampa','nandigrama'])
+const offsets = { ayodhya:-10, nandigrama:-10, ganga:4, prayaga:5, chitrakuta:6, shore:4, pampa:4 }
+for (const [id,[name,x,y]] of Object.entries(places)) {
+  const pin=document.createElement('button')
+  pin.className='pin'+(west.has(id)?' west':'')
+  pin.style.left=x/5+'%'
+  pin.style.top=y/5+'%'
+  pin.style.setProperty('--dy',(offsets[id]||0)+'px')
+  pin.innerHTML='<span>'+name+'</span>'
+  pin.setAttribute('aria-label',name)
+  pin.onclick=()=>openPlace(id)
+  pins.set(id,pin)
+  $('markers').append(pin)
+}
+function clamp(value,low,high) {
+  return Math.max(low,Math.min(high,value))
+}
+function drawMap() {
+  const width=mapWidth*scale
+  const height=mapHeight*scale
+  mapX=clamp(mapX,map.clientWidth-width,0)
+  mapY=clamp(mapY,map.clientHeight-height,0)
+  world.style.width=width+'px'
+  world.style.height=height+'px'
+  world.style.transform='translate('+mapX+'px,'+mapY+'px)'
+  const active=journey[current].place
+  for (const [key,pin] of pins) {
+    const selected=key===active
+    pin.classList.toggle('active',selected)
+    pin.setAttribute('aria-pressed',selected)
+    const compact=height<590 || width<525
+    pin.hidden=!selected && ((height<960 && key==='nandigrama' && active!=='nandigrama') ||
+      (active==='nandigrama' && key==='ayodhya' && height<960) ||
+      (compact && ['ganga','janasthana','pampa'].includes(key)))
+    const nearLeft=key==='panchavati' && mapX+width*places[key][1]/500<130
+    pin.classList.toggle('west',west.has(key) && !nearLeft && !(selected && compact && key==='ganga'))
+  }
+  if (height<590 || width<525) {
+    if (active==='janasthana') pins.get('panchavati').hidden=true
+    if (active==='pampa') pins.get('kishkindha').hidden=true
+    if (active==='ganga') pins.get('prayaga').hidden=true
+  }
+  $('minus').disabled=scale===1
+  $('plus').disabled=scale===5
+}
+function fit() {
+  scale=1
+  mapHeight=map.clientHeight
+  mapWidth=Math.max(map.clientWidth,mapHeight*.92)
+  mapX=(map.clientWidth-mapWidth)/2
+  mapY=0
+  drawMap()
+}
+function zoom(factor,x=map.clientWidth/2,y=map.clientHeight/2) {
+  const next=clamp(scale*factor,1,5)
+  if (next<=1.001) return fit()
+  mapX=x-(x-mapX)*next/scale
+  mapY=y-(y-mapY)*next/scale
+  scale=next
+  drawMap()
+}
+function centreOnPlace() {
+  const [,x,y]=places[journey[current].place]
+  scale=Math.max(1.8,scale)
+  mapX=map.clientWidth/2-mapWidth*scale*x/500
+  mapY=map.clientHeight/2-mapHeight*scale*y/500
+  drawMap()
+}
+const fingers=new Map()
+function distance(points) {
+  const [a,b]=points.values()
+  return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+}
+map.onpointerdown=e=>{
+  if (e.target.closest('button')) return
+  map.setPointerCapture(e.pointerId)
+  fingers.set(e.pointerId,e)
+}
+map.onlostpointercapture=e=>fingers.delete(e.pointerId)
+map.onpointermove=e=>{
+  const last=fingers.get(e.pointerId)
+  if (!last) return
+  const gap=fingers.size===2?distance(fingers):0
+  fingers.set(e.pointerId,e)
+  if (gap) {
+    const [a,b]=fingers.values()
+    const rect=map.getBoundingClientRect()
+    zoom(distance(fingers)/gap,(a.clientX+b.clientX)/2-rect.left,(a.clientY+b.clientY)/2-rect.top)
+  } else {
+    mapX+=e.clientX-last.clientX
+    mapY+=e.clientY-last.clientY
+    drawMap()
+  }
+}
+map.onwheel=e=>{
+  e.preventDefault()
+  const rect=map.getBoundingClientRect()
+  zoom(Math.exp(-clamp(e.deltaY,-150,150)*.002),e.clientX-rect.left,e.clientY-rect.top)
+}
+map.onkeydown=e=>{
+  if (e.key==='+') zoom(1.35)
+  if (e.key==='-') zoom(1/1.35)
+  if (e.key==='Home') fit()
+}
+$('plus').onclick=()=>zoom(1.4)
+$('minus').onclick=()=>zoom(1/1.4)
+$('reset').onclick=fit
+new ResizeObserver(fit).observe(map)
+
+// Each portrait is taken from a verified scene. Coordinates are fractions of the artwork.
+const portraits={
+  Rama:['ayodhya',.404,.283,6], Sita:['ayodhya',.511,.394,6],
+  Lakshmana:['exile',.372,.25,10], Bharata:['sandals',.402,.399,10],
+  Bharadwaja:['forest',.517,.296,10],
+  Agastya:['sages',.625,.439,10], Shurpanakha:['shurpanakha',.305,.399,9],
+  Ravana:['appeal',.74,.155,7.5],
+  Jatayu:['jatayu',.413,.287,6], Shabari:['shabari',.285,.403,9],
+  Hanuman:['ring',.344,.35,6], Sugriva:['alliance',.56,.395,10],
+  Jambavan:['leap',.289,.354,8], Vibhishana:['council',.29,.321,9],
+  Indrajit:['council',.489,.291,9], Nala:['bridge',.514,.37,10],
+  Kumbhakarna:['giant',.564,.242,5.8], Mandodari:['lament',.432,.43,8],
+  Agni:['agni',.326,.325,8], Tara:['tara',.55,.404,9]
+}
+const portraitSheets={
+  'court-portraits':'Shatrughna Dasharatha Kausalya Sumitra Kaikeyi Manthara Janaka Urmila Atri Anasuya Khara Dushana',
+  'forest-portraits':'Kabandha Vali Angada Sampati Trijata Samudra Sushena Matali Indra Vasishta Maricha Guha'
+}
+const miniatures={}
+for (const [file,names] of Object.entries(portraitSheets)) {
+  names.split(' ').forEach((name,index)=>{
+    miniatures[name]='background-image:url('+file+'.jpg);background-size:300% 400%;background-position:'+
+      (index%3*50)+'% '+(Math.floor(index/3)*100/3)+'%'
+  })
+}
+function portraitStyle(name) {
+  const portrait=portraits[name]
+  if (!portrait) return miniatures[name]
+  const [id,x,y,k]=portrait
+  const px=(x*k-.5)/(k-1)*100
+  const py=(y*k/2-.5)/(k/2-1)*100
+  return 'background-image:url(thumb-'+id+'.jpg);background-size:'+k*100+'% auto;background-position:'+px+'% '+py+'%'
+}
+function person(name) {
+  const face='<span class="face" style="'+portraitStyle(name)+'"></span>'
+  return '<button class="person" data-person="'+name+'">'+face+name+'</button>'
+}
+function chapterName(i) {
+  return i===0?'Prologue':chapters[journey[i].chapter]
+}
+function locationName(row) {
+  return places[row.place][0]
+}
+function showEpisode(i,focus=false) {
+  current=i
+  if (panel.open) panel.close()
+  const row=journey[i]
+  const name=locationName(row)
+  $('era').textContent=chapterName(i)+(row.detail?' · '+row.detail:'')
+  $('place').textContent=name
+  $('place').classList.toggle('long',name.length>11)
+  $('title').textContent=row.title
+  $('story').textContent=row.story
+  $('painting').src=row.image
+  $('painting').alt=row.title+' in '+name
+  $('art').setAttribute('aria-label','View full painting · '+row.title)
+  const visible=row.people.filter(n=>portraits[n]).slice(0,i===0?2:3)
+  const more=row.people.length-visible.length
+  $('castRow').innerHTML=visible.map(person).join('')+(more?'<button class="more" data-cast aria-label="Show all characters in this episode">+'+more+'</button>':'')
+  $('previous').hidden=i===0
+  $('position').textContent=String(i+1).padStart(2,'0')+' / '+journey.length
+  $('progress').style.width=(i+1)/journey.length*100+'%'
+  $('next').textContent=i===journey.length-1?'Return to the start':i===0?'Begin the journey':'Next episode'
+  document.querySelector('.scroll').scrollTop=0
+  if (focus) centreOnPlace()
+  else if (scale>1 || i===journey.length-1) fit()
+  else drawMap()
+  if (mobile.matches && !$('viewer').open) {
+    const top=i===0?0:Math.max(0,map.offsetHeight+map.offsetTop-window.innerHeight*.27)
+    window.scrollTo({top,behavior:'instant'})
+  }
+  document.title=name+' · Vanvas | The Ramayana Atlas'
+}
+function episodeButton(i,grid=false) {
+  const row=journey[i]
+  const label=locationName(row)+(row.detail?' · '+row.detail:'')
+  return '<button class="'+(grid?'tile':'sceneRow')+'" data-'+(grid?'view':'go')+'="'+i+'"'+(i===current?' aria-current="step"':'')+'>'+
+    '<img src="thumb-'+row.image+'" loading="lazy" alt=""><span><small>'+label+'</small><strong>'+row.title+'</strong></span></button>'
+}
+function showPanel(title,html,back=null,wide=false) {
+  $('panelTitle').textContent=title
+  $('panelBack').hidden=!back
+  $('panelBack').onclick=back
+  panel.classList.toggle('wide',wide)
+  $('content').innerHTML=html
+  if (!panel.open) panel.showModal()
+  panel.scrollTop=0
+  $('close').focus({preventScroll:true})
+}
+function openPlace(id) {
+  const entries=journey.flatMap((row,i)=>row.place===id?[i]:[])
+  if (entries.length===1) return showEpisode(entries[0],true)
+  showPanel(places[id][0],entries.map(i=>episodeButton(i)).join(''))
+}
+function timeline() {
+  const html=journey.map((row,i)=>{
+    const first=i===1 || (i>1 && row.chapter!==journey[i-1].chapter)
+    const heading=first||i===0?'<div class="panel-section">'+chapterName(i)+'</div>':''
+    return heading+episodeButton(i)
+  }).join('')
+  showPanel('Journey timeline',html)
+  if (current>1) panel.querySelector('[aria-current]').scrollIntoView({block:'center'})
+}
+function viewGallery(filter=-1) {
+  const labels=['All scenes',...chapters]
+  const filters=labels.map((name,i)=>'<button aria-pressed="'+(i-1===filter)+'" data-filter="'+(i-1)+'">'+name+'</button>').join('')
+  const cards=journey.map((row,i)=>i && (filter===-1 || row.chapter===filter)?episodeButton(i,true):'').join('')
+  showPanel('360° Gallery','<div class="filters">'+filters+'</div><div class="viewGrid">'+cards+'</div>',null,true)
+}
+function characterList(names) {
+  return '<div class="person-list">'+names.map(person).join('')+'</div>'
+}
+function characterIndex(query='') {
+  showPanel('Characters','<input id="find" type="search" placeholder="Search '+Object.keys(cast).length+' characters" aria-label="Search characters"><div id="results"></div>')
+  const input=$('find')
+  input.value=query
+  input.oninput=()=>{
+    const value=input.value.trim().toLowerCase()
+    const matches=Object.keys(cast).filter(n=>n.toLowerCase().includes(value)).sort()
+    $('results').innerHTML=matches.length?characterList(matches):'<p>No character found.</p>'
+  }
+  input.oninput()
+}
+function showCast() {
+  showPanel('In this episode',characterList(journey[current].people))
+}
+function profile(name) {
+  const search=$('find')?.value
+  const back=search!==undefined?()=>characterIndex(search):panel.open?showCast:null
+  const indices=journey.flatMap((row,i)=>row.people.includes(name)?[i]:[])
+  const image=portraits[name]?.[0]
+  const banner=image?'<img class="banner" src="'+image+'.jpg" alt="">':'<span class="face profile-face" style="'+portraitStyle(name)+'"></span>'
+  showPanel(name,banner+'<p>'+cast[name]+'</p><div class="panel-section">In the story</div>'+indices.map(i=>episodeButton(i)).join(''),back)
+}
+function about() {
+  const links=books.map(([name,path])=>'<a href="https://www.valmikiramayan.net/'+path+'" target="_blank" rel="noopener">'+name+'</a>').join(' ')
+  showPanel('About Vanvas','<p>This illustrated retelling follows Rama’s exile and homecoming in Valmiki’s Ramayana. The epic lives in many traditions. Details vary between tellings.</p>'+
+    '<p>Select a place to see its episodes. Open a character to follow their part in the story. In the 360° gallery, drag to explore a painting or switch to the complete composition.</p>'+
+    '<h3>Reading the map</h3><p>The routes are approximate. The southern shore brings together Hanuman’s leap and the army’s crossing. Lanka’s location is debated. The AI-assisted paintings imagine the epic and wrap around the viewer.</p>'+
+    '<h3>Follow the text</h3><p>For this episode · '+books[journey[current].book][0]+', sargas '+journey[current].verses+'</p>'+links)
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button')
+  if (!el) return
+  const data=el.dataset
+  if (data.person) profile(data.person)
+  if ('cast' in data) showCast()
+  if ('go' in data) showEpisode(Number(data.go),true)
+  if ('filter' in data) viewGallery(Number(data.filter))
+  if ('view' in data) openViewer(Number(data.view))
+})
+$('close').onclick=()=>panel.close()
+panel.onclick=e=>{
+  if (e.target!==panel) return
+  const r=panel.getBoundingClientRect()
+  if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) panel.close()
+}
+$('home').onclick=()=>showEpisode(0)
+$('timeline').onclick=timeline
+$('position').onclick=timeline
+$('panoramas').onclick=()=>viewGallery()
+$('characters').onclick=()=>characterIndex()
+$('about').onclick=about
+$('routeTab').onclick=()=>{fit();map.focus({preventScroll:true})}
+$('previous').onclick=()=>showEpisode(Math.max(0,current-1))
+$('next').onclick=()=>showEpisode((current+1)%journey.length)
+$('art').onclick=()=>openViewer(current,false)
+$('enter').onclick=()=>openViewer(current)
+fit()
+showEpisode(0)
