@@ -3,7 +3,7 @@ const map = $('map')
 const world = $('world')
 const panel = $('panel')
 const mobile = matchMedia('(max-width:800px)')
-const stacked = matchMedia('(max-width:800px), (orientation:portrait)')
+const stacked = matchMedia('(orientation:portrait), (max-width:559px), (max-width:800px) and (min-height:541px)')
 const icons = {
   map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
   people:'M15 20v-1a6 6 0 00-12 0v1M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7M15 4a3.5 3.5 0 010 7M17 13a5 5 0 014 5v2',
@@ -70,6 +70,9 @@ function drawMap() {
   world.style.transform='translate('+mapX+'px,'+mapY+'px)'
   const active=journey[current].place
   const compact=height<590 || map.clientWidth*scale<525
+  const overview=height<320 || map.clientWidth<230
+  map.classList.toggle('overview',overview)
+  map.classList.toggle('mini',height<240)
   for (const [key,pin] of pins) {
     const selected=key===active
     pin.classList.toggle('active',selected)
@@ -77,23 +80,36 @@ function drawMap() {
     pin.hidden=!selected && ((height<960 && key==='nandigrama' && active!=='nandigrama') ||
       (active==='nandigrama' && key==='ayodhya' && height<960) ||
       (compact && ['ganga','janasthana','pampa'].includes(key)))
-    const labelRoom=mobile.matches ? (selected?130:92) : (selected?164:Math.min(147,35+map.clientWidth*.143))
+    const labelRoom=mobile.matches ? (selected?130:92) : (selected?138:Math.min(147,45+map.clientWidth*.16))
     const nearLeft=key==='panchavati' && mapX+width*places[key][1]/artWidth<labelRoom
     const replacesAyodhya=key==='nandigrama' && height<960 && !compact
-    pin.classList.toggle('west',west.has(key) && !nearLeft && !replacesAyodhya)
+    const rightEdge=key==='ayodhya' && mapX+width*places[key][1]/artWidth>map.clientWidth-83
+    pin.classList.toggle('west',rightEdge || (west.has(key) && !nearLeft && !replacesAyodhya))
   }
   if (compact) {
     if (active==='janasthana') pins.get('panchavati').hidden=true
     if (active==='pampa') pins.get('kishkindha').hidden=true
     if (active==='ganga') pins.get('prayaga').hidden=true
   }
+  // Keep the chosen name in the map, even when the panel is narrower than two labels.
+  const pin=pins.get(active)
+  const x=mapX+width*places[active][1]/artWidth
+  const y=mapY+height*places[active][2]/artHeight
+  const room=pin.firstElementChild.offsetWidth+22
+  const right=map.clientWidth-x-(stacked.matches?48:0)
+  const left=x-(stacked.matches && y<58?48:0)
+  if (left<room || right<room) pin.classList.toggle('west',left>right)
+  if (overview && active==='pampa' && right>=room) pin.classList.remove('west')
+  const centered=left<room && right<room
+  pin.classList.toggle('above',centered && y>=50)
+  pin.classList.toggle('below',centered && y<50)
   $('minus').disabled=scale===1
   $('plus').disabled=scale===5
 }
 function fit() {
   scale=1
   // Reveal the painted margins on wide displays. Use the same scale on both axes.
-  mapHeight=Math.min(map.clientHeight,map.clientWidth*1.6)
+  mapHeight=Math.min(map.clientHeight,map.clientWidth*1.65)
   mapWidth=mapHeight*artWidth/artHeight
   mapX=map.clientWidth/2-mapWidth*.48
   mapY=0
@@ -221,10 +237,6 @@ function showEpisode(i,focus=false) {
   if (focus) centreOnPlace()
   else if (scale>1 || i===journey.length-1) fit()
   else drawMap()
-  if (stacked.matches && !$('viewer').open) {
-    const top=i===0?0:Math.max(0,map.offsetHeight+map.offsetTop-window.innerHeight*.27)
-    window.scrollTo({top,behavior:'instant'})
-  }
   document.title=name+' · Vanvas | The Ramayana Atlas'
 }
 function episodeButton(i,grid=false) {

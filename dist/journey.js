@@ -74,10 +74,10 @@ function episode(id, place, chapter, title, story, people, book, verses, detail 
 }
 const journey = [
   episode('ayodhya', 'ayodhya', 0, 'A kingdom awaits its king',
-    'Born on the banks of the Sarayu, Rama returns from Mithila with Sita. Ayodhya prepares to crown him. Before dawn, two old promises will change their lives.',
+    'Born on the banks of the Sarayu, Rama returns from Mithila with his bride, Sita. His father, King Dasharatha, plans to crown him. Queen Kaikeyi remembers two promises the king has yet to keep.',
     'Rama Sita Dasharatha Janaka Kausalya Bharata Shatrughna', 0, '18, 73–77'),
   episode('exile', 'ayodhya', 0, 'Fourteen years for a promise',
-    'Kaikeyi calls in two promises from King Dasharatha. Bharata will inherit the throne. Rama must leave for fourteen years. Sita and Lakshmana choose to go with him.',
+    'Kaikeyi claims her two promises. Her son Bharata will inherit the throne. Rama must leave for fourteen years. The order names Rama alone. Sita and his brother Lakshmana choose to go with him.',
     'Rama Sita Lakshmana Kaikeyi Dasharatha Bharata Manthara Sumitra Urmila Kausalya', 1, '9–11, 18–19, 27–31'),
   episode('river', 'ganga', 0, 'A friend at the river',
     'At the Ganga, Guha offers Rama the comforts of a king. Rama asks for a boat. As the three cross, Sita prays they will one day reach this bank again.',
@@ -116,7 +116,7 @@ const journey = [
     'Hanuman makes himself small enough to slip past the city’s defences. By moonlight he searches towers, courtyards and palaces for a woman he has never met.',
     'Hanuman Sita Ravana', 4, '2–5', 'The city walls'),
   episode('ring', 'lanka', 3, 'A ring beneath the ashoka trees',
-    'How can Sita trust a stranger in Lanka? Hanuman offers Rama’s signet ring. Sita sends back her own jewel, a token only Rama will recognise.',
+    'In Ashoka Vatika, a stranger brings Sita news of Rama. How can she trust him? Hanuman opens his hand. There lies Rama’s signet ring. Sita sends back a jewel only Rama will recognise.',
     'Sita Hanuman Rama Trijata Ravana', 4, '34–38', 'Ashoka Vatika'),
   episode('council', 'lanka', 3, 'The brother who spoke up',
     'Vibhishana urges his brother to return Sita. Ravana rejects his counsel. Vibhishana leaves Lanka and asks Rama for refuge. Rama gives his word to protect him.',
@@ -143,7 +143,7 @@ const journey = [
     'Vibhishana becomes king. When Rama questions Sita’s fidelity in public, she walks into the fire. Agni, the fire god, returns her unharmed and declares her faithful.',
     'Sita Agni Rama Vibhishana Lakshmana', 5, '112–118'),
   episode('flight', 'lanka', 5, 'The bridge from above',
-    'The Pushpaka rises over Lanka. Rama points out the battlefield and the long line of stones across the water. The places of their separation pass beneath them.',
+    'The Pushpaka, a flying chariot, rises over Lanka. Rama shows Sita the battlefield, then a line of stones across the sea. From the air she can see the bridge the vanaras built to reach her.',
     'Rama Sita Lakshmana Hanuman Vibhishana', 5, '121–123', 'Pushpaka'),
   episode('tara', 'kishkindha', 5, 'Sita asks for a stop',
     'Sita wants the women of Kishkindha to see Ayodhya with her. The Pushpaka lands, and Tara and the other vanara women join the flight home.',
@@ -155,6 +155,6 @@ const journey = [
     'Fourteen years after their meeting at Chitrakuta, Bharata places the sandals on Rama’s feet. The kingdom he held in trust belongs to his brother again.',
     'Bharata Rama Shatrughna Sita Lakshmana Hanuman', 5, '126–127'),
   episode('crown', 'ayodhya', 5, 'The coronation at last',
-    'Vasishta crowns Rama. Sita sits beside him. Around the throne stand the brothers, friends and allies who made the journey home possible.',
+    'The coronation Ayodhya planned fourteen years ago can finally begin. Vasishta crowns Rama. Sita sits beside him. Around them stand the brothers, friends and allies who brought them home.',
     'Rama Sita Hanuman Vasishta Bharata Lakshmana Shatrughna Sugriva Vibhishana Kausalya Sumitra Kaikeyi', 5, '128')
 ]

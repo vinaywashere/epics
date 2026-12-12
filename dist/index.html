@@ -7,10 +7,10 @@
   <title>Vanvas · The Ramayana Atlas</title>
   <link rel="preload" as="image" href="bharata.png">
   <link rel="preload" as="image" href="ayodhya.jpg">
-  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="atlas.css?v=13">
   <link rel="stylesheet" href="tour.css">
-  <script defer src="journey.js"></script>
-  <script defer src="atlas.js"></script>
+  <script defer src="journey.js?v=13"></script>
+  <script defer src="atlas.js?v=13"></script>
   <script defer src="tour.js"></script>
 </head>
 <body>
@@ -28,22 +28,26 @@
     </nav>
   </header>
   <main>
-    <section id="map" aria-label="Map of the journey" tabindex="0">
-      <div id="world">
-        <svg id="route" viewBox="0 0 1100 550" aria-hidden="true">
-          <path id="outbound" d="M600 134 Q581 136 559 152 L570 166 Q545 165 523 184 Q496 205 514 231 C482 246 438 218 410 249 L424 267 Q413 308 448 343 L466 326 C497 356 471 407 513 457 Q539 446 560 496"/>
-          <path id="returning" d="M560 496 Q553 448 513 457 C508 407 524 367 466 326 Q432 303 410 249 Q482 262 523 184 L570 166 Q586 161 589 142 L600 134"/>
-        </svg>
-        <div id="markers"></div>
+    <div class="map-panel">
+      <div class="map-key">
+        <div id="compass" aria-hidden="true"></div>
+        <div class="legend"><span>Exile</span><span>Return flight</span></div>
       </div>
-      <div id="compass" aria-hidden="true"></div>
-      <div class="legend"><span>Exile</span><span>Return flight</span></div>
+      <section id="map" aria-label="Map of the journey" tabindex="0">
+        <div id="world">
+          <svg id="route" viewBox="0 0 1100 550" aria-hidden="true">
+            <path id="outbound" d="M600 134 Q581 136 559 152 L570 166 Q545 165 523 184 Q496 205 514 231 C482 246 438 218 410 249 L424 267 Q413 308 448 343 L466 326 C497 356 471 407 513 457 Q539 446 560 496"/>
+            <path id="returning" d="M560 496 Q553 448 513 457 C508 407 524 367 466 326 Q432 303 410 249 Q482 262 523 184 L570 166 Q586 161 589 142 L600 134"/>
+          </svg>
+          <div id="markers"></div>
+        </div>
+      </section>
       <div id="tools">
-        <button aria-label="Zoom in" title="Zoom in" id="plus"><i data-icon="plus"></i></button>
         <button aria-label="Zoom out" title="Zoom out" id="minus"><i data-icon="minus"></i></button>
         <button aria-label="Full route" title="Full route" id="reset"><i data-icon="fit"></i></button>
+        <button aria-label="Zoom in" title="Zoom in" id="plus"><i data-icon="plus"></i></button>
       </div>
-    </section>
+    </div>
     <article aria-label="Episode">
       <div class="episode-body">
         <button id="art" aria-label="Enlarge painting"><img id="painting" alt=""><i data-icon="expand"></i></button>
@@ -53,7 +57,7 @@
           <h2 id="title"></h2>
           <p id="story"></p>
           <div id="castRow"></div>
-          <button id="enter"><i data-icon="sphere"></i><span>Explore in 360°</span></button>
+          <button id="enter" aria-label="Explore in 360°"><i data-icon="sphere"></i><span><span>Explore in </span>360°</span></button>
         </div>
       </div>
       <footer>
