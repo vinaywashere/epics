@@ -3,6 +3,7 @@ const map = $('map')
 const world = $('world')
 const panel = $('panel')
 const mobile = matchMedia('(max-width:800px)')
+const stacked = matchMedia('(max-width:800px), (orientation:portrait)')
 const icons = {
   map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
   people:'M15 20v-1a6 6 0 00-12 0v1M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7M15 4a3.5 3.5 0 010 7M17 13a5 5 0 014 5v2',
@@ -76,9 +77,10 @@ function drawMap() {
     pin.hidden=!selected && ((height<960 && key==='nandigrama' && active!=='nandigrama') ||
       (active==='nandigrama' && key==='ayodhya' && height<960) ||
       (compact && ['ganga','janasthana','pampa'].includes(key)))
-    const labelRoom=mobile.matches && !selected ? 92 : 130
+    const labelRoom=mobile.matches ? (selected?130:92) : (selected?164:Math.min(147,35+map.clientWidth*.143))
     const nearLeft=key==='panchavati' && mapX+width*places[key][1]/artWidth<labelRoom
-    pin.classList.toggle('west',west.has(key) && !nearLeft && !(selected && compact && key==='ganga'))
+    const replacesAyodhya=key==='nandigrama' && height<960 && !compact
+    pin.classList.toggle('west',west.has(key) && !nearLeft && !replacesAyodhya)
   }
   if (compact) {
     if (active==='janasthana') pins.get('panchavati').hidden=true
@@ -219,7 +221,7 @@ function showEpisode(i,focus=false) {
   if (focus) centreOnPlace()
   else if (scale>1 || i===journey.length-1) fit()
   else drawMap()
-  if (mobile.matches && !$('viewer').open) {
+  if (stacked.matches && !$('viewer').open) {
     const top=i===0?0:Math.max(0,map.offsetHeight+map.offsetTop-window.innerHeight*.27)
     window.scrollTo({top,behavior:'instant'})
   }
