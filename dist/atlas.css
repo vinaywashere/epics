@@ -27,8 +27,8 @@ header{
   background:linear-gradient(95deg,#0b2d2c,#061f21);border-bottom:1px solid var(--border);
   justify-content:space-between;box-shadow:0 3px 20px #0c150f3d;
 }
-.wordmark{gap:14px;color:var(--gold);text-align:left;font:600 1.81rem/.99 Cinzel,Georgia,serif;letter-spacing:.145em;text-transform:uppercase}
-.wordmark small{display:block;color:#f8e8cd;font:400 .72rem/1.1 var(--body);letter-spacing:.21em;margin-top:7px}
+.wordmark{gap:clamp(10px,1.1vw,18px);color:var(--gold);text-align:left;font:600 clamp(1.625rem,3vw,2.5rem)/1 Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.wordmark small{border-left:1px solid #efc880a6;padding-left:clamp(14px,1.4vw,23px);color:#f8e8cd;font:600 clamp(.8125rem,1.3vw,1.0625rem)/1.85 var(--body);letter-spacing:.17em}
 .sun{width:49px;height:49px;display:flex;align-items:center}
 .sun svg{width:100%;height:100%}
 nav{gap:clamp(18px,2.65vw,56px);height:100%}
@@ -207,9 +207,9 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
 }
 @media(min-width:801px) and (max-width:1080px){
  :root{--pad:22px}
- .wordmark{font-size:1.45rem;gap:8px}
+ .wordmark{gap:9px}
  .sun{width:41px}
- .wordmark small{font-size:.62rem}
+ .wordmark small{padding-left:12px;letter-spacing:.13em}
  nav{gap:18px}
  nav button{font-size:.9rem;gap:6px}
  .pin span{font-size:.94rem}
@@ -217,11 +217,19 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  .person{gap:5px;font-size:.87rem}
  .face{width:32px}
 }
+@media(min-width:801px) and (max-width:940px){
+ header{padding-inline:16px}
+ .wordmark{letter-spacing:.08em;gap:7px}
+ .wordmark small{font-size:.75rem;letter-spacing:.09em;padding-left:9px}
+ .sun{width:35px}
+ nav{gap:clamp(10px,calc(10vw - 70px),18px)}
+ #about{padding-left:10px}
+}
 @media(max-width:800px){
  :root{--header:62px;--pad:21px}
  header{padding:0 16px}
- .wordmark{font-size:1.31rem;gap:7px}
- .wordmark small{font-size:.58rem;letter-spacing:.1em;margin-top:4px}
+ .wordmark{font-size:1.375rem;gap:7px}
+ .wordmark small{font-size:.75rem;letter-spacing:.08em;padding-left:9px}
  .sun{width:35px;height:35px}
  nav{gap:16px}
  nav button{font-size:.85rem;gap:4px}
@@ -257,11 +265,13 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  #content{padding:16px}
  .person-list{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:620px){
+@media(max-width:720px){
  nav{gap:13px}
  nav button{font-size:.75rem;flex-direction:column;justify-content:center}
  nav i{width:19px;height:19px}
  nav button#about{width:20px}
+}
+@media(max-width:620px){
  .sun{display:none}
  .wordmark small{display:none}
  .wordmark{font-size:1.08rem;letter-spacing:.09em}
