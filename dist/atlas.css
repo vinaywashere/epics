@@ -44,7 +44,16 @@ article{min-height:0;min-width:0;display:flex;flex-direction:column;z-index:2;ba
 #art{display:block;position:relative;isolation:isolate;cursor:zoom-in;flex:1 1 0;width:100%;min-height:135px;overflow:hidden}
 #art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 21%;transition:transform .75s}
 #art:hover img{transform:scale(1.035)}
+/* Keep low details such as the line and Angada’s foot inside wide frames. */
+#art.complete{container-type:size}
+#art.complete:before{content:"";position:absolute;inset:-15px;background:var(--painting) center/cover;filter:blur(13px) brightness(.64)}
+#art.complete img{width:min(100%,200cqh);height:min(100%,68cqw);margin:auto;object-position:50% 50%;mask-image:linear-gradient(to top,transparent,#000 9%)}
+@container (min-aspect-ratio:2/1){
+ #art.complete img{mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent)}
+}
 #art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),#09282865 17%,transparent 40%);pointer-events:none}
+#art.complete:after{background:linear-gradient(to top,var(--ink),transparent 11%)}
+#art.complete+.copy{margin-top:0;padding-top:6px}
 #art i{position:absolute;top:18px;right:18px;border:1px solid #ffe6b576;background:#091c1bbd;border-radius:50%;padding:9px;width:37px;height:37px;color:var(--paper)}
 .copy{padding:0 var(--pad) 22px;position:relative;margin-top:-10px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(9px,1.55vh,20px);flex:none}
 .eyebrow,.kicker,#sceneNumber,.panel-section{font:600 .75rem/1.35 var(--body);color:var(--gold);text-transform:uppercase;letter-spacing:.18em}
@@ -129,6 +138,10 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
 .panel-section{display:block;margin:24px 0 5px}
 #content> :first-child{margin-top:0}
 #find{width:100%;background:#061f20;padding:13px 15px;border:1px solid var(--border);border-radius:7px}
+.sceneSearch{position:sticky;top:72px;z-index:2;background:#0a2929;padding:8px 0}
+#find::placeholder{color:#adbfba}
+.sceneSearch+#results .panel-section:first-child{margin-top:12px}
+@media(max-width:800px){.sceneSearch{top:66px}}
 .person-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .person-list .person{font-size:1rem;text-align:left;min-height:34px}
 .person-list .face{width:44px}
@@ -143,6 +156,9 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
   position:relative;container-type:inline-size;
  }
  #art{max-height:72cqw;min-height:calc(var(--overlap) + 90px)}
+ #art.complete img{margin:0 0 0 auto;height:min(100%,55cqw)}
+ #art.complete+.copy{margin-top:calc(-1 * var(--overlap));padding-top:0}
+ #art.complete:after{background:linear-gradient(to top,var(--ink),transparent 11%),radial-gradient(ellipse 52% calc(var(--overlap)*1.75) at bottom left,#041d1fff 10%,#041d1fb5 56%,transparent 100%)}
  #art:after{background:linear-gradient(to top,var(--ink) 2px,#092828db calc(var(--overlap) * .45),#05181785 var(--overlap),transparent calc(var(--overlap) * 1.85))}
  .copy{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
@@ -176,6 +192,9 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  main{grid-template-columns:1fr;grid-template-rows:27dvh minmax(min-content,1fr)}
  article{--pad:4vw;--space:clamp(10px,1.2dvh,18px);border-left:0;border-top:1px solid var(--border)}
  #art{min-height:170px;max-height:68vw}
+ #art.complete+.copy{margin-top:0;padding-top:6px}
+ #art.complete:after{background:linear-gradient(to top,var(--ink),transparent 11%)}
+ #art.complete img{height:min(100%,65cqw);margin:auto}
  #story{font-size:clamp(1rem,2vw,1.3rem)}
  .pin span{font-size:1rem;padding:3px 7px}
  .pin.active span{font-size:1.12rem;padding:5px 10px}
@@ -398,6 +417,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
  #previous,#next{height:36px;min-height:36px;padding-block:5px}
 }
 #map.overview .pin:not(.active) span{display:none}
+#map .pin[aria-label="Mithila"]:not(.active,:hover,:focus-visible) span{display:none}
 #map.overview .pin:not(.active):before{width:7px;height:7px;border-width:1.5px}
 #map.overview .pin:not(.active){width:18px;height:18px}
 #map.overview .pin.active span{font-size:1rem;margin-top:0;top:50%;padding:4px 7px}

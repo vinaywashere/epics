@@ -17,6 +17,9 @@ const touches=new Map()
 
 // The narrowest opening frame that still includes the action, measured against the whole painting.
 const framing={
+  bow:[.54,.71], boons:[.41,.56], rekha:[.55,.79], hermit:[.5,.69],
+  anklets:[.5,.68], vali:[.41,.82], envoy:[.51,.65], burning:[.49,.88],
+  jewel:[.5,.64], squirrel:[.53,.72], angada:[.58,.69], garuda:[.5,.81], lamps:[.51,.59],
   ayodhya:[.47,.46], exile:[.48,.42], river:[.4,.69], forest:[.43,.57],
   sandals:[.49,.53], sages:[.49,.65], shurpanakha:[.48,.66], appeal:[.54,.75],
   deer:[.51,.78], jatayu:[.54,.78], shabari:[.45,.59], alliance:[.50,.64],
@@ -28,6 +31,19 @@ const framing={
 
 // Positions are measured in the unprojected paintings. Each detail is tied to its own artwork.
 const details={
+  bow:[.49,.23,'The sound of thunder','The snap shakes the earth. Janaka has seen enough to know that Rama has met his challenge.'],
+  boons:[.56,.67,'A gift refused','Kaikeyi first offers Manthara an ornament for the happy news. Manthara throws the gift aside.'],
+  rekha:[.327,.866,'The glowing line','Valmiki has Lakshmana call on the forest deities to guard Sita. Later storytellers give that protection a visible shape.'],
+  hermit:[.68,.15,'A face behind the disguise','The crowns in the clouds let us see what Sita cannot. A guest asking for food is the king of Lanka.'],
+  anklets:[.51,.69,'A trail from the sky','Sita spotted vanaras on a mountain below. She wrapped her ornaments in cloth and dropped a clue that might reach Rama.'],
+  vali:[.598,.455,'The garland','Lakshmana marks Sugriva with a flowering vine. Look for it on the brother in purple.'],
+  envoy:[.432,.49,'A voice in the court','The man in white is Ravana’s brother Vibhishana. He argues that the king must spare a messenger, even one bearing unwelcome news.'],
+  burning:[.203,.119,'The fire that spares Hanuman','On hearing of his punishment, Sita asks Agni to keep the flames cool against Hanuman’s skin.'],
+  jewel:[.407,.54,'The chudamani','Rama remembers the day of the wedding, when Sita’s mother gave her this jewel.'],
+  squirrel:[.588,.659,'Three stripes','Look just beneath Rama’s fingers. This folk tale gives the palm squirrel’s markings a place in the building of Ram Setu.'],
+  angada:[.499,.854,'The planted foot','In Tulsidas’s telling, even Ravana steps forward. Angada tells him to bow at Rama’s feet instead.'],
+  garuda:[.557,.22,'The eagle king','Garuda’s arrival scatters the serpents. His touch closes the brothers’ wounds and brings back their strength.'],
+  lamps:[.605,.335,'A diya for the journey','Sita holds a small clay lamp. Its light is repeated along the river, one flame for each welcome.'],
   ayodhya:[.74,.36,'The river city','Beyond the palace roofs lies the Sarayu, the river on whose banks Rama was born.'],
   exile:[.37,.36,'Lakshmana’s choice','The decree binds Rama alone. His younger brother chooses fourteen years beside him.'],
   river:[.15,.5,'Guha on the bank','Guha offers a king’s hospitality. Rama, living as an ascetic, accepts only what the crossing requires.'],
@@ -210,11 +226,9 @@ function openViewer(i,wrap=true) {
   ready=false
   viewport.style.opacity=0
   $('sceneName').textContent=row.title
-  $('sceneNumber').textContent=(i?i+' / '+(journey.length-1)+' · ':'Prologue · ')+(row.detail||locationName(row))
-  $('before').disabled=i<=1
+  $('sceneNumber').textContent=(i+1)+' / '+journey.length+' · '+locationName(row)+(row.detail?' · '+row.detail:'')
+  $('before').disabled=i===0
   $('after').disabled=i===journey.length-1
-  $('before').hidden=i===0
-  $('after').hidden=i===0
   setMode(wrap)
   resetView()
   const image=new Image()
