@@ -297,6 +297,39 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  #next,#previous{min-height:40px;height:40px}
  #tools{height:61px}
 }
+/* One continuous desktop ribbon, with the chapter counter centered on the screen. */
+main:has(> footer){grid-template-rows:minmax(0,1fr) auto}
+main:has(> footer) .map-panel{grid-template-rows:minmax(0,1fr)}
+main>footer{
+ grid-column:1/-1;z-index:3;display:grid;grid-template-columns:25% 1fr auto auto 1fr 25%;
+ gap:0;padding:clamp(7px,1.35dvh,18px) 0;min-height:var(--header);
+}
+main>footer .map-key{grid-column:1;justify-content:center;gap:clamp(6px,1vw,22px);padding:0;border:0}
+main>footer #compass{width:clamp(28px,min(3.55vw,5.5dvh),60px);flex:none}
+main>footer .legend{flex-flow:row nowrap;gap:clamp(8px,1.3vw,28px);font-size:clamp(.8125rem,1.17vw,1rem);white-space:nowrap}
+main>footer .legend span{gap:clamp(5px,.6vw,10px)}
+main>footer .legend span:before{width:clamp(15px,1.95vw,34px)}
+main>footer #previous{grid-column:3;margin-right:13px}
+main>footer #position{grid-column:4}
+main>footer #next{grid-column:5/-1;justify-self:end;width:calc(100% - var(--pad));margin-right:var(--pad)}
+@media(max-width:940px){
+ main>footer .map-key{gap:5px}
+ main>footer #compass{width:27px}
+ main>footer .legend{gap:8px;font-size:.75rem}
+ main>footer .legend span{gap:4px}
+ main>footer .legend span:before{width:15px;border-top-width:2px}
+}
+/* Keep zoom and reset over the Arabian Sea, clear of the journey south. */
+main:has(> footer) #tools{
+ position:absolute;left:clamp(5px,2.8cqw,16px);bottom:max(4%,calc(50% - 96cqw));height:auto;flex-direction:column-reverse;
+ gap:0;background:#031f2185;border:1px solid #edce8c66;border-radius:8px;box-shadow:0 2px 6px #03191833;
+}
+main:has(> footer) #tools button{
+ width:clamp(24px,10cqw,33px);height:auto;aspect-ratio:1;border:0;border-radius:0;
+}
+main:has(> footer) #tools button:disabled{opacity:.6}
+main:has(> footer) #tools i{width:clamp(15px,6cqw,18px);height:auto;aspect-ratio:1;filter:drop-shadow(0 1px 2px #001216)}
+main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 /* A short overview leaves the painting, complete caption and navigation together. */
 @media(orientation:portrait), (max-width:559px), (max-width:800px) and (min-height:541px){
  .map-panel{grid-template-rows:1fr}

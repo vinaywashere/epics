@@ -4,6 +4,22 @@ const world = $('world')
 const panel = $('panel')
 const mobile = matchMedia('(max-width:800px)')
 const stacked = matchMedia('(orientation:portrait), (max-width:559px), (max-width:800px) and (min-height:541px)')
+const desktop = matchMedia('(min-width:801px) and (min-height:541px) and (orientation:landscape)')
+
+// Only the compass and route key move. Zoom controls always belong to the map.
+function arrangeFooter() {
+  const footer=document.querySelector('footer')
+  const key=document.querySelector('.map-key')
+  if (desktop.matches) {
+    document.querySelector('main').append(footer)
+    footer.prepend(key)
+  } else if (footer.contains(key)) {
+    document.querySelector('article').append(footer)
+    map.before(key)
+  }
+}
+desktop.addEventListener('change',arrangeFooter)
+arrangeFooter()
 const icons = {
   map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
   people:'M15 20v-1a6 6 0 00-12 0v1M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7M15 4a3.5 3.5 0 010 7M17 13a5 5 0 014 5v2',
@@ -108,10 +124,11 @@ function drawMap() {
 }
 function fit() {
   scale=1
-  // Reveal the painted margins on wide displays. Use the same scale on both axes.
-  mapHeight=Math.min(map.clientHeight,map.clientWidth*1.65)
+  // Fill the taller desktop pane without stretching the painting or losing the western stops.
+  mapHeight=Math.min(map.clientHeight,map.clientWidth*(desktop.matches ? 2.1 : 1.65))
   mapWidth=mapHeight*artWidth/artHeight
   mapX=map.clientWidth/2-mapWidth*.48
+  if (desktop.matches) mapX=Math.max(mapX,map.clientWidth*.09-mapWidth*places.panchavati[1]/artWidth)
   mapY=0
   drawMap()
 }
