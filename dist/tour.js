@@ -217,11 +217,11 @@ function resetView() {
 }
 function openViewer(i,wrap=true) {
   if (!journey[i]) return
+  cancelStep()
   if (panel.open) panel.close()
   if (!viewer.open) viewer.showModal()
   if (current!==i) showEpisode(i)
   const row=journey[i]
-  viewer.style.setProperty('--backdrop','url("thumb-'+row.image+'")')
   const request=++loadId
   ready=false
   viewport.style.opacity=0
@@ -231,10 +231,15 @@ function openViewer(i,wrap=true) {
   $('after').disabled=i===journey.length-1
   setMode(wrap)
   resetView()
-  const image=new Image()
-  image.onload=()=>{
+  const frame=preparePainting(i,'high')
+  const image=frame.image
+  function present() {
     if(request!==loadId || !viewer.open) return
-    whole.src=row.image
+    if (!image.naturalWidth) {
+      $('caption').textContent='This painting could not load. Reopen the scene to try again.'
+      return
+    }
+    whole.src=image.src
     whole.alt=row.title
     if (paintFrame && location.protocol!=='file:') {
       try {
@@ -249,10 +254,8 @@ function openViewer(i,wrap=true) {
     redraw()
     viewport.style.opacity=1
   }
-  image.onerror=()=>{
-    if (request===loadId) $('caption').textContent='This painting could not load. Reopen the scene to try again.'
-  }
-  image.src=row.image
+  if (frame.decoded) present()
+  else frame.ready.then(present)
   viewport.focus({preventScroll:true})
 }
 function magnify(factor) {
@@ -260,8 +263,8 @@ function magnify(factor) {
   zoomLevel=clamp(zoomLevel*factor,1,4)
   redraw()
 }
-$('before').onclick=()=>openViewer(current-1,panorama)
-$('after').onclick=()=>openViewer(current+1,panorama)
+$('before').onclick=()=>stepEpisode(-1,true)
+$('after').onclick=()=>stepEpisode(1,true)
 $('leave').onclick=()=>viewer.close()
 $('allViews').onclick=()=>{viewer.close();viewGallery()}
 $('mode').onclick=()=>setMode(!panorama)
@@ -270,6 +273,7 @@ $('zoomOut').onclick=()=>magnify(1/1.24)
 $('restore').onclick=resetView
 $('spin').onclick=toggleSpin
 viewer.onclose=()=>{
+  cancelStep()
   stopMotion()
   loadId++
   ready=false

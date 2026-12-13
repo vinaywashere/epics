@@ -79,8 +79,10 @@ function drawMap() {
   const marginX=map.clientWidth-width
   const marginY=map.clientHeight-height
   mapX=marginX>0 ? marginX/2 : clamp(mapX,marginX,0)
-  mapY=marginY>0 ? marginY/2 : clamp(mapY,marginY,0)
+  const coast=desktop.matches && marginY>1 && marginY<map.clientHeight*.13
+  mapY=marginY>0 ? (coast?0:marginY/2) : clamp(mapY,marginY,0)
   world.classList.toggle('framed',marginX>1 || marginY>1)
+  world.classList.toggle('coast',coast)
   world.style.width=width+'px'
   world.style.height=height+'px'
   world.style.transform='translate('+mapX+'px,'+mapY+'px)'
@@ -89,6 +91,7 @@ function drawMap() {
   const overview=height<320 || map.clientWidth<230
   map.classList.toggle('overview',overview)
   map.classList.toggle('mini',height<240)
+  map.classList.toggle('tiny',height<190)
   for (const [key,pin] of pins) {
     const selected=key===active
     pin.classList.toggle('active',selected)
@@ -97,7 +100,7 @@ function drawMap() {
       (key==='ayodhya' && active==='mithila' && scale===1) ||
       (height<960 && key==='nandigrama' && active!=='nandigrama') ||
       (active==='nandigrama' && key==='ayodhya' && height<960) ||
-      (compact && ['ganga','janasthana','pampa'].includes(key)))
+      (compact && ['ganga','janasthana'].includes(key)))
     const labelRoom=mobile.matches ? (selected?130:92) : (selected?138:Math.min(147,45+map.clientWidth*.16))
     const nearLeft=key==='panchavati' && mapX+width*places[key][1]/artWidth<labelRoom
     const replacesAyodhya=key==='nandigrama' && height<960 && !compact
@@ -107,7 +110,6 @@ function drawMap() {
   if (compact) {
     if (active==='mithila') pins.get('ayodhya').hidden=true
     if (active==='janasthana') pins.get('panchavati').hidden=true
-    if (active==='pampa') pins.get('kishkindha').hidden=true
     if (active==='ganga') pins.get('prayaga').hidden=true
   }
   // Keep the chosen name in the map, even when the panel is narrower than two labels.
@@ -118,18 +120,26 @@ function drawMap() {
   const right=map.clientWidth-x-(stacked.matches?48:0)
   const left=x-(stacked.matches && y<58?48:0)
   if (left<room || right<room) pin.classList.toggle('west',left>right)
-  if (overview && active==='pampa' && right>=room) pin.classList.remove('west')
+  if (overview && stacked.matches && scale===1) {
+    // Keep the two sides of the bend, and the short northern legs, independently tappable.
+    pin.classList.toggle('west',['panchavati','janasthana','chitrakuta','ganga'].includes(active))
+  }
   const centered=left<room && right<room
   pin.classList.toggle('above',centered && y>=50)
   pin.classList.toggle('below',centered && y<50)
+  const px=mapX+width*places.pampa[1]/artWidth
+  const py=mapY+height*places.pampa[2]/artHeight
+  const pampa=pins.get('pampa')
+  pampa.classList.toggle('under',scale===1 || (px>42 && px<map.clientWidth-42 && py<map.clientHeight-45))
+  pampa.classList.toggle('west',px>map.clientWidth/2)
   $('minus').disabled=scale===1
   $('plus').disabled=scale===5
 }
 function fit() {
   scale=1
-  // Fill the taller desktop pane without stretching the painting or losing the western stops.
+  // Leave a little more of both coasts in view, keeping the painted map and route at 2:1.
   const mithila=journey[current].place==='mithila'
-  mapHeight=Math.min(map.clientHeight,map.clientWidth*(mithila ? 1.52 : desktop.matches ? 2.1 : 1.65))
+  mapHeight=Math.min(map.clientHeight*(desktop.matches ? .94 : 1),map.clientWidth*(mithila ? 1.52 : desktop.matches ? 1.9 : 1.65))
   mapWidth=mapHeight*artWidth/artHeight
   mapX=map.clientWidth/2-mapWidth*.48
   if (desktop.matches) mapX=Math.max(mapX,map.clientWidth*.09-mapWidth*places.panchavati[1]/artWidth)
@@ -237,6 +247,80 @@ function chapterName(i) { return chapters[journey[i].chapter] }
 function locationName(row) {
   return places[row.place][0]
 }
+// Focal points for wide desktop crops and narrow portrait crops, in percent.
+const focusPoints={
+  ayodhya:[46,16], bow:[54,26], boons:[32,19], river:[42,44], forest:[34,31],
+  sages:[46,52], appeal:[68,2], deer:[52,29], rekha:[50,78], hermit:[52,4],
+  jatayu:[55,10], shabari:[37,37], alliance:[46,58], anklets:[49,44],
+  vali:[27,39], leap:[57,2], lanka:[48,16], ring:[29,35], envoy:[52,0],
+  burning:[22,5], jewel:[48,12], council:[55,12], bridge:[24,9],
+  squirrel:[47,36], angada:[66,44], garuda:[50,4], indrajit:[49,37],
+  mountain:[50,1], duel:[58,21], lament:[40,46], flight:[30,20],
+  messenger:[33,43], reunion:[52,72], lamps:[49,17]
+}
+const lowDetails=new Set(['rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
+const deepFrames=new Set(['rekha','angada','burning','garuda'])
+// Decode neighbours before navigation. Keep a small window, not all 41 full-size images.
+const paintings=new Map()
+function preparePainting(i,priority='low') {
+  let entry=paintings.get(i)
+  if (entry) {
+    if (priority==='high') entry.image.fetchPriority='high'
+    return entry
+  }
+  const image=new Image()
+  image.fetchPriority=priority
+  image.decoding='async'
+  image.src=journey[i].image
+  entry={image,decoded:false}
+  paintings.set(i,entry)
+  entry.ready=image.decode().catch(async()=>{
+    if (image.naturalWidth) return
+    // A failed full-size request should not leave a previous scene on screen.
+    image.src='thumb-'+journey[i].image
+    await image.decode().catch(()=>{})
+    if (paintings.get(i)===entry) paintings.delete(i)
+  }).then(()=>{entry.decoded=true})
+  return entry
+}
+function warmNeighbours(i) {
+  const next=(i+1)%journey.length
+  const limited=navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType||'')
+  const keep=new Set([i,next,i-1])
+  if (!limited && i+2<journey.length) keep.add(i+2)
+  for (const key of paintings.keys()) if (!keep.has(key)) paintings.delete(key)
+  if (navigator.connection?.saveData) return
+  const first=preparePainting(next,'auto')
+  if (!limited) first.ready.then(()=>{
+    if (current!==i) return
+    if (i>0) preparePainting(i-1)
+    if (i+2<journey.length) preparePainting(i+2)
+  })
+}
+// On a cold or slow connection keep the last coherent frame until the new one is ready.
+// Rapid taps advance from the requested index, and only the latest request may commit.
+let pendingStep=null
+function stepEpisode(delta,inViewer=false) {
+  const from=pendingStep?.index ?? current
+  const index=inViewer ? clamp(from+delta,0,journey.length-1) : Math.max(0,from+delta)%journey.length
+  const request=pendingStep={index}
+  const frame=preparePainting(index,'high')
+  const commit=()=>{
+    if (request!==pendingStep) return
+    cancelStep()
+    if (inViewer) openViewer(index,panorama)
+    else showEpisode(index)
+  }
+  if (frame.decoded) commit()
+  else {
+    document.body.classList.add('loading-step')
+    frame.ready.then(commit)
+  }
+}
+function cancelStep() {
+  pendingStep=null
+  document.body.classList.remove('loading-step')
+}
 // A shared scene link opens directly on the corresponding map pin.
 const anchors={rekha:'lakshman-rekha',hermit:'sita-haran',burning:'lanka-dahan',bridge:'ram-setu',mountain:'sanjeevani',lamps:'diwali'}
 function anchor(row) { return anchors[row.id] || row.id }
@@ -247,6 +331,7 @@ function openLinkedScene() {
   showEpisode(Math.max(i,0))
 }
 function showEpisode(i,focus=false) {
+  cancelStep()
   const previousPlace=journey[current].place
   current=i
   if (panel.open) panel.close()
@@ -257,10 +342,19 @@ function showEpisode(i,focus=false) {
   $('place').classList.toggle('long',name.length>11)
   $('title').textContent=row.title
   $('story').textContent=row.story
-  $('painting').src=row.image
-  $('art').classList.toggle('complete',['rekha','hermit','angada','garuda','squirrel','anklets','burning'].includes(row.id))
-  $('art').style.setProperty('--painting','url("thumb-'+row.image+'")')
-  $('painting').alt=row.title+' in '+name
+  const {image}=preparePainting(i,'high')
+  const old=$('painting')
+  if (old!==image) {
+    old.removeAttribute('id')
+    image.id='painting'
+    old.replaceWith(image)
+  }
+  image.alt=row.title+' in '+name
+  const [x,y]=focusPoints[row.id]||[50,21]
+  $('art').style.setProperty('--focus',x+'% '+y+'%')
+  $('art').classList.toggle('boundary',row.id==='rekha')
+  $('art').classList.toggle('complete',lowDetails.has(row.id))
+  $('art').classList.toggle('deep',deepFrames.has(row.id))
   $('art').setAttribute('aria-label','View full painting · '+row.title)
   const visible=row.people.slice(0,i===0?2:3)
   const more=row.people.length-visible.length
@@ -278,6 +372,7 @@ function showEpisode(i,focus=false) {
     url.hash=i?anchor(row):''
     if(url.href!==location.href) history.replaceState(null,'',url)
   }
+  warmNeighbours(i)
 }
 function episodeButton(i,grid=false) {
   const row=journey[i]
@@ -286,6 +381,7 @@ function episodeButton(i,grid=false) {
     '<img src="thumb-'+row.image+'" loading="lazy" alt=""><span><small>'+label+'</small><strong>'+row.title+'</strong></span></button>'
 }
 function showPanel(title,html,back=null,wide=false) {
+  cancelStep()
   $('panelTitle').textContent=title
   $('panelBack').hidden=!back
   $('panelBack').onclick=back
@@ -387,8 +483,8 @@ $('panoramas').onclick=()=>viewGallery()
 $('characters').onclick=()=>characterIndex()
 $('about').onclick=about
 $('routeTab').onclick=()=>{fit();map.focus({preventScroll:true})}
-$('previous').onclick=()=>showEpisode(Math.max(0,current-1))
-$('next').onclick=()=>showEpisode((current+1)%journey.length)
+$('previous').onclick=()=>stepEpisode(-1)
+$('next').onclick=()=>stepEpisode(1)
 $('art').onclick=()=>openViewer(current,false)
 $('enter').onclick=()=>openViewer(current)
 fit()

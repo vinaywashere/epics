@@ -3,7 +3,7 @@
   border-radius:0;padding:0;background:#031515;overflow:hidden
 }
 #viewer[open]{display:flex;flex-direction:column}
-#viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none;transition:opacity .24s;background-repeat:repeat-x}
+#viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none;background-repeat:repeat-x}
 #viewport.pan{cursor:grab}
 #viewport.pan:active{cursor:grabbing}
 #whole,#sphere{width:100%;height:100%;display:block;object-fit:contain}
@@ -59,8 +59,7 @@
   }
   #viewer:before{
     content:"";position:absolute;inset:-25px;z-index:-1;
-    background:linear-gradient(#071c1ed9,#071c1e77,#061d1eea),var(--backdrop) center/cover;
-    filter:blur(20px);
+    background:radial-gradient(ellipse at center,#154546,#061d1e 72%);
   }
   #viewport,#viewport:not(.pan){
     grid-row:2;position:relative;inset:auto;align-self:center;
