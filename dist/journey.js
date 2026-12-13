@@ -73,8 +73,11 @@ Indra:'The celestial king sends Matali and his chariot to assist Rama.',
 Agni:'The fire deity brings Sita out of the flames and declares her faithful.',
 Vasishta:'The royal priest presides over the coronation that Ayodhya has awaited for fourteen years.'}
 
+function artFile(id) {
+  return id+'.jpg'+(id==='bow' ? '?v=23' : '')
+}
 function episode(id, place, chapter, title, story, people, book, verses, detail = '') {
-  return { id, place, chapter, title, story, people: people.split(' '), book, verses, detail, image: id + '.jpg' }
+  return { id, place, chapter, title, story, people: people.split(' '), book, verses, detail, image: artFile(id) }
 }
 const journey = [
   episode('ayodhya', 'ayodhya', 0, 'The prince of Ayodhya',

@@ -79,10 +79,9 @@ function drawMap() {
   const marginX=map.clientWidth-width
   const marginY=map.clientHeight-height
   mapX=marginX>0 ? marginX/2 : clamp(mapX,marginX,0)
-  const coast=desktop.matches && marginY>1 && marginY<map.clientHeight*.13
-  mapY=marginY>0 ? (coast?0:marginY/2) : clamp(mapY,marginY,0)
-  world.classList.toggle('framed',marginX>1 || marginY>1)
-  world.classList.toggle('coast',coast)
+  mapY=marginY>0 ? marginY*.446 : clamp(mapY,marginY,0)
+  world.classList.toggle('framed',marginX>1)
+  world.classList.toggle('extended',marginY>0)
   world.style.width=width+'px'
   world.style.height=height+'px'
   world.style.transform='translate('+mapX+'px,'+mapY+'px)'
@@ -90,15 +89,14 @@ function drawMap() {
   const compact=height<590 || map.clientWidth*scale<525
   const overview=height<320 || map.clientWidth<230
   map.classList.toggle('overview',overview)
+  map.classList.toggle('full-route',scale===1)
   map.classList.toggle('mini',height<240)
   map.classList.toggle('tiny',height<190)
   for (const [key,pin] of pins) {
     const selected=key===active
     pin.classList.toggle('active',selected)
     pin.setAttribute('aria-pressed',selected)
-    pin.hidden=!selected && ((key==='mithila' && (compact || journey[current].chapter!==0 || mapX+width*places.mithila[1]/artWidth>map.clientWidth-18)) ||
-      (key==='ayodhya' && active==='mithila' && scale===1) ||
-      (height<960 && key==='nandigrama' && active!=='nandigrama') ||
+    pin.hidden=!selected && ((height<960 && key==='nandigrama' && active!=='nandigrama') ||
       (active==='nandigrama' && key==='ayodhya' && height<960) ||
       (compact && ['ganga','janasthana'].includes(key)))
     const labelRoom=mobile.matches ? (selected?130:92) : (selected?138:Math.min(147,45+map.clientWidth*.16))
@@ -108,7 +106,6 @@ function drawMap() {
     pin.classList.toggle('west',rightEdge || (west.has(key) && !nearLeft && !replacesAyodhya))
   }
   if (compact) {
-    if (active==='mithila') pins.get('ayodhya').hidden=true
     if (active==='janasthana') pins.get('panchavati').hidden=true
     if (active==='ganga') pins.get('prayaga').hidden=true
   }
@@ -127,6 +124,28 @@ function drawMap() {
   const centered=left<room && right<room
   pin.classList.toggle('above',centered && y>=50)
   pin.classList.toggle('below',centered && y<50)
+  // Make room for both northern cities without moving the map between episodes.
+  const mithila=pins.get('mithila')
+  const mx=mapX+width*places.mithila[1]/artWidth
+  const my=mapY+height*places.mithila[2]/artHeight
+  const above=scale===1 || my>48
+  mithila.classList.toggle('north',above)
+  if (above) {
+    const half=mithila.firstElementChild.offsetWidth/2+5
+    const dx=clamp(mx,half,map.clientWidth-half)-mx
+    mithila.style.setProperty('--shift',clamp(dx,-half+10,half-10)+'px')
+  }
+  const city=pins.get('ayodhya')
+  const adjacent=pins.get('nandigrama')
+  city.classList.toggle('pair',!adjacent.hidden)
+  if (scale===1) {
+    city.classList.add('west')
+    adjacent.classList.add('west')
+    if (['ayodhya','nandigrama'].includes(active) || (overview && ['ganga','prayaga'].includes(active))) {
+      pin.classList.remove('above','below')
+      pin.classList.toggle('west',active!=='prayaga')
+    }
+  }
   const px=mapX+width*places.pampa[1]/artWidth
   const py=mapY+height*places.pampa[2]/artHeight
   const pampa=pins.get('pampa')
@@ -137,12 +156,14 @@ function drawMap() {
 }
 function fit() {
   scale=1
-  // Leave a little more of both coasts in view, keeping the painted map and route at 2:1.
-  const mithila=journey[current].place==='mithila'
-  mapHeight=Math.min(map.clientHeight*(desktop.matches ? .94 : 1),map.clientWidth*(mithila ? 1.52 : desktop.matches ? 1.9 : 1.65))
+  // Fit the full route between Panchavati and Mithila, keeping the original 2:1 projection.
+  mapHeight=Math.min(map.clientHeight*(desktop.matches ? .95 : 1),map.clientWidth*1.82)
   mapWidth=mapHeight*artWidth/artHeight
-  mapX=map.clientWidth/2-mapWidth*.48
-  if (desktop.matches) mapX=Math.max(mapX,map.clientWidth*.09-mapWidth*places.panchavati[1]/artWidth)
+  const westX=mapWidth*places.panchavati[1]/artWidth
+  const eastX=mapWidth*places.mithila[1]/artWidth
+  const free=map.clientWidth-(eastX-westX)
+  const leftPad=stacked.matches ? free/2 : Math.max(16,Math.min(free/2,free-41))
+  mapX=leftPad-westX
   mapY=0
   drawMap()
 }
@@ -237,7 +258,7 @@ function portraitStyle(name) {
   const [id,x,y,k]=portrait
   const px=(x*k-.5)/(k-1)*100
   const py=(y*k/2-.5)/(k/2-1)*100
-  return 'background-image:url(thumb-'+id+'.jpg);background-size:'+k*100+'% auto;background-position:'+px+'% '+py+'%'
+  return 'background-image:url(thumb-'+artFile(id)+');background-size:'+k*100+'% auto;background-position:'+px+'% '+py+'%'
 }
 function person(name) {
   const face='<span class="face" style="'+portraitStyle(name)+'"></span>'
@@ -258,7 +279,7 @@ const focusPoints={
   mountain:[50,1], duel:[58,21], lament:[40,46], flight:[30,20],
   messenger:[33,43], reunion:[52,72], lamps:[49,17]
 }
-const lowDetails=new Set(['rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
+const lowDetails=new Set(['bow','rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
 const deepFrames=new Set(['rekha','angada','burning','garuda'])
 // Decode neighbours before navigation. Keep a small window, not all 41 full-size images.
 const paintings=new Map()
@@ -332,7 +353,6 @@ function openLinkedScene() {
 }
 function showEpisode(i,focus=false) {
   cancelStep()
-  const previousPlace=journey[current].place
   current=i
   if (panel.open) panel.close()
   const row=journey[i]
@@ -364,7 +384,7 @@ function showEpisode(i,focus=false) {
   $('progress').style.width=(i+1)/journey.length*100+'%'
   $('next').textContent=i===journey.length-1?'Return to the start':i===0?'Begin the journey':'Next episode'
   if (focus) centreOnPlace()
-  else if (scale>1 || i===journey.length-1 || row.place==='mithila' || previousPlace==='mithila') fit()
+  else if (scale>1 || i===journey.length-1) fit()
   else drawMap()
   document.title=name+' · Vanvas | The Ramayana Atlas'
   if (location.protocol!=='file:') {
@@ -444,7 +464,7 @@ function profile(name) {
   const back=search!==undefined?()=>characterIndex(search):panel.open?showCast:null
   const indices=journey.flatMap((row,i)=>row.people.includes(name)?[i]:[])
   const image=portraits[name]?.[0]
-  const banner=image?'<img class="banner" src="'+image+'.jpg" alt="">':'<span class="face profile-face" style="'+portraitStyle(name)+'"></span>'
+  const banner=image?'<img class="banner" src="'+artFile(image)+'" alt="">':'<span class="face profile-face" style="'+portraitStyle(name)+'"></span>'
   showPanel(name,banner+'<p>'+cast[name]+'</p><div class="panel-section">In the story</div>'+indices.map(i=>episodeButton(i)).join(''),back)
 }
 function about() {

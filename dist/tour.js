@@ -31,7 +31,7 @@ const framing={
 
 // Positions are measured in the unprojected paintings. Each detail is tied to its own artwork.
 const details={
-  bow:[.49,.23,'The sound of thunder','The snap shakes the earth. Janaka has seen enough to know that Rama has met his challenge.'],
+  bow:[.431,.451,'The sound of thunder','The snap shakes the earth. Janaka has seen enough to know that Rama has met his challenge.'],
   boons:[.56,.67,'A gift refused','Kaikeyi first offers Manthara an ornament for the happy news. Manthara throws the gift aside.'],
   rekha:[.327,.866,'The glowing line','Valmiki has Lakshmana call on the forest deities to guard Sita. Later storytellers give that protection a visible shape.'],
   hermit:[.68,.15,'A face behind the disguise','The crowns in the clouds let us see what Sita cannot. A guest asking for food is the king of Lanka.'],

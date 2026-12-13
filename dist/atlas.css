@@ -83,7 +83,11 @@ footer{flex:none;position:relative;gap:13px;padding:clamp(15px,2.3vh,28px) var(-
 #world{position:absolute;transform-origin:top left;background:url(bharata.png) center/cover no-repeat;will-change:transform;user-select:none}
 #world.framed{background:none}
 #world.framed:before{content:"";position:absolute;inset:0;background:url(bharata.png) center/cover no-repeat;mask-image:linear-gradient(to right,transparent,black 4% 96%,transparent),linear-gradient(to bottom,transparent,black 5% 97%,transparent);mask-composite:intersect}
-#world.coast{mask-image:linear-gradient(to bottom,black 96%,transparent)}
+/* Continue the mountains and ocean beyond the original map without moving route coordinates. */
+#world.extended{background:none}
+#world.extended:before,#world.extended:after{content:"";position:absolute;pointer-events:none}
+#world.extended:before{inset:-44.6% 0 -55.4%;z-index:-2;background:url(bharata-horizons.jpg) center/cover no-repeat}
+#world.extended:after{inset:0;z-index:-1;background:url(bharata.png) center/cover no-repeat;mask-image:linear-gradient(to bottom,transparent,black 3% 98%,transparent)}
 #route,#markers{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #route path{fill:none;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 1px #210e04) drop-shadow(0 0 1.5px #160b03)}
 #outbound{stroke:#ffab42}
@@ -421,7 +425,6 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
  #previous,#next{height:36px;min-height:36px;padding-block:5px}
 }
 #map.overview .pin:not(.active) span{display:none}
-#map .pin[aria-label="Mithila"]:not(.active,:hover,:focus-visible) span{display:none}
 #map.overview .pin:not(.active):before{width:7px;height:7px;border-width:1.5px}
 #map.overview .pin:not(.active){width:18px;height:18px}
 #map.overview .pin.active span{font-size:1rem;margin-top:0;top:50%;padding:4px 7px}
@@ -430,6 +433,18 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 #map.mini #route path{stroke-width:2px}
 #map .pin.active:is(.above,.below) span{left:50%;right:auto;top:-3px;transform:translate(-50%,-100%);margin:0}
 #map .pin.active.below span{top:31px;transform:translateX(-50%)}
+#map .pin[aria-label="Mithila"].north span{
+ display:block;inset:auto auto calc(50% + 12px) 50%;margin:0;
+ transform:translateX(calc(-50% + var(--shift,0px)))
+}
+#map .pin[aria-label="Mithila"].north.active span{bottom:calc(50% + 17px)}
+#map.overview .pin[aria-label="Mithila"].north span{bottom:calc(50% + 10px);font-size:.875rem;padding:2px 6px}
+#map.tiny .pin[aria-label="Mithila"].north span{bottom:calc(50% + 8px);font-size:.8125rem;padding:1px 5px}
+/* At large scales Ayodhya and Nandigrama can share a row of pins with separate labels. */
+#map .pin[aria-label="Ayodhya"].pair span{
+ inset:auto auto calc(50% + 19px) 50%;transform:translateX(-50%);margin:0
+}
+#map:has(.pin.pair) .pin[aria-label="Nandigrama"].west span{right:53px;top:50%;margin-top:-22px}
 /* The route bends at Pampa. Its label sits below the point, away from Kishkindha. */
 #map .pin[aria-label="Pampa"].under span{
  display:block;left:50%;right:auto;top:calc(50% + 11px);margin:0;
@@ -465,6 +480,17 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 #map.mini .pin[aria-label="Chitrakuta"].active.west span{margin-top:-9px}
 #map.overview .pin[aria-label="Panchavati"].active:not(.west) span{margin-top:13px}
 #map.overview .pin[aria-label="Ayodhya"].active.west span{margin-top:-10px}
+#map.overview.full-route .pin[aria-label="Prayaga"].active span{margin-top:12px}
+#map.overview.full-route .pin:is([aria-label="Shringaverapura"],[aria-label="Nandigrama"]).active span{
+ margin-top:-10px;font-size:.875rem;padding:3px 5px
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:560px) {
+ #map.overview.full-route .pin[aria-label="Shringaverapura"].active span{
+  inset:auto 0 calc(50% + 13px) auto;transform:none;font-size:.8125rem
+ }
+ #map.overview.full-route .pin[aria-label="Nandigrama"].active span{right:calc(50% + 11px);font-size:.8125rem}
+ #map.overview.full-route .pin[aria-label="Prayaga"].active span{font-size:.875rem;padding:3px 5px}
+}
 @media(max-width:380px){
  .map-panel:has(#map.tiny) .legend{left:5px;bottom:5px;gap:3px;padding:5px 6px;font-size:.72rem}
  .map-panel:has(#map.tiny) .legend span{gap:5px}
