@@ -435,6 +435,7 @@ function showEpisode(i,focus=false) {
     if(url.href!==location.href) history.replaceState(null,'',url)
   }
   warmNeighbours(i)
+  window.vanvasMusic?.select(row.id,sceneAt(nextIndex(i)).id)
 }
 function episodeButton(i) {
   const row=journey[i]
@@ -517,7 +518,9 @@ function about() {
     '<h3>About the journey</h3><p>This illustrated retelling follows Valmiki’s Ramayana and includes scenes from later poetry, folklore and festivals. These scenes are marked in the journey.</p>'+
     '<p>Select a place to see its episodes. Open a character to follow their part in the story. Select a painting to see the entire scene.</p>'+
     '<h3>Reading the map</h3><p>The routes are approximate. The southern shore brings together Hanuman’s leap and the army’s crossing. Lanka’s location is debated. The AI-assisted paintings are artistic interpretations of the epic.</p>'+
-    '<h3>Follow the text</h3>'+links)
+    '<h3>Follow the text</h3>'+links+
+    '<h3>Music</h3><p>The orchestral arrangements draw on Indian melodies printed in Herbert A. Popley’s <a href="https://www.ibiblio.org/guruguha/MusicResearchLibrary/Books-English/BkE-PopleyHA-The%20Music%20of%20India-1921-0057.pdf#page=185" target="_blank" rel="noopener">The Music of India</a> (1921, Appendix III, pp. 157–168). Listen for the Song of Tayumanavar in the opening and a Bilahari melody in the epilogue.</p>'+
+    '<p>Instrument samples from <a href="https://versilian-studios.com/vsco-community/" target="_blank" rel="noopener">Versilian Studios Chamber Orchestra 2, Community Edition</a> (CC0).</p>')
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')

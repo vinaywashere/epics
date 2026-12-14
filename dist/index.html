@@ -19,9 +19,10 @@
     }
   </script>
   <link rel="preload" as="image" href="bharata.png">
-  <link rel="stylesheet" href="atlas.css?v=30">
+  <link rel="stylesheet" href="atlas.css?v=31">
   <script defer src="journey.js?v=25"></script>
-  <script defer src="atlas.js?v=30"></script>
+  <script defer src="music.js?v=1"></script>
+  <script defer src="atlas.js?v=31"></script>
 </head>
 <body>
   <header>
@@ -60,6 +61,28 @@
     </div>
     <article aria-label="Episode">
       <div class="episode-body">
+        <div id="sound" hidden>
+          <button id="musicToggle" type="button" aria-label="Play music">
+            <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true">
+              <g class="soundNote" fill="currentColor">
+                <path d="M6 4.1 17 2v11.6h-1.6V6L7.6 7.5V15H6z"/>
+                <ellipse cx="4.7" cy="15" rx="3.1" ry="2.4"/><ellipse cx="14.1" cy="13.6" rx="3.1" ry="2.4"/>
+              </g>
+              <g class="soundWave" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                <path d="M2 8v4"/><path d="M6 4v12"/><path d="M10 6v8"/><path d="M14 2v16"/><path d="M18 7v6"/>
+              </g>
+            </svg>
+            <span>Play music</span>
+          </button>
+          <button id="musicOptions" type="button" aria-label="Adjust music volume" aria-expanded="false" aria-controls="musicLevel" hidden>
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/>
+            </svg>
+          </button>
+          <label id="musicLevel" hidden>Music volume <output for="volume"></output>
+            <input type="range" id="volume" min="0" max="100" step="1" value="60" aria-label="Music volume">
+          </label>
+        </div>
         <button aria-haspopup="dialog" id="art" aria-label="Enlarge painting"><img id="painting" alt=""><i data-icon="expand"></i></button>
         <div class="copy" aria-live="polite">
           <div class="eyebrow" id="era"></div>
