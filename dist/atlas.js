@@ -48,7 +48,15 @@ $('compass').innerHTML = '<svg viewBox="-55 -66 110 122" stroke="currentColor" f
   rays(4,'<path d="M0 -46L5 0H-5Z" fill="#0a3333"/><path d="M0 -46L5 0H0Z" fill="currentColor"/>')+
   '<circle r="5" fill="#782c19"/><circle r="2" fill="currentColor"/></svg>'
 
-let current = 0
+// The welcome screen sits before the numbered episodes and has no story anchor.
+const welcome = {
+  id:'welcome', image:'welcome.jpg', place:'ayodhya', people:[],
+  title:'Fourteen years, one promise',
+  story:'To keep his father’s word, Rama leaves Ayodhya with his wife Sita and brother Lakshmana. When Ravana takes Sita to Lanka, Hanuman crosses the sea to find her. Follow the exile and the journey home in '+journey.length+' illustrated episodes. Tap a place on the map to see its scenes, or a portrait to follow that character’s story.',
+  alt:'Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka.'
+}
+const sceneAt = i => i===-1 ? welcome : journey[i]
+let current = -1
 let scale = 1
 let mapX = 0
 let mapY = 0
@@ -84,7 +92,7 @@ function drawMap() {
   world.style.width=width+'px'
   world.style.height=height+'px'
   world.style.transform='translate('+mapX+'px,'+mapY+'px)'
-  const active=journey[current].place
+  const active=sceneAt(current).place
   const compact=height<590 || map.clientWidth*scale<525
   const overview=height<320 || map.clientWidth<230
   map.classList.toggle('overview',overview)
@@ -162,6 +170,7 @@ function drawMap() {
   $('plus').disabled=scale===5
 }
 function fit() {
+  if (!map.clientWidth) return
   scale=1
   // Fit the full route between Panchavati and Mithila, keeping the original 2:1 projection.
   mapHeight=Math.min(map.clientHeight*(desktop.matches ? .95 : 1),map.clientWidth*1.82)
@@ -183,7 +192,7 @@ function zoom(factor,x=map.clientWidth/2,y=map.clientHeight/2) {
   drawMap()
 }
 function centreOnPlace() {
-  const [,x,y]=places[journey[current].place]
+  const [,x,y]=places[sceneAt(current).place]
   scale=Math.max(1.8,scale)
   mapX=map.clientWidth/2-mapWidth*scale*x/artWidth
   mapY=map.clientHeight/2-mapHeight*scale*y/artHeight
@@ -280,6 +289,7 @@ function locationName(row) {
 }
 // Focal points for wide desktop crops and narrow portrait crops, in percent.
 const focusPoints={
+  welcome:[53,26],
   lastwords:[48,21], sampati:[45,16], sun:[62,11], mahendra:[48,0],
   mainaka:[58,17], surasa:[53,19], simhika:[51,36], lankini:[42,30],
   ashoka:[53,6], throne:[50,2], embrace:[52,3],
@@ -305,20 +315,20 @@ function preparePainting(i,priority='low') {
   const image=new Image()
   image.fetchPriority=priority
   image.decoding='async'
-  image.src=journey[i].image
+  image.src=sceneAt(i).image
   entry={image,decoded:false}
   paintings.set(i,entry)
   entry.ready=image.decode().catch(async()=>{
     if (image.naturalWidth) return
     // A failed full-size request should not leave a previous scene on screen.
-    image.src='thumb-'+journey[i].image
+    image.src='thumb-'+sceneAt(i).image
     await image.decode().catch(()=>{})
     if (paintings.get(i)===entry) paintings.delete(i)
   }).then(()=>{entry.decoded=true})
   return entry
 }
 function warmNeighbours(i) {
-  const next=(i+1)%journey.length
+  const next=i===journey.length-1?-1:i+1
   const limited=navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType||'')
   const keep=new Set([i,next,i-1])
   if (!limited && i+2<journey.length) keep.add(i+2)
@@ -327,7 +337,7 @@ function warmNeighbours(i) {
   const first=preparePainting(next,'auto')
   if (!limited) first.ready.then(()=>{
     if (current!==i) return
-    if (i>0) preparePainting(i-1)
+    if (i>=0) preparePainting(i-1)
     if (i+2<journey.length) preparePainting(i+2)
   })
 }
@@ -336,7 +346,7 @@ function warmNeighbours(i) {
 let pendingStep=null
 function stepEpisode(delta) {
   const from=pendingStep?.index ?? current
-  const index=Math.max(0,from+delta)%journey.length
+  const index=from+delta>=journey.length?-1:Math.max(-1,from+delta)
   const request=pendingStep={index}
   const frame=preparePainting(index,'high')
   const commit=()=>{
@@ -361,15 +371,19 @@ function openLinkedScene() {
   const key=location.hash.slice(1).toLowerCase()
   const i=journey.findIndex(row=>anchor(row)===key || row.id===key)
   if (paintingView.open) paintingView.close()
-  showEpisode(Math.max(i,0))
+  showEpisode(i)
 }
 function showEpisode(i,focus=false) {
   cancelStep()
   current=i
   if (panel.open) panel.close()
-  const row=journey[i]
-  const name=locationName(row)
-  $('era').textContent=chapterName(i)+(row.detail?' · '+row.detail:'')
+  const row=sceneAt(i)
+  const intro=row===welcome
+  const wasCover=document.documentElement.classList.contains('cover')
+  document.documentElement.classList.toggle('cover',intro)
+  document.querySelector('article').setAttribute('aria-label',intro?'Welcome':'Episode')
+  const name=intro?'The Ramayana':locationName(row)
+  $('era').textContent=intro?'Welcome to Vanvas':chapterName(i)+(row.detail?' · '+row.detail:'')
   $('place').textContent=name
   $('place').classList.toggle('long',name.length>11)
   $('title').textContent=row.title
@@ -381,7 +395,7 @@ function showEpisode(i,focus=false) {
     image.id='painting'
     old.replaceWith(image)
   }
-  image.alt=row.title+' in '+name
+  image.alt=row.alt || row.title+' in '+name
   const [x,y]=focusPoints[row.id]||[50,21]
   $('art').style.setProperty('--focus',x+'% '+y+'%')
   $('art').classList.toggle('boundary',row.id==='rekha')
@@ -391,17 +405,21 @@ function showEpisode(i,focus=false) {
   const visible=row.people.slice(0,i===0?2:3)
   const more=row.people.length-visible.length
   $('castRow').innerHTML=visible.map(person).join('')+(more?'<button class="more" data-cast aria-label="Show all characters in this episode">+'+more+'</button>':'')
-  $('previous').hidden=i===0
-  $('position').textContent=String(i+1).padStart(2,'0')+' / '+journey.length
+  $('previous').hidden=intro
+  $('previous').title=i===0?'Back to welcome':'Previous episode'
+  $('previous').setAttribute('aria-label',$('previous').title)
+  $('position').textContent=intro?'':String(i+1).padStart(2,'0')+' / '+journey.length
   $('progress').style.width=(i+1)/journey.length*100+'%'
-  $('next').textContent=i===journey.length-1?'Return to the start':i===0?'Begin the journey':'Next episode'
-  if (focus) centreOnPlace()
-  else if (scale>1 || i===journey.length-1) fit()
-  else drawMap()
-  document.title=name+' · Vanvas | The Ramayana Atlas'
+  $('next').textContent=i===journey.length-1?'Return to the start':intro?'Begin the journey':'Next episode'
+  if (!intro) {
+    if (wasCover || (!focus && (scale>1 || i===journey.length-1))) fit()
+    if (focus) centreOnPlace()
+    else drawMap()
+  }
+  document.title=(intro?'':name+' · ')+'Vanvas | The Ramayana Atlas'
   if (location.protocol!=='file:') {
     const url=new URL(location.href)
-    url.hash=i?anchor(row):''
+    url.hash=intro?'':anchor(row)
     if(url.href!==location.href) history.replaceState(null,'',url)
   }
   warmNeighbours(i)
@@ -462,7 +480,7 @@ function characterIndex(query='') {
   input.oninput()
 }
 function showCast() {
-  showPanel('In this episode',characterList(journey[current].people))
+  showPanel('In this episode',characterList(sceneAt(current).people))
 }
 function profile(name) {
   const search=$('find')?.value
@@ -475,11 +493,12 @@ function profile(name) {
 function about() {
   const links=books.map(([name,path])=>'<a href="https://www.valmikiramayan.net/'+path+'" target="_blank" rel="noopener">'+name+'</a>').join(' ')
   const row=journey[current]
-  const note=traditions[row.id]
-  const passage=books[row.book][0]+', '+(row.verses.includes('–')?'sargas ':'sarga ')+row.verses
-  showPanel('About Vanvas','<h3>'+row.title+'</h3>'+
+  const note=row && traditions[row.id]
+  const passage=row && books[row.book][0]+', '+(row.verses.includes('–')?'sargas ':'sarga ')+row.verses
+  const reference=row?'<h3>'+row.title+'</h3>'+
     (note?'<p>'+note[0]+'</p><a href="'+note[2]+'" target="_blank" rel="noopener">'+note[1]+'</a>':'')+
-    '<p>'+(note?'Compare with Valmiki’s account in ':'Valmiki Ramayana · ')+passage+'</p>'+
+    '<p>'+(note?'Compare with Valmiki’s account in ':'Valmiki Ramayana · ')+passage+'</p>':''
+  showPanel('About Vanvas',reference+
     '<h3>About the journey</h3><p>This illustrated retelling follows Valmiki’s Ramayana and includes scenes from later poetry, folklore and festivals. These scenes are marked in the journey.</p>'+
     '<p>Select a place to see its episodes. Open a character to follow their part in the story. Select a painting to see the entire scene.</p>'+
     '<h3>Reading the map</h3><p>The routes are approximate. The southern shore brings together Hanuman’s leap and the army’s crossing. Lanka’s location is debated. The AI-assisted paintings are artistic interpretations of the epic.</p>'+
@@ -499,7 +518,7 @@ panel.onclick=e=>{
   const r=panel.getBoundingClientRect()
   if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) panel.close()
 }
-$('home').onclick=()=>showEpisode(0)
+$('home').onclick=()=>showEpisode(-1)
 $('timeline').onclick=timeline
 $('position').onclick=timeline
 $('characters').onclick=()=>characterIndex()
