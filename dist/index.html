@@ -6,11 +6,9 @@
   <meta name="theme-color" content="#092829">
   <title>Vanvas · The Ramayana Atlas</title>
   <link rel="preload" as="image" href="bharata.png">
-  <link rel="stylesheet" href="atlas.css?v=23">
-  <link rel="stylesheet" href="tour.css?v=22">
-  <script defer src="journey.js?v=23"></script>
-  <script defer src="atlas.js?v=23"></script>
-  <script defer src="tour.js?v=23"></script>
+  <link rel="stylesheet" href="atlas.css?v=25">
+  <script defer src="journey.js?v=25"></script>
+  <script defer src="atlas.js?v=25"></script>
 </head>
 <body>
   <header>
@@ -23,7 +21,6 @@
       <button id="routeTab" aria-current="page"><i data-icon="map"></i>Map</button>
       <button id="timeline"><i data-icon="list"></i>Timeline</button>
       <button id="characters"><i data-icon="people"></i>Characters</button>
-      <button id="panoramas"><i data-icon="sphere"></i>360° Gallery</button>
       <button id="about" aria-label="About this atlas" title="About this atlas"><i data-icon="info"></i></button>
     </nav>
   </header>
@@ -50,14 +47,13 @@
     </div>
     <article aria-label="Episode">
       <div class="episode-body">
-        <button id="art" aria-label="Enlarge painting"><img id="painting" alt=""><i data-icon="expand"></i></button>
+        <button aria-haspopup="dialog" id="art" aria-label="Enlarge painting"><img id="painting" alt=""><i data-icon="expand"></i></button>
         <div class="copy" aria-live="polite">
           <div class="eyebrow" id="era"></div>
           <h1 id="place"></h1>
           <h2 id="title"></h2>
           <p id="story"></p>
           <div id="castRow"></div>
-          <button id="enter" aria-label="Explore in 360°"><i data-icon="sphere"></i><span><span>Explore in </span>360°</span></button>
         </div>
       </div>
       <footer>
@@ -76,28 +72,9 @@
     </div>
     <div id="content"></div>
   </dialog>
-  <dialog id="viewer" aria-labelledby="sceneName">
-    <div id="viewport" tabindex="0" aria-label="Painted panorama. Use arrow keys or drag to look around.">
-      <img id="whole" alt="">
-      <canvas id="sphere" hidden></canvas>
-    </div>
-    <div class="viewer-top">
-      <button id="allViews" aria-label="Gallery"><i data-icon="grid"></i><span>Gallery</span></button>
-      <div><small id="sceneNumber"></small><h2 id="sceneName"></h2></div>
-      <button id="leave" aria-label="Close scene"><i data-icon="close"></i></button>
-    </div>
-    <div id="viewer-tools">
-      <button id="mode"></button>
-      <button id="zoomIn" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
-      <button id="zoomOut" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
-      <button id="restore" aria-label="Reset view" title="Reset view"><i data-icon="fit"></i></button>
-      <button id="spin" aria-label="Auto-rotate" title="Auto-rotate"><i data-icon="play"></i></button>
-    </div>
-    <div class="viewer-bottom">
-      <button id="before" aria-label="Previous view"><i data-icon="prev"></i></button>
-      <div id="caption" aria-live="polite"></div>
-      <button id="after" aria-label="Next view"><i data-icon="next"></i></button>
-    </div>
+  <dialog id="paintingView" aria-label="Full painting">
+    <img id="fullPainting" alt="">
+    <button id="closePainting" aria-label="Close painting" autofocus><i data-icon="close"></i></button>
   </dialog>
 </body>
 </html>

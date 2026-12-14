@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id)
 const map = $('map')
 const world = $('world')
 const panel = $('panel')
+const paintingView = $('paintingView')
 const mobile = matchMedia('(max-width:800px)')
 const stacked = matchMedia('(orientation:portrait), (max-width:559px), (max-width:800px) and (min-height:541px)')
 const desktop = matchMedia('(min-width:801px) and (min-height:541px) and (orientation:landscape)')
@@ -24,13 +25,11 @@ const icons = {
   map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
   people:'M15 20v-1a6 6 0 00-12 0v1M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7M15 4a3.5 3.5 0 010 7M17 13a5 5 0 014 5v2',
   list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
-  sphere:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M12 2c-6 4-6 16 0 20 6-4 6-16 0-20M2 12c4-5 16-5 20 0-4 5-16 5-20 0',
   info:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M11 11h1v6M11 17h2M12 7v.4',
-  prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M5 5l14 14M19 5L5 19',
+  prev:'M15 5l-7 7 7 7',close:'M5 5l14 14M19 5L5 19',
   expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',
   fit:'M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M8 12a4 4 0 108 0 4 4 0 10-8 0',
-  plus:'M4 12h16M12 4v16',minus:'M4 12h16',play:'M6 4l13 8-13 8z',pause:'M8 4v16M16 4v16',
-  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+  plus:'M4 12h16M12 4v16',minus:'M4 12h16'
 }
 function icon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>'
@@ -56,7 +55,7 @@ let mapY = 0
 let mapWidth, mapHeight
 const pins = new Map()
 const {width:artWidth, height:artHeight}=$('route').viewBox.baseVal
-const west = new Set(['ganga','chitrakuta','panchavati','pampa','nandigrama'])
+const west = new Set(['ganga','chitrakuta','panchavati','pampa','sea','nandigrama'])
 const offsets = { ayodhya:-10, mithila:-10, nandigrama:-10, ganga:4, prayaga:5, chitrakuta:6, shore:4, pampa:4 }
 for (const [id,[name,x,y]] of Object.entries(places)) {
   const pin=document.createElement('button')
@@ -98,7 +97,9 @@ function drawMap() {
     pin.setAttribute('aria-pressed',selected)
     pin.hidden=!selected && ((height<960 && key==='nandigrama' && active!=='nandigrama') ||
       (active==='nandigrama' && key==='ayodhya' && height<960) ||
-      (compact && ['ganga','janasthana'].includes(key)))
+      (compact && key==='ganga') ||
+      (height<510 && key==='janasthana') ||
+      (height<425 && key==='sea'))
     const labelRoom=mobile.matches ? (selected?130:92) : (selected?138:Math.min(147,45+map.clientWidth*.16))
     const nearLeft=key==='panchavati' && mapX+width*places[key][1]/artWidth<labelRoom
     const replacesAyodhya=key==='nandigrama' && height<960 && !compact
@@ -106,8 +107,14 @@ function drawMap() {
     pin.classList.toggle('west',rightEdge || (west.has(key) && !nearLeft && !replacesAyodhya))
   }
   if (compact) {
-    if (active==='janasthana') pins.get('panchavati').hidden=true
+    if (active==='janasthana' && height<510) pins.get('panchavati').hidden=true
     if (active==='ganga') pins.get('prayaga').hidden=true
+  }
+  // Closely spaced labels can share one side by staggering their vertical offsets.
+  map.classList.toggle('close-pins',height>=510 && height<1000)
+  if (height<425 && active==='sea') {
+    pins.get('shore').hidden=true
+    pins.get('lanka').hidden=true
   }
   // Keep the chosen name in the map, even when the panel is narrower than two labels.
   const pin=pins.get(active)
@@ -119,7 +126,7 @@ function drawMap() {
   if (left<room || right<room) pin.classList.toggle('west',left>right)
   if (overview && stacked.matches && scale===1) {
     // Keep the two sides of the bend, and the short northern legs, independently tappable.
-    pin.classList.toggle('west',['panchavati','janasthana','chitrakuta','ganga'].includes(active))
+    pin.classList.toggle('west',['panchavati','janasthana','chitrakuta','ganga','sea'].includes(active))
   }
   const centered=left<room && right<room
   pin.classList.toggle('above',centered && y>=50)
@@ -225,7 +232,10 @@ new ResizeObserver(fit).observe(map)
 
 // Each portrait is taken from a verified scene. Coordinates are fractions of the artwork.
 const portraits={
-  Vishvamitra:['bow',.628,.325,11], Janaka:['bow',.817,.30,10],
+  Mainaka:['mainaka',.74,.206,6], Surasa:['surasa',.779,.351,3.2],
+  Simhika:['simhika',.246,.58,4.6], Lankini:['lankini',.58,.345,4.5],
+  Sampati:['sampati',.269,.22,5],
+  Vishvamitra:['bow',.646,.329,11], Janaka:['bow',.825,.303,10],
   Kaikeyi:['boons',.441,.307,6.5], Manthara:['boons',.329,.332,7.5],
   Vali:['vali',.444,.359,11], Angada:['angada',.37,.134,10],
   Garuda:['garuda',.566,.177,8], Squirrel:['squirrel',.529,.62,8],
@@ -270,18 +280,21 @@ function locationName(row) {
 }
 // Focal points for wide desktop crops and narrow portrait crops, in percent.
 const focusPoints={
-  ayodhya:[46,16], bow:[54,26], boons:[32,19], river:[42,44], forest:[34,31],
+  lastwords:[48,21], sampati:[45,16], sun:[62,11], mahendra:[48,0],
+  mainaka:[58,17], surasa:[53,19], simhika:[51,36], lankini:[42,30],
+  ashoka:[53,6], throne:[50,2], embrace:[52,3],
+  ayodhya:[46,16], bow:[52,0], boons:[32,19], river:[42,44], forest:[34,31],
   sages:[46,52], appeal:[68,2], deer:[52,29], rekha:[50,78], hermit:[52,4],
-  jatayu:[55,10], shabari:[37,37], alliance:[46,58], anklets:[49,44],
+  jatayu:[56,16], shabari:[37,37], alliance:[46,58], anklets:[49,44],
   vali:[27,39], leap:[57,2], lanka:[48,16], ring:[29,35], envoy:[52,0],
   burning:[22,5], jewel:[48,12], council:[55,12], bridge:[24,9],
   squirrel:[47,36], angada:[66,44], garuda:[50,4], indrajit:[49,37],
   mountain:[50,1], duel:[58,21], lament:[40,46], flight:[30,20],
   messenger:[33,43], reunion:[52,72], lamps:[49,17]
 }
-const lowDetails=new Set(['bow','rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
-const deepFrames=new Set(['rekha','angada','burning','garuda'])
-// Decode neighbours before navigation. Keep a small window, not all 41 full-size images.
+const lowDetails=new Set(['jatayu','throne','simhika','lankini','bow','rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
+const deepFrames=new Set(['jatayu','throne','bow','rekha','angada','burning','garuda'])
+// Decode neighbours before navigation. Keep only a small window of decoded paintings.
 const paintings=new Map()
 function preparePainting(i,priority='low') {
   let entry=paintings.get(i)
@@ -321,16 +334,15 @@ function warmNeighbours(i) {
 // On a cold or slow connection keep the last coherent frame until the new one is ready.
 // Rapid taps advance from the requested index, and only the latest request may commit.
 let pendingStep=null
-function stepEpisode(delta,inViewer=false) {
+function stepEpisode(delta) {
   const from=pendingStep?.index ?? current
-  const index=inViewer ? clamp(from+delta,0,journey.length-1) : Math.max(0,from+delta)%journey.length
+  const index=Math.max(0,from+delta)%journey.length
   const request=pendingStep={index}
   const frame=preparePainting(index,'high')
   const commit=()=>{
     if (request!==pendingStep) return
     cancelStep()
-    if (inViewer) openViewer(index,panorama)
-    else showEpisode(index)
+    showEpisode(index)
   }
   if (frame.decoded) commit()
   else {
@@ -343,12 +355,12 @@ function cancelStep() {
   document.body.classList.remove('loading-step')
 }
 // A shared scene link opens directly on the corresponding map pin.
-const anchors={rekha:'lakshman-rekha',hermit:'sita-haran',burning:'lanka-dahan',bridge:'ram-setu',mountain:'sanjeevani',lamps:'diwali'}
+const anchors={lastwords:'jatayu-last-words',sun:'bala-hanuman',mahendra:'mount-mahendra',ashoka:'ashoka-vatika',throne:'tail-throne',rekha:'lakshman-rekha',hermit:'sita-haran',burning:'lanka-dahan',bridge:'ram-setu',mountain:'sanjeevani',lamps:'diwali'}
 function anchor(row) { return anchors[row.id] || row.id }
 function openLinkedScene() {
   const key=location.hash.slice(1).toLowerCase()
   const i=journey.findIndex(row=>anchor(row)===key || row.id===key)
-  if (viewer.open) viewer.close()
+  if (paintingView.open) paintingView.close()
   showEpisode(Math.max(i,0))
 }
 function showEpisode(i,focus=false) {
@@ -394,18 +406,17 @@ function showEpisode(i,focus=false) {
   }
   warmNeighbours(i)
 }
-function episodeButton(i,grid=false) {
+function episodeButton(i) {
   const row=journey[i]
   const label=String(i+1).padStart(2,'0')+' · '+locationName(row)+(row.detail?' · '+row.detail:'')
-  return '<button class="'+(grid?'tile':'sceneRow')+'" data-'+(grid?'view':'go')+'="'+i+'"'+(i===current?' aria-current="step"':'')+'>'+
+  return '<button class="sceneRow" data-go="'+i+'"'+(i===current?' aria-current="step"':'')+'>'+
     '<img src="thumb-'+row.image+'" loading="lazy" alt=""><span><small>'+label+'</small><strong>'+row.title+'</strong></span></button>'
 }
-function showPanel(title,html,back=null,wide=false) {
+function showPanel(title,html,back=null) {
   cancelStep()
   $('panelTitle').textContent=title
   $('panelBack').hidden=!back
   $('panelBack').onclick=back
-  panel.classList.toggle('wide',wide)
   $('content').innerHTML=html
   if (!panel.open) panel.showModal()
   panel.scrollTop=0
@@ -435,12 +446,6 @@ function timeline() {
   }
   input.oninput()
   if (current>1) panel.querySelector('[aria-current]').scrollIntoView({block:'center'})
-}
-function viewGallery(filter=-1) {
-  const labels=['All scenes',...chapters]
-  const filters=labels.map((name,i)=>'<button aria-pressed="'+(i-1===filter)+'" data-filter="'+(i-1)+'">'+name+'</button>').join('')
-  const cards=journey.map((row,i)=>filter===-1 || row.chapter===filter?episodeButton(i,true):'').join('')
-  showPanel('360° Gallery','<div class="filters">'+filters+'</div><div class="viewGrid">'+cards+'</div>',null,true)
 }
 function characterList(names) {
   return '<div class="person-list">'+names.map(person).join('')+'</div>'
@@ -476,8 +481,8 @@ function about() {
     (note?'<p>'+note[0]+'</p><a href="'+note[2]+'" target="_blank" rel="noopener">'+note[1]+'</a>':'')+
     '<p>'+(note?'Compare with Valmiki’s account in ':'Valmiki Ramayana · ')+passage+'</p>'+
     '<h3>About the journey</h3><p>This illustrated retelling follows Valmiki’s Ramayana and includes scenes from later poetry, folklore and festivals. These scenes are marked in the journey.</p>'+
-    '<p>Select a place to see its episodes. Open a character to follow their part in the story. In the 360° gallery, drag to explore a painting or switch to the complete composition.</p>'+
-    '<h3>Reading the map</h3><p>The routes are approximate. The southern shore brings together Hanuman’s leap and the army’s crossing. Lanka’s location is debated. The AI-assisted paintings imagine the epic and wrap around the viewer.</p>'+
+    '<p>Select a place to see its episodes. Open a character to follow their part in the story. Select a painting to see the entire scene.</p>'+
+    '<h3>Reading the map</h3><p>The routes are approximate. The southern shore brings together Hanuman’s leap and the army’s crossing. Lanka’s location is debated. The AI-assisted paintings are artistic interpretations of the epic.</p>'+
     '<h3>Follow the text</h3>'+links)
 }
 document.addEventListener('click',e=>{
@@ -487,8 +492,6 @@ document.addEventListener('click',e=>{
   if (data.person) profile(data.person)
   if ('cast' in data) showCast()
   if ('go' in data) showEpisode(Number(data.go),true)
-  if ('filter' in data) viewGallery(Number(data.filter))
-  if ('view' in data) openViewer(Number(data.view))
 })
 $('close').onclick=()=>panel.close()
 panel.onclick=e=>{
@@ -499,14 +502,23 @@ panel.onclick=e=>{
 $('home').onclick=()=>showEpisode(0)
 $('timeline').onclick=timeline
 $('position').onclick=timeline
-$('panoramas').onclick=()=>viewGallery()
 $('characters').onclick=()=>characterIndex()
 $('about').onclick=about
 $('routeTab').onclick=()=>{fit();map.focus({preventScroll:true})}
 $('previous').onclick=()=>stepEpisode(-1)
 $('next').onclick=()=>stepEpisode(1)
-$('art').onclick=()=>openViewer(current,false)
-$('enter').onclick=()=>openViewer(current)
+$('art').onclick=()=>{
+  cancelStep()
+  const full=$('fullPainting')
+  full.src=$('painting').src
+  full.alt=$('painting').alt
+  paintingView.showModal()
+}
+$('closePainting').onclick=()=>paintingView.close()
+paintingView.onclick=e=>{
+  if (e.target===paintingView) paintingView.close()
+}
+paintingView.onclose=()=>$('fullPainting').removeAttribute('src')
 fit()
 window.addEventListener('hashchange',openLinkedScene)
 openLinkedScene()
