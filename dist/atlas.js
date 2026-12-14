@@ -50,7 +50,7 @@ $('compass').innerHTML = '<svg viewBox="-55 -66 110 122" stroke="currentColor" f
 
 // The welcome screen sits before the numbered episodes and has no story anchor.
 const welcome = {
-  id:'welcome', image:'welcome.jpg', place:'ayodhya', people:[],
+  id:'welcome', image:'welcome.jpg?v=2', place:'ayodhya', people:[],
   title:'Fourteen years, one promise',
   story:'To keep his father’s word, Rama leaves Ayodhya with his wife Sita and brother Lakshmana. When Ravana takes Sita to Lanka, Hanuman crosses the sea to find her. Follow the exile and the journey home in '+journey.length+' illustrated episodes. Tap a place on the map to see its scenes, or a portrait to follow that character’s story.',
   alt:'Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka.'
@@ -289,7 +289,7 @@ function locationName(row) {
 }
 // Focal points for wide desktop crops and narrow portrait crops, in percent.
 const focusPoints={
-  welcome:[53,26],
+  welcome:[64,26],
   lastwords:[48,21], sampati:[45,16], sun:[62,11], mahendra:[48,0],
   mainaka:[58,17], surasa:[53,19], simhika:[51,36], lankini:[42,30],
   ashoka:[53,6], throne:[50,2], embrace:[52,3],
