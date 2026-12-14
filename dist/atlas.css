@@ -409,6 +409,10 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
  footer{padding-block:5px}
  #previous,#next{height:36px;min-height:36px;padding-block:5px}
 }
+/* On phones the current episode owns the only place label, even when zoomed in. */
+@media(max-width:800px), (max-height:540px), (orientation:portrait){
+ #map .pin:not(.active) span{display:none}
+}
 #map.overview .pin:not(.active) span{display:none}
 #map.overview .pin:not(.active):before{width:7px;height:7px;border-width:1.5px}
 #map.overview .pin:not(.active){width:18px;height:18px}
@@ -419,7 +423,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 #map .pin.active:is(.above,.below) span{left:50%;right:auto;top:-3px;transform:translate(-50%,-100%);margin:0}
 #map .pin.active.below span{top:31px;transform:translateX(-50%)}
 #map .pin[aria-label="Mithila"].north span{
- display:block;inset:auto auto calc(50% + 12px) 50%;margin:0;
+ inset:auto auto calc(50% + 12px) 50%;margin:0;
  transform:translateX(calc(-50% + var(--shift,0px)))
 }
 #map .pin[aria-label="Mithila"].north.active span{bottom:calc(50% + 17px)}
@@ -432,7 +436,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 #map:has(.pin.pair) .pin[aria-label="Nandigrama"].west span{right:53px;top:50%;margin-top:-22px}
 /* The route bends at Pampa. Its label sits below the point, away from Kishkindha. */
 #map .pin[aria-label="Pampa"].under span{
- display:block;left:50%;right:auto;top:calc(50% + 11px);margin:0;
+ left:50%;right:auto;top:calc(50% + 11px);margin:0;
  transform:translateX(-50%);padding:3px 7px;font-size:clamp(.875rem,3cqw,1.13rem)
 }
 #map .pin[aria-label="Pampa"].under.active span{top:calc(50% + 16px);font-size:clamp(.94rem,3.4cqw,1.25rem)}
