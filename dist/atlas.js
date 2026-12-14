@@ -55,7 +55,15 @@ const welcome = {
   story:'To keep his father’s word, Rama leaves Ayodhya with his wife Sita and brother Lakshmana. When Ravana takes Sita to Lanka, Hanuman crosses the sea to find her. Follow the exile and the journey home in '+journey.length+' illustrated episodes. Tap a place on the map to see its scenes, or a portrait to follow that character’s story.',
   alt:'Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka.'
 }
-const sceneAt = i => i===-1 ? welcome : journey[i]
+// Both covers are outside the episode count, so scene links and numbering stay stable.
+const epilogue = {
+  id:'epilogue', image:'epilogue.jpg', place:'ayodhya', people:[],
+  heading:'The Light We Carry', title:'The courage to listen',
+  story:'Ravana had ten heads, yet he would not listen when his brother Vibhishana urged him to free Sita. Rama gave Vibhishana shelter. In that choice, good had already begun to triumph over evil. When someone tells you a truth you’d rather not hear, let them finish. Then find the courage to act on it.',
+  alt:'Rama, Sita, Hanuman and their companions stand in golden light opposite ten-headed Ravana and the court of Lanka beneath a stormy sky.'
+}
+const sceneAt = i => i===-1 ? welcome : i===journey.length ? epilogue : journey[i]
+const nextIndex = i => i===journey.length ? -1 : i+1
 let current = -1
 let scale = 1
 let mapX = 0
@@ -328,17 +336,17 @@ function preparePainting(i,priority='low') {
   return entry
 }
 function warmNeighbours(i) {
-  const next=i===journey.length-1?-1:i+1
+  const next=nextIndex(i)
   const limited=navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType||'')
   const keep=new Set([i,next,i-1])
-  if (!limited && i+2<journey.length) keep.add(i+2)
+  if (!limited && i+2<=journey.length) keep.add(i+2)
   for (const key of paintings.keys()) if (!keep.has(key)) paintings.delete(key)
   if (navigator.connection?.saveData) return
   const first=preparePainting(next,'auto')
   if (!limited) first.ready.then(()=>{
     if (current!==i) return
     if (i>=0) preparePainting(i-1)
-    if (i+2<journey.length) preparePainting(i+2)
+    if (i+2<=journey.length) preparePainting(i+2)
   })
 }
 // On a cold or slow connection keep the last coherent frame until the new one is ready.
@@ -346,7 +354,7 @@ function warmNeighbours(i) {
 let pendingStep=null
 function stepEpisode(delta) {
   const from=pendingStep?.index ?? current
-  const index=from+delta>=journey.length?-1:Math.max(-1,from+delta)
+  const index=delta>0 ? nextIndex(from) : Math.max(-1,from-1)
   const request=pendingStep={index}
   const frame=preparePainting(index,'high')
   const commit=()=>{
@@ -369,7 +377,7 @@ const anchors={lastwords:'jatayu-last-words',sun:'bala-hanuman',mahendra:'mount-
 function anchor(row) { return anchors[row.id] || row.id }
 function openLinkedScene() {
   const key=location.hash.slice(1).toLowerCase()
-  const i=journey.findIndex(row=>anchor(row)===key || row.id===key)
+  const i=key===epilogue.id ? journey.length : journey.findIndex(row=>anchor(row)===key || row.id===key)
   if (paintingView.open) paintingView.close()
   showEpisode(i)
 }
@@ -379,11 +387,15 @@ function showEpisode(i,focus=false) {
   if (panel.open) panel.close()
   const row=sceneAt(i)
   const intro=row===welcome
-  const wasCover=document.documentElement.classList.contains('cover')
-  document.documentElement.classList.toggle('cover',intro)
-  document.querySelector('article').setAttribute('aria-label',intro?'Welcome':'Episode')
-  const name=intro?'The Ramayana':locationName(row)
-  $('era').textContent=intro?'Welcome to Vanvas':chapterName(i)+(row.detail?' · '+row.detail:'')
+  const ending=row===epilogue
+  const cover=intro || ending
+  const classes=document.documentElement.classList
+  const wasCover=classes.contains('cover')
+  classes.toggle('cover',cover)
+  classes.toggle('epilogue',ending)
+  document.querySelector('article').setAttribute('aria-label',intro?'Welcome':ending?'Epilogue':'Episode')
+  const name=intro?'The Ramayana':ending?row.heading:locationName(row)
+  $('era').textContent=intro?'Welcome to Vanvas':ending?'Epilogue':chapterName(i)+(row.detail?' · '+row.detail:'')
   $('place').textContent=name
   $('place').classList.toggle('long',name.length>11)
   $('title').textContent=row.title
@@ -406,12 +418,12 @@ function showEpisode(i,focus=false) {
   const more=row.people.length-visible.length
   $('castRow').innerHTML=visible.map(person).join('')+(more?'<button class="more" data-cast aria-label="Show all characters in this episode">+'+more+'</button>':'')
   $('previous').hidden=intro
-  $('previous').title=i===0?'Back to welcome':'Previous episode'
+  $('previous').title=i===0?'Back to welcome':ending?'Back to the coronation':'Previous episode'
   $('previous').setAttribute('aria-label',$('previous').title)
-  $('position').textContent=intro?'':String(i+1).padStart(2,'0')+' / '+journey.length
-  $('progress').style.width=(i+1)/journey.length*100+'%'
-  $('next').textContent=i===journey.length-1?'Return to the start':intro?'Begin the journey':'Next episode'
-  if (!intro) {
+  $('position').textContent=cover?'':String(i+1).padStart(2,'0')+' / '+journey.length
+  $('progress').style.width=cover?'0%':(i+1)/journey.length*100+'%'
+  $('next').textContent=intro?'Begin the journey':ending?'Return to the start':i===journey.length-1?'Read the epilogue':'Next episode'
+  if (!cover) {
     if (wasCover || (!focus && (scale>1 || i===journey.length-1))) fit()
     if (focus) centreOnPlace()
     else drawMap()
@@ -459,11 +471,14 @@ function timeline() {
       chapter=row.chapter
       return heading+episodeButton(i)
     }).join('')
-    $('results').innerHTML=html||'<p>No scenes found. Try a place or character.</p>'
+    const closingText=words(['Epilogue',epilogue.heading,epilogue.title,epilogue.story].join(' ')).join(' ')
+    const closing=terms.every(word=>closingText.includes(word))?
+      '<button class="sceneRow" data-go="'+journey.length+'"><img loading="lazy" alt="" src="thumb-'+epilogue.image+'"><span><small>Epilogue</small><strong>'+epilogue.heading+'</strong></span></button>':''
+    $('results').innerHTML=(html+closing)||'<p>No scenes found. Try a place or character.</p>'
     panel.scrollTop=0
   }
   input.oninput()
-  if (current>1) panel.querySelector('[aria-current]').scrollIntoView({block:'center'})
+  if (current>1) panel.querySelector('[aria-current]')?.scrollIntoView({block:'center'})
 }
 function characterList(names) {
   return '<div class="person-list">'+names.map(person).join('')+'</div>'
