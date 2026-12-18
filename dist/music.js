@@ -17,21 +17,22 @@
   let context, master, active, current, next, warmTimer
   let enabled = false, revision = 0, offset = 0
   const cache = new Map()
+  // Start the new mix quietly even for listeners who saved a louder level before.
+  const volumeKey = 'vanvas.music.volume.v2'
   try {
-    const saved = localStorage.getItem('vanvas.music.volume')
+    const saved = localStorage.getItem(volumeKey)
     if (saved && Number(saved) > 0) volume.value = saved
   } catch { /* Storage is optional. */ }
-  const gain = () => (volume.valueAsNumber / 100) ** 1.35
+  const gain = () => (volume.valueAsNumber / 100) ** 1.13
   function setLevel() {
     volumeText.value = volume.value + '%'
     volume.setAttribute('aria-valuetext',volumeText.value)
     if (master) master.gain.setTargetAtTime(gain(),context.currentTime,.025)
   }
-  volume.min = '1'
   setLevel()
   volume.oninput = setLevel
   volume.onchange = () => {
-    try { localStorage.setItem('vanvas.music.volume',volume.value) } catch {}
+    try { localStorage.setItem(volumeKey,volume.value) } catch {}
   }
   function showLevel(show) {
     level.hidden = !show
@@ -86,7 +87,7 @@
     entry.promise = (async () => {
       const timer = setTimeout(() => controller.abort(),20000)
       try {
-        const response = await fetch('music/'+encodeURIComponent(id)+'.mp3',{signal:controller.signal})
+        const response = await fetch('music/'+encodeURIComponent(id)+'.mp3?v=2',{signal:controller.signal})
         if (!response.ok) throw new Error('Music unavailable')
         const bytes = await response.arrayBuffer()
         const track = await context.decodeAudioData(bytes)
@@ -123,7 +124,7 @@
   function start(track) {
     const now = context.currentTime
     const crossfade = !!active
-    fadeOut(.85)
+    fadeOut(1.65)
     const source = context.createBufferSource()
     const bus = context.createGain()
     source.buffer = track
@@ -131,7 +132,7 @@
     source.connect(bus).connect(master)
     source.onended = () => { source.disconnect(); bus.disconnect() }
     bus.gain.setValueAtTime(0,now)
-    bus.gain.linearRampToValueAtTime(1,now+(crossfade ? .82 : .055))
+    bus.gain.linearRampToValueAtTime(1,now+(crossfade ? 1.55 : 1.1))
     source.start(now,offset)
     active = {id:current,source,bus,started:now-offset}
     offset = 0
