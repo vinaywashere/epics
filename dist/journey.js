@@ -79,7 +79,7 @@ Agni:'The fire deity brings Sita out of the flames and declares her faithful.',
 Vasishta:'The royal priest presides over the coronation that Ayodhya has awaited for fourteen years.'}
 
 function artFile(id) {
-  return id+'.jpg'+(id==='bow' || id==='jatayu' ? '?v=25' : '')
+  return id+'.webp'
 }
 function episode(id, place, chapter, title, story, people, book, verses, detail = '') {
   return { id, place, chapter, title, story, people: people.split(' '), book, verses, detail, image: artFile(id) }

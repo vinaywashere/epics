@@ -3,6 +3,8 @@ const map = $('map')
 const world = $('world')
 const panel = $('panel')
 const paintingView = $('paintingView')
+const article = document.querySelector('article')
+const episodeBody = document.querySelector('.episode-body')
 const mobile = matchMedia('(max-width:800px)')
 const stacked = matchMedia('(orientation:portrait), (max-width:559px), (max-width:800px) and (min-height:541px)')
 const desktop = matchMedia('(min-width:801px) and (min-height:541px) and (orientation:landscape)')
@@ -15,18 +17,22 @@ function arrangeFooter() {
     document.querySelector('main').append(footer)
     footer.prepend(key)
   } else if (footer.contains(key)) {
-    document.querySelector('article').append(footer)
+    article.append(footer)
     map.before(key)
   }
 }
 desktop.addEventListener('change',arrangeFooter)
 arrangeFooter()
+
 const icons = {
   map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
   people:'M15 20v-1a6 6 0 00-12 0v1M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7M15 4a3.5 3.5 0 010 7M17 13a5 5 0 014 5v2',
   list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
   info:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M11 11h1v6M11 17h2M12 7v.4',
-  prev:'M15 5l-7 7 7 7',close:'M5 5l14 14M19 5L5 19',
+  prev:'M15 5l-7 7 7 7',
+  next:'M9 5l7 7-7 7',
+  up:'M12 19V5M5 12l7-7 7 7',
+  close:'M5 5l14 14M19 5L5 19',
   expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',
   fit:'M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M8 12a4 4 0 108 0 4 4 0 10-8 0',
   plus:'M4 12h16M12 4v16',minus:'M4 12h16'
@@ -50,14 +56,14 @@ $('compass').innerHTML = '<svg viewBox="-55 -66 110 122" stroke="currentColor" f
 
 // The welcome screen sits before the numbered episodes and has no story anchor.
 const welcome = {
-  id:'welcome', image:'welcome.jpg?v=2', place:'ayodhya', people:[],
+  id:'welcome', image:'welcome.webp', place:'ayodhya', people:[],
   title:'Fourteen years, one promise',
   story:'To keep his father’s word, Rama leaves Ayodhya with his wife Sita and brother Lakshmana. When Ravana takes Sita to Lanka, Hanuman crosses the sea to find her. Follow the exile and the journey home in '+journey.length+' illustrated episodes. Tap a place on the map to see its scenes, or a portrait to follow that character’s story.',
   alt:'Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka.'
 }
 // Both covers are outside the episode count, so scene links and numbering stay stable.
 const epilogue = {
-  id:'epilogue', image:'epilogue.jpg', place:'ayodhya', people:[],
+  id:'epilogue', image:'epilogue.webp', place:'ayodhya', people:[],
   heading:'The Light We Carry', title:'The courage to listen',
   story:'Ravana had ten heads, yet he would not listen when his brother Vibhishana urged him to free Sita. Rama gave Vibhishana shelter. In that choice, good had already begun to triumph over evil. When someone tells you a truth you’d rather not hear, let them finish. Then find the courage to act on it.',
   alt:'Rama, Sita, Hanuman and their companions stand in golden light opposite ten-headed Ravana and the court of Lanka beneath a stormy sky.'
@@ -72,7 +78,74 @@ let mapWidth, mapHeight
 const pins = new Map()
 const {width:artWidth, height:artHeight}=$('route').viewBox.baseVal
 const west = new Set(['ganga','chitrakuta','panchavati','pampa','sea','nandigrama'])
-const offsets = { ayodhya:-10, mithila:-10, nandigrama:-10, ganga:4, prayaga:5, chitrakuta:6, shore:4, pampa:4 }
+const offsets = { ayodhya:-10, mithila:-10, nandigrama:-10, ganga:4, prayaga:5, chitrakuta:6, shore:-6, sea:6, lanka:6, pampa:4 }
+
+// Precompute progressive SVG path distances for each stop along outbound & return routes
+const outboundPath = $('outboundActive')
+const returningPath = $('returningActive')
+const outboundLen = outboundPath.getTotalLength()
+const returningLen = returningPath.getTotalLength()
+function nearestLengthOnPath(path, totalLen, tx, ty) {
+  let best = 0, bestD = Infinity
+  for (let d = 0; d <= totalLen; d += 3) {
+    const p = path.getPointAtLength(d)
+    const dist = (p.x - tx) ** 2 + (p.y - ty) ** 2
+    if (dist < bestD) { bestD = dist; best = d }
+  }
+  return best
+}
+const outboundOrder = ['ayodhya','ganga','prayaga','chitrakuta','dandaka','panchavati','janasthana','pampa','kishkindha','shore','sea','lanka']
+const returnOrder = ['lanka','shore','kishkindha','panchavati','chitrakuta','prayaga','nandigrama','ayodhya']
+const outboundDist = {}
+outboundOrder.forEach(id => {
+  const [,x,y] = places[id]
+  outboundDist[id] = nearestLengthOnPath(outboundPath, outboundLen, x, y)
+})
+const returnDist = {}
+returnOrder.forEach(id => {
+  const [,x,y] = places[id]
+  returnDist[id] = nearestLengthOnPath(returningPath, returningLen, x, y)
+})
+
+function updateRouteProgress(i) {
+  if (i < 0) return
+  if (i >= journey.length) {
+    outboundPath.style.strokeDasharray = outboundLen
+    outboundPath.style.strokeDashoffset = 0
+    returningPath.style.opacity = 1
+    returningPath.style.clipPath = 'none'
+    return
+  }
+  const row = journey[i]
+  // Track furthest outbound stop reached so flash-forwards to Lanka (e.g. appeal/council) don't spoil route
+  let maxOut = 0
+  if (row.chapter >= 6) {
+    maxOut = outboundLen
+  } else {
+    for (let k = 0; k <= i; k++) {
+      const r = journey[k]
+      if (r.id === 'appeal' || r.id === 'council') continue
+      if (r.place in outboundDist) maxOut = Math.max(maxOut, outboundDist[r.place])
+    }
+    if (i <= 1) maxOut = Math.max(maxOut, 18)
+  }
+  outboundPath.style.strokeDasharray = outboundLen
+  outboundPath.style.strokeDashoffset = Math.max(0, outboundLen - maxOut)
+
+  // Return flight illuminates progressively in Act 6 (The return)
+  if (row.chapter < 6) {
+    returningPath.style.opacity = 0
+  } else {
+    returningPath.style.opacity = 1
+    const frac = (returnDist[row.place] ?? returningLen) / returningLen
+    // Fade in return path progressively via clip-path from south (bottom) to north (top)
+    const minY = 134, maxY = 496
+    const [, , py] = places[row.place]
+    const topPct = row.place === 'ayodhya' ? 0 : Math.max(0, ((py - 14) / artHeight) * 100)
+    returningPath.style.clipPath = frac >= 0.98 ? 'none' : 'inset(' + topPct.toFixed(1) + '% 0 0 0)'
+  }
+}
+
 for (const [id,[name,x,y]] of Object.entries(places)) {
   const pin=document.createElement('button')
   pin.className='pin'+(west.has(id)?' west':'')
@@ -87,6 +160,36 @@ for (const [id,[name,x,y]] of Object.entries(places)) {
 }
 function clamp(value,low,high) {
   return Math.max(low,Math.min(high,value))
+}
+let animTimer = null
+function animateWorld() {
+  world.classList.add('animating')
+  clearTimeout(animTimer)
+  animTimer = setTimeout(() => world.classList.remove('animating'), 600)
+}
+function stopWorldAnimation() {
+  clearTimeout(animTimer)
+  world.classList.remove('animating')
+}
+function clampVisiblePinLabels() {
+  const mRect = map.getBoundingClientRect()
+  if (!mRect.width) return
+  const pad = 6
+  for (const pin of pins.values()) {
+    const label = pin.firstElementChild
+    label.style.setProperty('--edge-x', '0px')
+    label.style.setProperty('--edge-y', '0px')
+    if (pin.hidden) continue
+    const lRect = label.getBoundingClientRect()
+    if (!lRect.width) continue
+    let shiftX = 0, shiftY = 0
+    if (lRect.left < mRect.left + pad) shiftX = (mRect.left + pad) - lRect.left
+    else if (lRect.right > mRect.right - pad) shiftX = (mRect.right - pad) - lRect.right
+    if (lRect.top < mRect.top + pad) shiftY = (mRect.top + pad) - lRect.top
+    else if (lRect.bottom > mRect.bottom - pad) shiftY = (mRect.bottom - pad) - lRect.bottom
+    if (Math.abs(shiftX) > 0.5) label.style.setProperty('--edge-x', Math.round(shiftX) + 'px')
+    if (Math.abs(shiftY) > 0.5) label.style.setProperty('--edge-y', Math.round(shiftY) + 'px')
+  }
 }
 function drawMap() {
   const width=mapWidth*scale
@@ -176,9 +279,13 @@ function drawMap() {
   pampa.classList.toggle('west',px>map.clientWidth/2)
   $('minus').disabled=scale===1
   $('plus').disabled=scale===5
+  // Clamp any zoomed or edge-adjacent label inside the map viewport
+  requestAnimationFrame(clampVisiblePinLabels)
 }
-function fit() {
+function fit(animate=false) {
   if (!map.clientWidth) return
+  if (animate) animateWorld()
+  else stopWorldAnimation()
   scale=1
   // Fit the full route between Panchavati and Mithila, keeping the original 2:1 projection.
   mapHeight=Math.min(map.clientHeight*(desktop.matches ? .95 : 1),map.clientWidth*1.82)
@@ -186,12 +293,14 @@ function fit() {
   const westX=mapWidth*places.panchavati[1]/artWidth
   const eastX=mapWidth*places.mithila[1]/artWidth
   const free=map.clientWidth-(eastX-westX)
-  const leftPad=stacked.matches ? free/2 : Math.max(16,Math.min(free/2,free-41))
+  // Give Panchavati comfortable breathing room off the left edge on desktop
+  const leftPad=stacked.matches ? free/2 : Math.max(26,Math.min(free/2,free-36))
   mapX=leftPad-westX
   mapY=0
   drawMap()
 }
 function zoom(factor,x=map.clientWidth/2,y=map.clientHeight/2) {
+  stopWorldAnimation()
   const next=clamp(scale*factor,1,5)
   if (next<=1.001) return fit()
   mapX=x-(x-mapX)*next/scale
@@ -200,6 +309,7 @@ function zoom(factor,x=map.clientWidth/2,y=map.clientHeight/2) {
   drawMap()
 }
 function centreOnPlace() {
+  animateWorld()
   const [,x,y]=places[sceneAt(current).place]
   scale=Math.max(1.8,scale)
   mapX=map.clientWidth/2-mapWidth*scale*x/artWidth
@@ -213,6 +323,7 @@ function distance(points) {
 }
 map.onpointerdown=e=>{
   if (e.target.closest('button')) return
+  stopWorldAnimation()
   map.setPointerCapture(e.pointerId)
   fingers.set(e.pointerId,e)
 }
@@ -240,12 +351,12 @@ map.onwheel=e=>{
 map.onkeydown=e=>{
   if (e.key==='+') zoom(1.35)
   if (e.key==='-') zoom(1/1.35)
-  if (e.key==='Home') fit()
+  if (e.key==='Home') fit(true)
 }
 $('plus').onclick=()=>zoom(1.4)
 $('minus').onclick=()=>zoom(1/1.4)
-$('reset').onclick=fit
-new ResizeObserver(fit).observe(map)
+$('reset').onclick=()=>fit(true)
+new ResizeObserver(()=>fit(false)).observe(map)
 
 // Each portrait is taken from a verified scene. Coordinates are fractions of the artwork.
 const portraits={
@@ -275,7 +386,7 @@ const portraitSheets={
 const miniatures={}
 for (const [file,names] of Object.entries(portraitSheets)) {
   names.split(' ').forEach((name,index)=>{
-    miniatures[name]='background-image:url('+file+'.jpg);background-size:300% 400%;background-position:'+
+    miniatures[name]='background-image:url('+file+'.webp);background-size:300% 400%;background-position:'+
       (index%3*50)+'% '+(Math.floor(index/3)*100/3)+'%'
   })
 }
@@ -312,6 +423,48 @@ const focusPoints={
 }
 const lowDetails=new Set(['jatayu','throne','simhika','lankini','bow','rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
 const deepFrames=new Set(['jatayu','throne','bow','rekha','angada','burning','garuda'])
+
+// Chapter boundary ticks on the interactive progress rail
+const progressEl = $('progress')
+const progressFill = $('progressFill')
+const progressTip = $('progressTip')
+const chapterStarts = []
+journey.forEach((row, idx) => {
+  if (idx === 0 || journey[idx - 1].chapter !== row.chapter) chapterStarts.push(idx)
+})
+$('progressTicks').innerHTML = chapterStarts.slice(1)
+  .map(idx => '<span style="left:' + (idx / journey.length * 100) + '%"></span>')
+  .join('')
+
+function episodeIndexFromPointer(e) {
+  const rect = progressEl.getBoundingClientRect()
+  const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999)
+  return Math.floor(frac * journey.length)
+}
+progressEl.onpointermove = e => {
+  const idx = episodeIndexFromPointer(e)
+  const row = journey[idx]
+  const rect = progressEl.getBoundingClientRect()
+  const tipX = clamp(e.clientX - rect.left, 90, rect.width - 90)
+  progressTip.style.left = tipX + 'px'
+  progressTip.innerHTML = '<strong>' + String(idx + 1).padStart(2, '0') + ' · ' + chapterName(idx) + '</strong>' + row.title
+  progressTip.hidden = false
+}
+progressEl.onpointerleave = () => { progressTip.hidden = true }
+progressEl.onclick = e => {
+  progressTip.hidden = true
+  const idx = episodeIndexFromPointer(e)
+  if (idx !== current) showEpisode(idx, false, idx > current ? 'up' : 'down')
+}
+progressEl.onkeydown = e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepEpisode(1) }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stepEpisode(-1) }
+}
+
+// Local storage helpers for reading progress & swipe hint
+function safeGet(key) { try { return localStorage.getItem(key) } catch { return null } }
+function safeSet(key, val) { try { localStorage.setItem(key, val) } catch {} }
+
 // Decode neighbours before navigation. Keep only a small window of decoded paintings.
 const paintings=new Map()
 function preparePainting(i,priority='low') {
@@ -328,7 +481,6 @@ function preparePainting(i,priority='low') {
   paintings.set(i,entry)
   entry.ready=image.decode().catch(async()=>{
     if (image.naturalWidth) return
-    // A failed full-size request should not leave a previous scene on screen.
     image.src='thumb-'+sceneAt(i).image
     await image.decode().catch(()=>{})
     if (paintings.get(i)===entry) paintings.delete(i)
@@ -352,15 +504,17 @@ function warmNeighbours(i) {
 // On a cold or slow connection keep the last coherent frame until the new one is ready.
 // Rapid taps advance from the requested index, and only the latest request may commit.
 let pendingStep=null
-function stepEpisode(delta) {
+function stepEpisode(delta, swipeDir=null) {
   const from=pendingStep?.index ?? current
   const index=delta>0 ? nextIndex(from) : Math.max(-1,from-1)
+  if (index===from) return
   const request=pendingStep={index}
   const frame=preparePainting(index,'high')
   const commit=()=>{
     if (request!==pendingStep) return
     cancelStep()
-    showEpisode(index)
+    showEpisode(index, false, swipeDir)
+    if (paintingView.open) syncPaintingView()
   }
   if (frame.decoded) commit()
   else {
@@ -381,8 +535,10 @@ function openLinkedScene() {
   if (paintingView.open) paintingView.close()
   showEpisode(i)
 }
-function showEpisode(i,focus=false) {
+let firstRender = true
+function showEpisode(i, focus=false, swipeDir=null) {
   cancelStep()
+  const prevIndex = current
   current=i
   if (panel.open) panel.close()
   const row=sceneAt(i)
@@ -393,13 +549,27 @@ function showEpisode(i,focus=false) {
   const wasCover=classes.contains('cover')
   classes.toggle('cover',cover)
   classes.toggle('epilogue',ending)
-  document.querySelector('article').setAttribute('aria-label',intro?'Welcome':ending?'Epilogue':'Episode')
+  article.setAttribute('aria-label',intro?'Welcome':ending?'Epilogue':'Episode')
   const name=intro?'The Ramayana':ending?row.heading:locationName(row)
-  $('era').textContent=intro?'Welcome to Vanvas':ending?'Epilogue':chapterName(i)+(row.detail?' · '+row.detail:'')
+
+  // Render eyebrow + inline clickable source / tradition pill on numbered episodes
+  if (intro) {
+    $('era').textContent='Welcome to Vanvas'
+  } else if (ending) {
+    $('era').textContent='Epilogue'
+  } else {
+    const pillLabel = row.detail ? row.detail : books[row.book][0] + ' · ' + row.verses
+    const pillTitle = traditions[row.id] ? 'View folklore note & Valmiki citation' : 'View Valmiki Ramayana citation'
+    $('era').innerHTML = '<span>' + chapterName(i) + '</span>' +
+      '<button class="source-pill" data-about title="' + pillTitle + '" aria-label="' + pillTitle + '">' +
+      '<i>' + icon('info') + '</i>' + pillLabel + '</button>'
+  }
+
   $('place').textContent=name
   $('place').classList.toggle('long',name.length>11)
   $('title').textContent=row.title
   $('story').textContent=row.story
+
   const {image}=preparePainting(i,'high')
   const old=$('painting')
   if (old!==image) {
@@ -408,23 +578,70 @@ function showEpisode(i,focus=false) {
     old.replaceWith(image)
   }
   image.alt=row.alt || row.title+' in '+name
+  // Re-trigger smooth fade + gentle Ken Burns drift on episode transitions
+  image.classList.remove('entering')
+  void image.offsetWidth
+  if (!firstRender) image.classList.add('entering')
+
+  const copyEl = document.querySelector('.copy')
+  copyEl.classList.remove('entering')
+  episodeBody.classList.remove('swipe-in-up', 'swipe-in-down')
+  if (!firstRender && prevIndex !== i) {
+    void copyEl.offsetWidth
+    if (swipeDir === 'up') episodeBody.classList.add('swipe-in-up')
+    else if (swipeDir === 'down') episodeBody.classList.add('swipe-in-down')
+    else copyEl.classList.add('entering')
+  }
+  firstRender = false
+
   const [x,y]=focusPoints[row.id]||[50,21]
   $('art').style.setProperty('--focus',x+'% '+y+'%')
   $('art').classList.toggle('boundary',row.id==='rekha')
   $('art').classList.toggle('complete',lowDetails.has(row.id))
   $('art').classList.toggle('deep',deepFrames.has(row.id))
   $('art').setAttribute('aria-label','View full painting · '+row.title)
+
   const visible=row.people.slice(0,i===0?2:3)
   const more=row.people.length-visible.length
   $('castRow').innerHTML=visible.map(person).join('')+(more?'<button class="more" data-cast aria-label="Show all characters in this episode">+'+more+'</button>':'')
+
   $('previous').hidden=intro
   $('previous').title=i===0?'Back to welcome':ending?'Back to the coronation':'Previous episode'
   $('previous').setAttribute('aria-label',$('previous').title)
   $('position').textContent=cover?'':String(i+1).padStart(2,'0')+' / '+journey.length
-  $('progress').style.width=cover?'0%':(i+1)/journey.length*100+'%'
-  $('next').textContent=intro?'Begin the journey':ending?'Return to the start':i===journey.length-1?'Read the epilogue':'Next episode'
+  progressFill.style.width=cover?'0%':(i+1)/journey.length*100+'%'
   if (!cover) {
-    if (wasCover || (!focus && (scale>1 || i===journey.length-1))) fit()
+    progressEl.setAttribute('aria-valuenow', String(i+1))
+    progressEl.setAttribute('aria-valuetext', 'Episode '+(i+1)+' of '+journey.length+': '+row.title)
+  }
+  $('next').textContent=intro?'Begin the journey':ending?'Return to the start':i===journey.length-1?'Read the epilogue':'Next episode'
+
+  // Reading progress persistence + secondary CTA on Welcome / Epilogue
+  const resumeBtn = $('resume')
+  if (!cover) {
+    safeSet('vanvas.lastEpisode', String(i))
+    resumeBtn.hidden = true
+  } else if (intro) {
+    const saved = Number(safeGet('vanvas.lastEpisode'))
+    if (Number.isInteger(saved) && saved >= 1 && saved < journey.length) {
+      resumeBtn.textContent = 'Continue · Ep ' + String(saved + 1).padStart(2, '0')
+      resumeBtn.onclick = () => showEpisode(saved)
+      resumeBtn.hidden = false
+    } else {
+      resumeBtn.hidden = true
+    }
+  } else if (ending) {
+    resumeBtn.textContent = 'Explore timeline'
+    resumeBtn.onclick = timeline
+    resumeBtn.hidden = false
+  }
+
+  // Mobile Reels-style first-time swipe hint on Episode 1
+  updateSwipeHint()
+
+  if (!cover) {
+    updateRouteProgress(i)
+    if (wasCover || (!focus && (scale>1 || i===journey.length-1))) fit(!wasCover)
     if (focus) centreOnPlace()
     else drawMap()
   }
@@ -436,11 +653,13 @@ function showEpisode(i,focus=false) {
   }
   warmNeighbours(i)
 }
+
 function episodeButton(i) {
   const row=journey[i]
+  const isCurrent = i === current
   const label=String(i+1).padStart(2,'0')+' · '+locationName(row)+(row.detail?' · '+row.detail:'')
-  return '<button class="sceneRow" data-go="'+i+'"'+(i===current?' aria-current="step"':'')+'>'+
-    '<img src="thumb-'+row.image+'" loading="lazy" alt=""><span><small>'+label+'</small><strong>'+row.title+'</strong></span></button>'
+  return '<button class="sceneRow" data-go="'+i+'"'+(isCurrent?' aria-current="step"':'')+'>'+
+    '<img src="thumb-'+row.image+'" loading="lazy" alt=""><span><small>'+label+(isCurrent?'<span class="now-badge">Now reading</span>':'')+'</small><strong>'+row.title+'</strong></span></button>'
 }
 function showPanel(title,html,back=null) {
   cancelStep()
@@ -449,7 +668,7 @@ function showPanel(title,html,back=null) {
   $('panelBack').onclick=back
   $('content').innerHTML=html
   if (!panel.open) panel.showModal()
-  panel.scrollTop=0
+  $('content').scrollTop=0
   $('close').focus({preventScroll:true})
 }
 function openPlace(id) {
@@ -458,33 +677,56 @@ function openPlace(id) {
   showPanel(places[id][0],entries.map(i=>episodeButton(i)).join(''))
 }
 function timeline() {
-  showPanel('Journey timeline','<div class="sceneSearch"><input type="search" id="find" aria-label="Search the timeline" placeholder="Find a scene, place or character"></div><div id="results"></div>')
+  const chipsHtml = '<div class="act-chips" role="group" aria-label="Filter by act">' +
+    '<button class="act-chip" data-act="all" aria-pressed="true">All (' + journey.length + ')</button>' +
+    chapters.map((c, idx) => '<button class="act-chip" data-act="' + idx + '" aria-pressed="false">' + c + '</button>').join('') +
+    '</div>'
+  showPanel('Journey timeline',
+    '<div class="sceneSearch">' +
+      '<input type="search" id="find" aria-label="Search the timeline" placeholder="Find a scene, place or character">' +
+      chipsHtml +
+    '</div><div id="results"></div>')
   const input=$('find')
-  const words=s=>s.toLowerCase().replace(/[-’']/g,' ').trim().split(/\s+/)
-  input.oninput=()=>{
+  const chips=panel.querySelectorAll('.act-chip')
+  let activeAct='all'
+  const words=s=>s.toLowerCase().replace(/[-’']/g,' ').trim().split(/\s+/).filter(Boolean)
+  const render=()=>{
     const terms=words(input.value)
     let chapter=-1
     const html=journey.map((row,i)=>{
+      if (activeAct !== 'all' && row.chapter !== Number(activeAct)) return ''
       const text=words([row.title,locationName(row),row.detail,row.people.join(' '),row.story,sceneNames[row.id],chapterName(i)].join(' ')).join(' ')
-      if (!terms.every(word=>text.includes(word))) return ''
+      if (terms.length && !terms.every(word=>text.includes(word))) return ''
       const heading=chapter!==row.chapter?'<div class="panel-section">'+chapterName(i)+'</div>':''
       chapter=row.chapter
       return heading+episodeButton(i)
     }).join('')
     const closingText=words(['Epilogue',epilogue.heading,epilogue.title,epilogue.story].join(' ')).join(' ')
-    const closing=terms.every(word=>closingText.includes(word))?
-      '<button class="sceneRow" data-go="'+journey.length+'"><img loading="lazy" alt="" src="thumb-'+epilogue.image+'"><span><small>Epilogue</small><strong>'+epilogue.heading+'</strong></span></button>':''
-    $('results').innerHTML=(html+closing)||'<p>No scenes found. Try a place or character.</p>'
-    panel.scrollTop=0
+    const showClosing = activeAct === 'all' && (!terms.length || terms.every(word=>closingText.includes(word)))
+    const closing=showClosing?
+      '<button class="sceneRow" data-go="'+journey.length+'"'+(current===journey.length?' aria-current="step"':'')+'><img loading="lazy" alt="" src="thumb-'+epilogue.image+'"><span><small>Epilogue'+(current===journey.length?'<span class="now-badge">Now reading</span>':'')+'</small><strong>'+epilogue.heading+'</strong></span></button>':''
+    $('results').innerHTML=(html+closing)||'<p>No scenes found. Try a different act, place, or character.</p>'
+    $('content').scrollTop=0
   }
-  input.oninput()
-  if (current>1) panel.querySelector('[aria-current]')?.scrollIntoView({block:'center'})
+  chips.forEach(chip => {
+    chip.onclick = () => {
+      activeAct = chip.dataset.act
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)))
+      render()
+    }
+  })
+  input.oninput=render
+  render()
+  requestAnimationFrame(() => {
+    const activeRow = $('results').querySelector('[aria-current="step"]')
+    if (activeRow) activeRow.scrollIntoView({block:'center', behavior:'instant'})
+  })
 }
 function characterList(names) {
   return '<div class="person-list">'+names.map(person).join('')+'</div>'
 }
 function characterIndex(query='') {
-  showPanel('Characters','<input id="find" type="search" placeholder="Search '+Object.keys(cast).length+' characters" aria-label="Search characters"><div id="results"></div>')
+  showPanel('Characters','<div class="sceneSearch"><input id="find" type="search" placeholder="Search '+Object.keys(cast).length+' characters" aria-label="Search characters"></div><div id="results"></div>')
   const input=$('find')
   input.value=query
   input.oninput=()=>{
@@ -515,16 +757,189 @@ function about() {
     '<p>'+(note?'Compare with Valmiki’s account in ':'Valmiki Ramayana · ')+passage+'</p>':''
   showPanel('About Vanvas',reference+
     '<h3>About the journey</h3><p>This illustrated retelling follows Valmiki’s Ramayana and includes scenes from later poetry, folklore and festivals. These scenes are marked in the journey.</p>'+
-    '<p>Select a place to see its episodes. Open a character to follow their part in the story. Select a painting to see the entire scene.</p>'+
+    '<p>Select a place to see its episodes. Open a character to follow their part in the story. Select a painting to see the entire scene. On mobile, swipe up or down on the story card to flip episodes; on desktop, use arrow keys or click the progress rail.</p>'+
     '<h3>Reading the map</h3><p>The routes are approximate. The southern shore brings together Hanuman’s leap and the army’s crossing. Lanka’s location is debated. The AI-assisted paintings are artistic interpretations of the epic.</p>'+
     '<h3>Follow the text</h3>'+links)
 }
+
+// Fullscreen Painting Gallery
+function syncPaintingView() {
+  const row = sceneAt(current)
+  const full = $('fullPainting')
+  full.src = $('painting').src
+  full.alt = $('painting').alt
+  const isCover = row === welcome || row === epilogue
+  const label = row === welcome ? 'Welcome to Vanvas'
+    : row === epilogue ? 'Epilogue · ' + row.heading
+    : String(current + 1).padStart(2, '0') + ' / ' + journey.length + ' · ' + locationName(row)
+  $('paintingCaption').innerHTML = '<small>' + label + '</small><strong>' + row.title + '</strong>'
+  $('paintingPrev').hidden = row === welcome
+  $('paintingNext').hidden = false
+}
+function openPaintingView() {
+  cancelStep()
+  syncPaintingView()
+  paintingView.showModal()
+}
+$('art').onclick = openPaintingView
+$('closePainting').onclick = () => paintingView.close()
+$('paintingPrev').onclick = () => stepEpisode(-1)
+$('paintingNext').onclick = () => stepEpisode(1)
+paintingView.onclick = e => {
+  if (e.target === paintingView) paintingView.close()
+}
+paintingView.onclose = () => $('fullPainting').removeAttribute('src')
+
+// Gallery touch swipe left/right inside fullscreen painting modal
+let pvStartX = 0, pvStartY = 0
+paintingView.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) return
+  pvStartX = e.touches[0].clientX
+  pvStartY = e.touches[0].clientY
+}, { passive: true })
+paintingView.addEventListener('touchend', e => {
+  if (!e.changedTouches.length) return
+  const dx = e.changedTouches[0].clientX - pvStartX
+  const dy = e.changedTouches[0].clientY - pvStartY
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    stepEpisode(dx < 0 ? 1 : -1)
+  }
+}, { passive: true })
+
+// Reels-style vertical swipe navigation on mobile/stacked episode cards (works with touch & pointer drag)
+function updateSwipeHint() {
+  const hint = $('swipeHint')
+  if (!hint) return
+  const isNumbered = current >= 0 && current < journey.length
+  const showHint = isNumbered && current === 0 && (stacked.matches || mobile.matches) && !safeGet('vanvas.seenSwipe')
+  hint.hidden = !showHint
+}
+stacked.addEventListener('change', updateSwipeHint)
+mobile.addEventListener('change', updateSwipeHint)
+
+let touchStartY = 0, touchStartX = 0, touchStartTime = 0, activePointerId = null
+let draggingCard = false
+let suppressNextClick = false
+function isVerticalSwipeEnabled() {
+  return (stacked.matches || mobile.matches) && !panel.open && !paintingView.open
+}
+function beginVerticalSwipe(x, y, target) {
+  if (!isVerticalSwipeEnabled()) return false
+  if (target.closest('footer') || target.closest('#castRow')) return false
+  touchStartY = y
+  touchStartX = x
+  touchStartTime = performance.now()
+  draggingCard = false
+  return true
+}
+function moveVerticalSwipe(x, y, e) {
+  if (!touchStartTime) return
+  const dy = y - touchStartY
+  const dx = x - touchStartX
+  if (!draggingCard) {
+    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) {
+      touchStartTime = 0
+      activePointerId = null
+      return
+    }
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+      draggingCard = true
+      article.classList.add('dragging')
+    } else {
+      return
+    }
+  }
+  if (e && e.cancelable) e.preventDefault()
+  const damped = clamp(dy * 0.45, -110, 110)
+  article.style.setProperty('--drag-y', damped.toFixed(1) + 'px')
+  article.style.setProperty('--drag-opacity', String(clamp(1 - Math.abs(damped) / 260, 0.58, 1)))
+}
+function finishVerticalSwipe(endY) {
+  if (!draggingCard) { touchStartTime = 0; activePointerId = null; return }
+  const dy = endY - touchStartY
+  const elapsed = Math.max(1, performance.now() - touchStartTime)
+  const velocity = Math.abs(dy) / elapsed
+  article.classList.remove('dragging')
+  article.style.removeProperty('--drag-y')
+  article.style.removeProperty('--drag-opacity')
+  draggingCard = false
+  touchStartTime = 0
+  activePointerId = null
+  if (Math.abs(dy) > 52 || (Math.abs(dy) > 26 && velocity > 0.35)) {
+    suppressNextClick = true
+    setTimeout(() => { suppressNextClick = false }, 250)
+    safeSet('vanvas.seenSwipe', '1')
+    $('swipeHint').hidden = true
+    if (dy < 0) stepEpisode(1, 'up')
+    else if (current > -1) stepEpisode(-1, 'down')
+  }
+}
+function cancelVerticalSwipe() {
+  article.classList.remove('dragging')
+  article.style.removeProperty('--drag-y')
+  article.style.removeProperty('--drag-opacity')
+  draggingCard = false
+  touchStartTime = 0
+  activePointerId = null
+}
+// Touch events (iOS/Android browsers, prevents pull-to-refresh)
+article.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) return
+  beginVerticalSwipe(e.touches[0].clientX, e.touches[0].clientY, e.target)
+}, { passive: true })
+article.addEventListener('touchmove', e => {
+  if (e.touches.length !== 1) return
+  moveVerticalSwipe(e.touches[0].clientX, e.touches[0].clientY, e)
+}, { passive: false })
+article.addEventListener('touchend', e => {
+  if (e.changedTouches.length) finishVerticalSwipe(e.changedTouches[0].clientY)
+}, { passive: true })
+article.addEventListener('touchcancel', cancelVerticalSwipe, { passive: true })
+// Mouse pointer fallback in mobile/portrait preview panes
+article.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' || e.button !== 0) return
+  if (beginVerticalSwipe(e.clientX, e.clientY, e.target)) activePointerId = e.pointerId
+})
+article.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || e.pointerId !== activePointerId) return
+  moveVerticalSwipe(e.clientX, e.clientY, e)
+})
+article.addEventListener('pointerup', e => {
+  if (e.pointerType === 'touch' || e.pointerId !== activePointerId) return
+  finishVerticalSwipe(e.clientY)
+})
+article.addEventListener('pointercancel', cancelVerticalSwipe)
+article.addEventListener('click', e => {
+  if (suppressNextClick) { e.preventDefault(); e.stopPropagation() }
+}, true)
+
+// Global keyboard shortcuts (arrows for episodes, F for fullscreen painting)
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (panel.open) return
+  const tag = document.activeElement?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return
+  if (document.activeElement === map && ['+','-','Home'].includes(e.key)) return
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+    e.preventDefault()
+    stepEpisode(1)
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault()
+    stepEpisode(-1)
+  } else if ((e.key === 'f' || e.key === 'F') && !e.repeat) {
+    e.preventDefault()
+    if (paintingView.open) paintingView.close()
+    else openPaintingView()
+  }
+})
+
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')
   if (!el) return
   const data=el.dataset
   if (data.person) profile(data.person)
   if ('cast' in data) showCast()
+  if ('about' in data) about()
   if ('go' in data) showEpisode(Number(data.go),true)
 })
 $('close').onclick=()=>panel.close()
@@ -538,21 +953,14 @@ $('timeline').onclick=timeline
 $('position').onclick=timeline
 $('characters').onclick=()=>characterIndex()
 $('about').onclick=about
-$('routeTab').onclick=()=>{fit();map.focus({preventScroll:true})}
+$('routeTab').onclick=()=>{
+  fit(true)
+  map.focus({preventScroll:true})
+  map.classList.add('pulse')
+  setTimeout(()=>map.classList.remove('pulse'), 550)
+}
 $('previous').onclick=()=>stepEpisode(-1)
 $('next').onclick=()=>stepEpisode(1)
-$('art').onclick=()=>{
-  cancelStep()
-  const full=$('fullPainting')
-  full.src=$('painting').src
-  full.alt=$('painting').alt
-  paintingView.showModal()
-}
-$('closePainting').onclick=()=>paintingView.close()
-paintingView.onclick=e=>{
-  if (e.target===paintingView) paintingView.close()
-}
-paintingView.onclose=()=>$('fullPainting').removeAttribute('src')
-fit()
+fit(false)
 window.addEventListener('hashchange',openLinkedScene)
 openLinkedScene()

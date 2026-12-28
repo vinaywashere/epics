@@ -6,22 +6,39 @@
   <meta name="theme-color" content="#092829">
   <title>Vanvas | The Ramayana Atlas</title>
   <meta name="description" content="Explore the Ramayana in 52 illustrated episodes. Follow Rama’s fourteen years in exile from Ayodhya to Lanka and home again.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vanvas · The Ramayana Atlas">
+  <meta property="og:description" content="Follow Rama’s fourteen-year exile and return home in 52 illustrated episodes, an interactive route map, timeline, and character guide.">
+  <meta property="og:image" content="og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vanvas · The Ramayana Atlas">
+  <meta name="twitter:description" content="Explore the Ramayana in 52 illustrated episodes, an interactive route map, timeline, and character guide.">
+  <meta name="twitter:image" content="og-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='27' fill='%23092828'/%3E%3Cg fill='%23efc880' stroke='%23efc880'%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(45)'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(90)'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(135)'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(180)'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(225)'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(270)'/%3E%3Cpath d='M0-23Q1-16 4-12L0-9-4-12Q-1-16 0-23Z' transform='rotate(315)'/%3E%3Ccircle r='7'/%3E%3C/g%3E%3C/svg%3E">
   <script>
     const closingPage=location.hash.toLowerCase()==='#epilogue'
-    if (!location.hash || closingPage) {
+    const isCover=!location.hash || closingPage
+    if (isCover) {
       document.documentElement.classList.add('cover')
       document.documentElement.classList.toggle('epilogue',closingPage)
       const link=document.createElement('link')
       link.rel='preload'
       link.as='image'
-      link.href=closingPage?'epilogue.jpg':'welcome.jpg?v=2'
+      link.href=closingPage?'epilogue.webp':'welcome.webp'
+      document.head.append(link)
+    } else {
+      const link=document.createElement('link')
+      link.rel='preload'
+      link.as='image'
+      link.href='bharata.webp'
       document.head.append(link)
     }
   </script>
-  <link rel="preload" as="image" href="bharata.png">
-  <link rel="stylesheet" href="atlas.css?v=30">
-  <script defer src="journey.js?v=25"></script>
-  <script defer src="atlas.js?v=30"></script>
+  <link rel="stylesheet" href="atlas.css?v=31">
+  <script defer src="journey.js?v=26"></script>
+  <script defer src="atlas.js?v=31"></script>
 </head>
 <body>
   <header>
@@ -31,7 +48,7 @@
       <small>The Ramayana Atlas</small>
     </button>
     <nav aria-label="Explore">
-      <button id="routeTab" aria-current="page"><i data-icon="map"></i>Map</button>
+      <button id="routeTab" aria-current="page" title="Fit full route on map"><i data-icon="map"></i>Map</button>
       <button id="timeline"><i data-icon="list"></i>Timeline</button>
       <button id="characters"><i data-icon="people"></i>Characters</button>
       <button id="about" aria-label="About this atlas" title="About this atlas"><i data-icon="info"></i></button>
@@ -47,7 +64,9 @@
         <div id="world">
           <svg id="route" viewBox="0 0 1100 550" aria-hidden="true">
             <path id="outbound" d="M600 134 Q581 136 559 152 L570 166 Q545 165 523 184 Q496 205 514 231 C482 246 438 218 410 249 L424 267 Q413 308 448 343 L466 326 C497 356 471 407 513 457 Q539 446 560 496"/>
+            <path id="outboundActive" d="M600 134 Q581 136 559 152 L570 166 Q545 165 523 184 Q496 205 514 231 C482 246 438 218 410 249 L424 267 Q413 308 448 343 L466 326 C497 356 471 407 513 457 Q539 446 560 496"/>
             <path id="returning" d="M560 496 Q553 448 513 457 C508 407 524 367 466 326 Q432 303 410 249 Q482 262 523 184 L570 166 Q586 161 589 142 L600 134"/>
+            <path id="returningActive" d="M560 496 Q553 448 513 457 C508 407 524 367 466 326 Q432 303 410 249 Q482 262 523 184 L570 166 Q586 161 589 142 L600 134"/>
           </svg>
           <div id="markers"></div>
         </div>
@@ -69,10 +88,18 @@
           <div id="castRow"></div>
         </div>
       </div>
+      <div id="swipeHint" hidden aria-hidden="true"><i data-icon="up"></i><span>Swipe up for next episode</span></div>
       <footer>
-        <div id="progress"></div>
+        <div id="progress" role="slider" tabindex="0" aria-label="Journey progress" aria-valuemin="1" aria-valuemax="52" aria-valuenow="1">
+          <div id="progressTrack">
+            <div id="progressFill"></div>
+            <div id="progressTicks" aria-hidden="true"></div>
+          </div>
+          <div id="progressTip" hidden aria-hidden="true"></div>
+        </div>
         <button id="previous" aria-label="Previous episode" title="Previous episode"><i data-icon="prev"></i></button>
         <button id="position" title="Open timeline"></button>
+        <button id="resume" hidden></button>
         <button id="next"></button>
       </footer>
     </article>
@@ -87,6 +114,9 @@
   </dialog>
   <dialog id="paintingView" aria-label="Full painting">
     <img id="fullPainting" alt="">
+    <button id="paintingPrev" class="gallery-nav" aria-label="Previous painting" title="Previous painting"><i data-icon="prev"></i></button>
+    <button id="paintingNext" class="gallery-nav" aria-label="Next painting" title="Next painting"><i data-icon="next"></i></button>
+    <div id="paintingCaption" aria-live="polite"></div>
     <button id="closePainting" aria-label="Close painting" autofocus><i data-icon="close"></i></button>
   </dialog>
 </body>
