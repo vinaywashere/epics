@@ -1,0 +1,15 @@
+# Exclude version control, local environments, caches, and editor artifacts from Cloud Run uploads
+.git/
+.gitignore
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.cache/
+.turbo/
+coverage/
+*.map
+*.tsbuildinfo
