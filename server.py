@@ -10,10 +10,12 @@ PORT = int(os.environ.get("PORT", "8080"))
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 LANDING_DIR = os.path.join(ROOT_DIR, "landing")
 DIST_DIR = os.path.join(ROOT_DIR, "dist")
+KURUKSHETRA_DIR = os.path.join(ROOT_DIR, "kurukshetra")
 
 # Register each hosted epic under its URL prefix. Adding a new epic is a single entry here.
 EPIC_MOUNTS = {
     "/vanvas": DIST_DIR,
+    "/kurukshetra": KURUKSHETRA_DIR,
 }
 
 COMPRESSIBLE_EXTS = {".html", ".css", ".js", ".svg", ".json", ".txt", ".xml"}
@@ -128,6 +130,6 @@ class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 if __name__ == "__main__":
     with ReusableTCPServer(("0.0.0.0", PORT), EpicsHandler) as httpd:
-        print(f"Serving Epics (landing + Vanvas at /vanvas/) on http://0.0.0.0:{PORT}", flush=True)
+        print(f"Serving Epics (landing + /vanvas/ + /kurukshetra/) on http://0.0.0.0:{PORT}", flush=True)
         httpd.serve_forever()
 
