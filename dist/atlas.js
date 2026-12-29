@@ -80,72 +80,6 @@ const {width:artWidth, height:artHeight}=$('route').viewBox.baseVal
 const west = new Set(['ganga','chitrakuta','panchavati','pampa','sea','nandigrama'])
 const offsets = { ayodhya:-10, mithila:-10, nandigrama:-10, ganga:4, prayaga:5, chitrakuta:6, shore:-6, sea:6, lanka:6, pampa:4 }
 
-// Precompute progressive SVG path distances for each stop along outbound & return routes
-const outboundPath = $('outboundActive')
-const returningPath = $('returningActive')
-const outboundLen = outboundPath.getTotalLength()
-const returningLen = returningPath.getTotalLength()
-function nearestLengthOnPath(path, totalLen, tx, ty) {
-  let best = 0, bestD = Infinity
-  for (let d = 0; d <= totalLen; d += 3) {
-    const p = path.getPointAtLength(d)
-    const dist = (p.x - tx) ** 2 + (p.y - ty) ** 2
-    if (dist < bestD) { bestD = dist; best = d }
-  }
-  return best
-}
-const outboundOrder = ['ayodhya','ganga','prayaga','chitrakuta','dandaka','panchavati','janasthana','pampa','kishkindha','shore','sea','lanka']
-const returnOrder = ['lanka','shore','kishkindha','panchavati','chitrakuta','prayaga','nandigrama','ayodhya']
-const outboundDist = {}
-outboundOrder.forEach(id => {
-  const [,x,y] = places[id]
-  outboundDist[id] = nearestLengthOnPath(outboundPath, outboundLen, x, y)
-})
-const returnDist = {}
-returnOrder.forEach(id => {
-  const [,x,y] = places[id]
-  returnDist[id] = nearestLengthOnPath(returningPath, returningLen, x, y)
-})
-
-function updateRouteProgress(i) {
-  if (i < 0) return
-  if (i >= journey.length) {
-    outboundPath.style.strokeDasharray = outboundLen
-    outboundPath.style.strokeDashoffset = 0
-    returningPath.style.opacity = 1
-    returningPath.style.clipPath = 'none'
-    return
-  }
-  const row = journey[i]
-  // Track furthest outbound stop reached so flash-forwards to Lanka (e.g. appeal/council) don't spoil route
-  let maxOut = 0
-  if (row.chapter >= 6) {
-    maxOut = outboundLen
-  } else {
-    for (let k = 0; k <= i; k++) {
-      const r = journey[k]
-      if (r.id === 'appeal' || r.id === 'council') continue
-      if (r.place in outboundDist) maxOut = Math.max(maxOut, outboundDist[r.place])
-    }
-    if (i <= 1) maxOut = Math.max(maxOut, 18)
-  }
-  outboundPath.style.strokeDasharray = outboundLen
-  outboundPath.style.strokeDashoffset = Math.max(0, outboundLen - maxOut)
-
-  // Return flight illuminates progressively in Act 6 (The return)
-  if (row.chapter < 6) {
-    returningPath.style.opacity = 0
-  } else {
-    returningPath.style.opacity = 1
-    const frac = (returnDist[row.place] ?? returningLen) / returningLen
-    // Fade in return path progressively via clip-path from south (bottom) to north (top)
-    const minY = 134, maxY = 496
-    const [, , py] = places[row.place]
-    const topPct = row.place === 'ayodhya' ? 0 : Math.max(0, ((py - 14) / artHeight) * 100)
-    returningPath.style.clipPath = frac >= 0.98 ? 'none' : 'inset(' + topPct.toFixed(1) + '% 0 0 0)'
-  }
-}
-
 for (const [id,[name,x,y]] of Object.entries(places)) {
   const pin=document.createElement('button')
   pin.className='pin'+(west.has(id)?' west':'')
@@ -445,10 +379,11 @@ progressEl.onpointermove = e => {
   const idx = episodeIndexFromPointer(e)
   const row = journey[idx]
   const rect = progressEl.getBoundingClientRect()
-  const tipX = clamp(e.clientX - rect.left, 90, rect.width - 90)
-  progressTip.style.left = tipX + 'px'
   progressTip.innerHTML = '<strong>' + String(idx + 1).padStart(2, '0') + ' · ' + chapterName(idx) + '</strong>' + row.title
   progressTip.hidden = false
+  const half = Math.min(progressTip.offsetWidth / 2 + 12, rect.width / 2)
+  const tipX = clamp(e.clientX - rect.left, half, rect.width - half)
+  progressTip.style.left = tipX + 'px'
 }
 progressEl.onpointerleave = () => { progressTip.hidden = true }
 progressEl.onclick = e => {
@@ -616,31 +551,20 @@ function showEpisode(i, focus=false, swipeDir=null) {
   }
   $('next').textContent=intro?'Begin the journey':ending?'Return to the start':i===journey.length-1?'Read the epilogue':'Next episode'
 
-  // Reading progress persistence + secondary CTA on Welcome / Epilogue
+  // Secondary CTA only on the Epilogue (no Continue button on the Welcome cover)
   const resumeBtn = $('resume')
-  if (!cover) {
-    safeSet('vanvas.lastEpisode', String(i))
-    resumeBtn.hidden = true
-  } else if (intro) {
-    const saved = Number(safeGet('vanvas.lastEpisode'))
-    if (Number.isInteger(saved) && saved >= 1 && saved < journey.length) {
-      resumeBtn.textContent = 'Continue · Ep ' + String(saved + 1).padStart(2, '0')
-      resumeBtn.onclick = () => showEpisode(saved)
-      resumeBtn.hidden = false
-    } else {
-      resumeBtn.hidden = true
-    }
-  } else if (ending) {
+  if (ending) {
     resumeBtn.textContent = 'Explore timeline'
     resumeBtn.onclick = timeline
     resumeBtn.hidden = false
+  } else {
+    resumeBtn.hidden = true
   }
 
   // Mobile Reels-style first-time swipe hint on Episode 1
   updateSwipeHint()
 
   if (!cover) {
-    updateRouteProgress(i)
     if (wasCover || (!focus && (scale>1 || i===journey.length-1))) fit(!wasCover)
     if (focus) centreOnPlace()
     else drawMap()

@@ -151,10 +151,8 @@ footer{flex:none;position:relative;gap:13px;padding:clamp(15px,2.3vh,28px) var(-
 #world.framed.extended:after{mask-image:linear-gradient(to right,transparent,black 8% 92%,transparent),linear-gradient(to bottom,transparent,black 3% 98%,transparent);mask-composite:intersect}
 #route,#markers{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #route path{fill:none;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 1px #210e04) drop-shadow(0 0 1.5px #160b03)}
-#outbound{stroke:#ffab4247;filter:none}
-#outboundActive{stroke:#ffab42;filter:drop-shadow(0 0 3px #ff9b24a8) drop-shadow(0 1px 1px #210e04);transition:stroke-dashoffset .65s cubic-bezier(.22,1,.36,1)}
-#returning{stroke:#93fff43d;stroke-dasharray:6 7;filter:none}
-#returningActive{stroke:#93fff4;stroke-dasharray:6 7;filter:drop-shadow(0 0 3px #76fff0a6) drop-shadow(0 1px 1px #0d2224);transition:opacity .4s ease}
+#outbound{stroke:#ffab42}
+#returning{stroke:#93fff4;stroke-dasharray:6 7}
 .pin.active:before{animation:beacon 3.8s ease-in-out infinite}
 @keyframes beacon{50%{box-shadow:0 0 0 2px #993d0e,0 0 0 9px #ffda7952,0 0 23px 7px #ffb733}}
 .pin{position:absolute;width:28px;height:28px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:1;isolation:isolate}

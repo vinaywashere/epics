@@ -808,6 +808,8 @@
   }
 
   .hero-plate-frame {
+    display: block;
+    inline-size: 100%;
     position: relative;
     border-radius: calc(var(--radius-lg) - 5px);
     overflow: hidden;
