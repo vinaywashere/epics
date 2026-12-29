@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071e20">
   <title>Epics | Illustrated Literary Atlases</title>
-  <meta name="description" content="A curated collection of illustrated, interactive literary atlases. Explore Volume I: Vanvas · The Ramayana Atlas across 52 illustrated episodes, an interactive route map, timeline, and character guide.">
+  <meta name="description" content="A curated collection of illustrated, interactive literary atlases. Explore Volume I: Vanvas · The Ramayana Atlas and Volume II: Kurukshetra · The Mahabharata.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Epics · Illustrated Literary Atlases">
-  <meta property="og:description" content="Timeless epics reimagined as interactive geographic atlases. Begin with Volume I: Vanvas · The Ramayana Atlas.">
+  <meta property="og:description" content="Timeless epics reimagined as interactive illustrated editions. Explore Volume I: Vanvas and Volume II: Kurukshetra.">
   <meta property="og:image" content="/vanvas/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Epics · Illustrated Literary Atlases">
-  <meta name="twitter:description" content="Timeless epics reimagined as interactive geographic atlases. Begin with Volume I: Vanvas · The Ramayana Atlas.">
+  <meta name="twitter:description" content="Timeless epics reimagined as interactive illustrated editions. Explore Volume I: Vanvas and Volume II: Kurukshetra.">
   <meta name="twitter:image" content="/vanvas/og-preview.jpg">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='27' fill='%23071e20'/%3E%3Ccircle r='20' fill='none' stroke='%23efc880' stroke-width='1.2' stroke-opacity='.55'/%3E%3Cg fill='%23efc880'%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z'/%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z' transform='rotate(90)'/%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z' transform='rotate(180)'/%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z' transform='rotate(270)'/%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preload" as="image" href="/vanvas/welcome.webp">
   <link rel="stylesheet" href="/epics.css?v=3">
-  <script defer src="/catalog.js?v=2"></script>
+  <script defer src="/catalog.js?v=3"></script>
   <script defer src="/epics.js?v=2"></script>
 
   <script type="application/ld+json">
@@ -30,12 +30,17 @@
       "@type": "CollectionPage",
       "name": "Epics — Illustrated Literary Atlases",
       "url": "https://epics-vinaywashere.cloud.run/",
-      "description": "A growing library of illustrated, map-driven interactive editions of classic epics, beginning with Volume I: Vanvas · The Ramayana Atlas.",
+      "description": "A growing library of illustrated interactive editions of classic epics, featuring Volume I: Vanvas · The Ramayana Atlas and Volume II: Kurukshetra · The Mahabharata.",
       "hasPart": [
         {
           "@type": "WebSite",
           "name": "Vanvas · The Ramayana Atlas",
           "url": "https://epics-vinaywashere.cloud.run/vanvas/"
+        },
+        {
+          "@type": "WebSite",
+          "name": "Kurukshetra · The Mahabharata",
+          "url": "https://epics-vinaywashere.cloud.run/kurukshetra/"
         }
       ]
     }
@@ -139,7 +144,7 @@
           </div>
 
           <div class="hero-meta" aria-label="Library overview">
-            <span><strong>1</strong> Published Edition</span>
+            <span><strong id="heroEditionCount">2</strong> Published Editions</span>
             <span><strong>Zero</strong> Accounts or Trackers</span>
             <span><strong>Open</strong> Static Web Architecture</span>
           </div>
@@ -504,6 +509,8 @@
           <ul>
             <li><a href="/vanvas/">Vanvas · The Ramayana Atlas</a></li>
             <li><a href="/vanvas/#epilogue">Vanvas · Epilogue</a></li>
+            <li><a href="/kurukshetra/">Kurukshetra · The Mahabharata</a></li>
+            <li><a href="/kurukshetra/#epilogue">Kurukshetra · Epilogue</a></li>
             <li><a href="#editions">Upcoming Volumes</a></li>
           </ul>
         </div>

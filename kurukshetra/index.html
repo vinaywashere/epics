@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" class="cover">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0a0c">
+  <title>Kurukshetra | The Mahabharata</title>
+  <meta name="description" content="Experience the 18-day Kurukshetra war of the Mahabharata through dramatic character dialogues, panoramic artwork, daily chronicles, and warrior profiles.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kurukshetra · The Mahabharata">
+  <meta property="og:description" content="Eighteen days that unmade an age—told through the voices of Kurukshetra, illustrated daily chronicles, and the nested narrators who kept the epic alive.">
+  <meta property="og:image" content="og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kurukshetra · The Mahabharata">
+  <meta name="twitter:description" content="Eighteen days that unmade an age—explore the Mahabharata war through character dialogues and cinema-scale illustrations.">
+  <meta name="twitter:image" content="og-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='27' fill='%230d0a0c'/%3E%3Ccircle r='21' fill='none' stroke='%23e8be74' stroke-width='1.5'/%3E%3Ccircle r='14' fill='none' stroke='%23c84b2c' stroke-width='1.2'/%3E%3Cg stroke='%23e8be74' stroke-width='1.6'%3E%3Cline x1='0' y1='-21' x2='0' y2='21'/%3E%3Cline x1='-21' y1='0' x2='21' y2='0'/%3E%3Cline x1='-14.8' y1='-14.8' x2='14.8' y2='14.8'/%3E%3Cline x1='14.8' y1='-14.8' x2='-14.8' y2='14.8'/%3E%3C/g%3E%3Ccircle r='5' fill='%23e8be74'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      const hash = location.hash.toLowerCase();
+      const isEpilogue = hash === '#epilogue';
+      const isDay = /^#day-(?:[1-9]|1[0-8])$/.test(hash);
+      document.documentElement.classList.toggle('cover', !isDay);
+      document.documentElement.classList.toggle('epilogue', isEpilogue);
+      const preloadHref = isEpilogue
+        ? 'art/epilogue.webp'
+        : isDay
+          ? 'art/day-' + hash.slice(5).padStart(2, '0') + '.webp'
+          : 'art/welcome.webp';
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = preloadHref;
+      document.head.append(link);
+    })();
+  </script>
+  <link rel="stylesheet" href="kurukshetra.css?v=2">
+  <script defer src="chronicle.js?v=2"></script>
+  <script defer src="stage.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainStage">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand-cluster">
+      <a class="library-back" href="/" title="Back to Epics Library" aria-label="Back to Epics Library">
+        <i data-icon="library"></i>
+        <span>Epics</span>
+      </a>
+      <button type="button" class="wordmark" id="homeBtn" aria-label="Kurukshetra cover">
+        <span class="chakra-emblem" id="emblemSlot" aria-hidden="true"></span>
+        <span class="wordmark-title">Kurukshetra</span>
+        <small>The Mahabharata</small>
+      </button>
+    </div>
+
+    <nav class="primary-nav" aria-label="Explore Kurukshetra">
+      <button type="button" id="navDialogue" class="nav-btn" aria-current="page">
+        <i data-icon="dialogue"></i>
+        <span>Voices</span>
+      </button>
+      <button type="button" id="navTimeline" class="nav-btn">
+        <i data-icon="list"></i>
+        <span>18 Days</span>
+      </button>
+      <button type="button" id="navCast" class="nav-btn">
+        <i data-icon="people"></i>
+        <span>Cast</span>
+      </button>
+      <button type="button" id="navAbout" class="nav-btn nav-btn--icon" aria-label="About Kurukshetra" title="About Kurukshetra">
+        <i data-icon="info"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main id="mainStage">
+    <!-- ==================== 1. Welcome Cover (Full-Bleed Frontispiece + Backstory) ==================== -->
+    <section id="welcomeCover" class="cover-stage" aria-labelledby="welcomeTitle">
+      <div class="cover-backdrop" aria-hidden="true">
+        <img id="welcomeImg" src="art/welcome.webp" alt="" fetchpriority="high" width="2400" height="1200">
+        <div class="cover-scrim"></div>
+      </div>
+
+      <a class="cover-library-pill" href="/" aria-label="Back to Epics Library">
+        <i data-icon="library"></i>
+        <span>Epics Library</span>
+      </a>
+
+      <div class="frontispiece-bar">
+        <div class="cover-intro">
+          <div class="eyebrow" id="welcomeEyebrow">Volume II · The Mahabharata</div>
+          <h1 id="welcomeTitle">Welcome to Kurukshetra</h1>
+          <p class="cover-subtitle" id="welcomeSubtitle">Eighteen days that unmade an age</p>
+          <p class="cover-lead" id="welcomeLead"></p>
+          <dl class="cover-stats" id="welcomeStats" aria-label="Epic overview"></dl>
+        </div>
+
+        <div class="frontispiece-cta">
+          <button type="button" class="btn-primary btn-primary--hero" id="beginWarBtn">
+            <span>Enter Day 1</span>
+            <i data-icon="next"></i>
+          </button>
+          <div class="frontispiece-sub-actions">
+            <button type="button" class="btn-ghost" id="togglePreludeBtn" aria-expanded="false" aria-controls="preludeDrawer">
+              <span>Road to War · I–V</span>
+            </button>
+            <button type="button" class="btn-ghost" id="openDaysFromCover">
+              <i data-icon="list"></i>
+              <span>18 Days</span>
+            </button>
+            <button type="button" class="btn-ghost" id="openEpilogueFromCover">
+              <span>Epilogue</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="prelude-deck" id="preludeDrawer" hidden aria-label="Before the War: The Road to Kurukshetra">
+        <div class="prelude-header">
+          <span class="kicker">Before Day 1 · The Road to War</span>
+          <div class="prelude-header-right">
+            <span class="prelude-counter" id="preludeCounter">I / V</span>
+            <button type="button" class="panel-icon-btn panel-icon-btn--sm" id="closePreludeBtn" aria-label="Close prelude">
+              <i data-icon="close"></i>
+            </button>
+          </div>
+        </div>
+        <div class="prelude-tabs" id="preludeTabs" role="tablist" aria-label="Mahabharata backstory chapters"></div>
+        <div class="prelude-card" id="preludeCard" role="tabpanel" aria-live="polite">
+          <div class="prelude-era" id="preludeEra"></div>
+          <h2 id="preludeHeading"></h2>
+          <p id="preludeText"></p>
+          <div class="prelude-nav">
+            <button type="button" class="prelude-step-btn" id="preludePrev">
+              <i data-icon="prev"></i>
+              <span>Previous</span>
+            </button>
+            <button type="button" class="prelude-step-btn prelude-step-btn--next" id="preludeNext">
+              <span>Next chapter</span>
+              <i data-icon="next"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 2. Day 1-18 Split Workspace ==================== -->
+    <div id="dayWorkspace" class="day-workspace" hidden>
+      <!-- Left Column: Character Dialogue Exchange + Tactical Vyuha & Dharma Ledger -->
+      <aside id="dialogueStage" class="dialogue-stage" aria-label="Character dialogue exchange">
+        <div class="dialogue-head">
+          <div class="dialogue-head-top">
+            <span class="kicker" id="dialogueKicker">Voices of Day 01</span>
+            <span class="vyuha-tag" id="vyuhaTag"></span>
+          </div>
+          <div class="tactical-strip">
+            <div class="vyuha-glyph" id="vyuhaGlyph" aria-hidden="true"></div>
+            <div class="tactical-meta">
+              <p class="scene-context" id="sceneContext"></p>
+              <div class="dharma-note" id="dharmaNote"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue-scroll" id="dialogueList" aria-live="polite"></div>
+
+        <div class="dialogue-foot">
+          <div class="attrition-meter" id="attritionMeter" title="Remaining active forces across 18 Akshauhinis"></div>
+          <button type="button" class="dialogue-replay" id="dialogueRevealBtn" title="Step through lines one by one">
+            <i data-icon="play"></i>
+            <span>Step Lines</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Column: Panoramic Art + Daily Gist + Active Characters -->
+      <article id="dayArticle" class="day-article" aria-label="Daily chronicle">
+        <div class="episode-body" id="episodeBody">
+          <div class="art-stage">
+            <button type="button" id="artFrame" class="art-frame" aria-haspopup="dialog" aria-label="Inspect full cinema frame">
+              <img id="dayPainting" src="art/day-01.webp" alt="" fetchpriority="high" width="2400" height="1200">
+              <span class="art-scrim" aria-hidden="true"></span>
+              <span class="art-expand" aria-hidden="true"><i data-icon="expand"></i></span>
+            </button>
+            <div class="frame-reel" id="frameReel" hidden aria-label="Scene camera frames"></div>
+          </div>
+
+          <div class="copy-block" id="copyBlock" aria-live="polite">
+            <div class="eyebrow-row">
+              <div class="eyebrow" id="dayEyebrow"></div>
+              <span class="source-pill" id="dayCitation"></span>
+            </div>
+            <h1 id="dayTitle"></h1>
+            <p id="dayGist"></p>
+
+            <div class="cast-block">
+              <span class="cast-label">Active on this day</span>
+              <div id="castRow" class="cast-row"></div>
+            </div>
+
+            <button type="button" class="mobile-dialogue-btn" id="mobileDialogueBtn">
+              <i data-icon="dialogue"></i>
+              <span>Read Character Dialogue</span>
+              <i data-icon="next"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Continuous 18-Day Cinema Scrubber Ribbon -->
+      <footer class="day-footer">
+        <div id="progress" role="slider" tabindex="0" aria-label="War day progress" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+          <div id="progressTrack">
+            <div id="progressFill"></div>
+            <div id="progressTicks" aria-hidden="true"></div>
+          </div>
+          <div id="progressTip" hidden aria-hidden="true"></div>
+        </div>
+
+        <div class="footer-phase" id="footerPhase"></div>
+
+        <div class="footer-controls">
+          <button type="button" id="prevDayBtn" class="ctrl-btn" aria-label="Previous day" title="Previous day">
+            <i data-icon="prev"></i>
+          </button>
+          <button type="button" id="positionBtn" class="position-btn" title="Open 18-day timeline"></button>
+          <button type="button" id="nextDayBtn" class="next-btn"></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== 3. Epilogue (Aftermath + How the Story Was Told) ==================== -->
+    <section id="epilogueCover" class="cover-stage cover-stage--epilogue" aria-labelledby="epilogueTitle" hidden>
+      <div class="cover-backdrop" aria-hidden="true">
+        <img id="epilogueImg" src="art/epilogue.webp" alt="" width="1920" height="1080">
+        <div class="cover-scrim cover-scrim--epilogue"></div>
+      </div>
+
+      <div class="epilogue-shell">
+        <div class="epilogue-header">
+          <div class="eyebrow" id="epilogueEyebrow"></div>
+          <h1 id="epilogueTitle"></h1>
+          <p class="cover-subtitle" id="epilogueSubtitle"></p>
+          <p class="epilogue-lead" id="epilogueLead"></p>
+        </div>
+
+        <div class="epilogue-columns">
+          <section class="epilogue-panel" aria-labelledby="aftermathHeading">
+            <span class="kicker">Part I · After Day 18</span>
+            <h2 id="aftermathHeading">What Happened After the War</h2>
+            <div class="epilogue-list" id="aftermathList"></div>
+          </section>
+
+          <section class="epilogue-panel" aria-labelledby="tellingHeading">
+            <span class="kicker">Part II · The Chain of Voices</span>
+            <h2 id="tellingHeading">How the Story Survived</h2>
+            <div class="epilogue-list" id="tellingList"></div>
+          </section>
+        </div>
+
+        <blockquote class="epilogue-quote" id="epilogueQuote"></blockquote>
+
+        <div class="cover-actions epilogue-actions">
+          <button type="button" class="btn-primary" id="epilogueRestartBtn">
+            <i data-icon="prev"></i>
+            <span>Return to Cover</span>
+          </button>
+          <button type="button" class="btn-ghost" id="epilogueDay18Btn">
+            <span>Revisit Day 18</span>
+          </button>
+          <a class="btn-ghost" href="/">
+            <span>Back to Epics Library</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Native Top-Layer Modal Drawers ==================== -->
+  <dialog id="panelDialog" class="drawer-dialog" closedby="any" aria-labelledby="panelTitle">
+    <div class="panel-top">
+      <button type="button" id="panelBack" class="panel-icon-btn" aria-label="Go back" hidden>
+        <i data-icon="prev"></i>
+      </button>
+      <h1 id="panelTitle"></h1>
+      <button type="button" id="panelClose" class="panel-icon-btn" aria-label="Close panel" autofocus>
+        <i data-icon="close"></i>
+      </button>
+    </div>
+    <div id="panelContent" class="panel-content"></div>
+  </dialog>
+
+  <!-- ==================== Fullscreen Cinema Lightbox ==================== -->
+  <dialog id="lightboxDialog" class="lightbox-dialog" closedby="any" aria-label="Fullscreen illustration">
+    <img id="lightboxImg" alt="" width="1920" height="1080">
+    <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-nav--prev" aria-label="Previous day painting">
+      <i data-icon="prev"></i>
+    </button>
+    <button type="button" id="lightboxNext" class="lightbox-nav lightbox-nav--next" aria-label="Next day painting">
+      <i data-icon="next"></i>
+    </button>
+    <div id="lightboxCaption" class="lightbox-caption" aria-live="polite"></div>
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close fullscreen view" autofocus>
+      <i data-icon="close"></i>
+    </button>
+  </dialog>
+</body>
+</html>

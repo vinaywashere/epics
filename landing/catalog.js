@@ -47,19 +47,51 @@ window.EPICS_LIBRARY = {
         'Direct citations to Valmiki sargas alongside clearly marked regional & folk traditions',
       ],
     },
+    {
+      id: 'kurukshetra',
+      volume: 'Volume II',
+      status: 'live',
+      statusLabel: 'Now Live',
+      title: 'Kurukshetra',
+      subtitle: 'The Mahabharata',
+      tradition: 'Vyasa Mahabharata · Four War Parvas',
+      tagline: 'Eighteen days that unmade an age.',
+      summary:
+        'Trace the road from Hastinapura’s dice hall to war eve, then walk through all eighteen days of Kurukshetra. Instead of a map, dramatic character dialogues anchor each day alongside cinema-scale battle plates, daily chronicles, warrior profiles, and the nested narrators who kept the epic alive.',
+      href: '/kurukshetra/',
+      epilogueHref: '/kurukshetra/#epilogue',
+      heroImage: '/kurukshetra/art/welcome.webp',
+      heroAlt:
+        'Krishna and Arjuna stand in a white-horsed chariot between two endless armies on the plain of Kurukshetra at fiery dawn.',
+      coverImage: '/kurukshetra/art/welcome.webp',
+      coverAlt:
+        'Two vast armies of war chariots and elephants face each other across Kurukshetra beneath storm clouds and golden dawn light.',
+      mapImage: '/kurukshetra/art/day-13.webp',
+      metrics: [
+        { value: '18', label: 'Days of War' },
+        { value: '4', label: 'Commander Parvas' },
+        { value: '30', label: 'Warrior Profiles' },
+        { value: '72+', label: 'Dialogue Exchanges' },
+      ],
+      highlights: [
+        'Welcome prelude spanning Hastinapura, the dice hall, thirteen years of exile, and Krishna’s peace mission',
+        'Character dialogue stage paired with multi-frame cinema artwork, daily gists, and active warrior rosters',
+        'Epilogue tracing the eleven survivors alongside the nested chain of voices from Sanjaya to Sauti',
+      ],
+    },
   ],
 
   forthcoming: {
-    volume: 'Volume II & Beyond',
+    volume: 'Volume III & Beyond',
     status: 'upcoming',
     statusLabel: 'In Preparation',
     title: 'The Library Is Growing',
     subtitle: 'Built for future epics',
     summary:
-      'Epics is architected as a multi-volume cultural archive. Future editions—whether drawn from classical Indian literature or the great epics of the wider world—will share this same cartographic rigor, visual storytelling, and zero-distraction reading craft.',
+      'Epics is architected as a multi-volume cultural archive. Future editions—whether drawn from classical Indian literature or the great epics of the wider world—will share this same editorial rigor, visual storytelling, and zero-distraction reading craft.',
     capabilities: [
       'Modular route mounting',
-      'Unified cartographic & timeline engine',
+      'Unified cartographic & dialogue engines',
       'Source-grounded literary scholarship',
     ],
   },
