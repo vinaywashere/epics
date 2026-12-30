@@ -1,16 +1,17 @@
 /**
- * Epics Library Catalog Manifest
+ * Epics Catalog Manifest
  *
- * Single source of truth for hosted interactive atlases.
- * To publish a new epic, mount its directory in server.py (EPIC_MOUNTS)
- * and append a new volume object to EPICS_CATALOG below.
+ * Single source of truth for the Epics gallery.
+ * Each epic owns its own visual theme derived from its internal pages.
+ * To add a new epic:
+ *   1. Mount its directory in server.py (EPIC_MOUNTS)
+ *   2. Append one entry (with its native `theme`) to EPICS_LIBRARY.catalog below
  */
 
 window.EPICS_LIBRARY = {
   brand: {
     name: 'Epics',
-    tagline: 'Illustrated Literary Atlases',
-    domain: 'epics-vinaywashere.cloud.run',
+    subtitle: 'Illustrated Interactive Editions',
     repoUrl: 'https://github.com/vinaywashere/epics',
   },
 
@@ -18,172 +19,62 @@ window.EPICS_LIBRARY = {
     {
       id: 'vanvas',
       volume: 'Volume I',
-      status: 'live',
-      statusLabel: 'Now Live',
       title: 'Vanvas',
       subtitle: 'The Ramayana Atlas',
-      tradition: 'Valmiki Ramayana & Living Traditions',
       tagline: 'Fourteen years, one promise.',
-      summary:
-        'Follow Rama, Sita, and Lakshmana from the palaces of Ayodhya through forest hermitages to the sea and Lanka, then home under a sky of clay lamps. Every episode pairs original panoramic artwork with an interactive route map, character profiles, and Kanda citations.',
+      meta: '52 Episodes · Interactive Map',
       href: '/vanvas/',
-      epilogueHref: '/vanvas/#epilogue',
-      heroImage: '/vanvas/welcome.webp',
-      heroAlt:
-        'Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka.',
-      coverImage: '/vanvas/lamps.webp',
-      coverAlt:
-        'Rama, Sita, and Lakshmana walk along the glowing riverfront of Ayodhya lined with clay Diwali lamps.',
-      mapImage: '/vanvas/bharata.webp',
-      metrics: [
-        { value: '52', label: 'Illustrated Episodes' },
-        { value: '14', label: 'Mapped Locations' },
-        { value: '50', label: 'Character Profiles' },
-        { value: '6', label: 'Valmiki Kandas' },
-      ],
-      highlights: [
-        'Interactive pan-and-zoom map of Bharata and Lanka with progressive outbound & return paths',
-        'Seven narrative arcs from Prologue through The Return, plus an illustrated Epilogue',
-        'Direct citations to Valmiki sargas alongside clearly marked regional & folk traditions',
-      ],
+      image: '/vanvas/welcome.webp',
+      alt: 'Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka.',
+      objectPosition: '50% 28%',
+      /* Authentic Vanvas temple-teal & antique-gold palette (dist/atlas.css) */
+      theme: {
+        bgTop: '#0e3332',
+        bgBottom: '#071f21',
+        fade: 'rgba(7, 31, 33, 0.94)',
+        title: '#fff3d8',
+        accent: '#efc880',
+        accentBright: '#ffe4a8',
+        body: '#dce5da',
+        muted: '#9eb7b1',
+        border: 'rgba(217, 182, 109, 0.36)',
+        borderHover: 'rgba(239, 200, 128, 0.78)',
+        divider: 'rgba(239, 200, 128, 0.18)',
+        badgeBg: 'rgba(7, 31, 33, 0.86)',
+        badgeBorder: 'rgba(239, 200, 128, 0.42)',
+        badgeText: '#ffe4a8',
+        glow: 'rgba(9, 40, 40, 0.24)',
+      },
     },
     {
       id: 'kurukshetra',
       volume: 'Volume II',
-      status: 'live',
-      statusLabel: 'Now Live',
       title: 'Kurukshetra',
       subtitle: 'The Mahabharata',
-      tradition: 'Vyasa Mahabharata · Four War Parvas',
       tagline: 'Eighteen days that unmade an age.',
-      summary:
-        'Trace the road from Hastinapura’s dice hall to war eve, then walk through all eighteen days of Kurukshetra. Instead of a map, dramatic character dialogues anchor each day alongside cinema-scale battle plates, daily chronicles, warrior profiles, and the nested narrators who kept the epic alive.',
+      meta: '18 Days · War Chronicle',
       href: '/kurukshetra/',
-      epilogueHref: '/kurukshetra/#epilogue',
-      heroImage: '/kurukshetra/art/welcome.webp',
-      heroAlt:
-        'Krishna and Arjuna stand in a white-horsed chariot between two endless armies on the plain of Kurukshetra at fiery dawn.',
-      coverImage: '/kurukshetra/art/welcome.webp',
-      coverAlt:
-        'Two vast armies of war chariots and elephants face each other across Kurukshetra beneath storm clouds and golden dawn light.',
-      mapImage: '/kurukshetra/art/day-13.webp',
-      metrics: [
-        { value: '18', label: 'Days of War' },
-        { value: '4', label: 'Commander Parvas' },
-        { value: '30', label: 'Warrior Profiles' },
-        { value: '72+', label: 'Dialogue Exchanges' },
-      ],
-      highlights: [
-        'Welcome prelude spanning Hastinapura, the dice hall, thirteen years of exile, and Krishna’s peace mission',
-        'Character dialogue stage paired with multi-frame cinema artwork, daily gists, and active warrior rosters',
-        'Epilogue tracing the eleven survivors alongside the nested chain of voices from Sanjaya to Sauti',
-      ],
-    },
-  ],
-
-  forthcoming: {
-    volume: 'Volume III & Beyond',
-    status: 'upcoming',
-    statusLabel: 'In Preparation',
-    title: 'The Library Is Growing',
-    subtitle: 'Built for future epics',
-    summary:
-      'Epics is architected as a multi-volume cultural archive. Future editions—whether drawn from classical Indian literature or the great epics of the wider world—will share this same editorial rigor, visual storytelling, and zero-distraction reading craft.',
-    capabilities: [
-      'Modular route mounting',
-      'Unified cartographic & dialogue engines',
-      'Source-grounded literary scholarship',
-    ],
-  },
-
-  /**
-   * Curated milestones from Vanvas (drawn directly from dist/journey.js)
-   * powering the interactive "Inside the Atlas" preview on the landing page.
-   */
-  vanvasPreview: [
-    {
-      id: 'ayodhya',
-      indexLabel: '01 / 52',
-      arc: 'Prologue',
-      place: 'Ayodhya',
-      title: 'The prince of Ayodhya',
-      citation: 'Bala Kanda · 18–22, 31',
-      story:
-        'Rama, eldest son of King Dasharatha and Queen Kausalya, grows up beside the Sarayu. His first journey with the sage Vishvamitra will lead him to Sita, princess of Mithila.',
-      image: '/vanvas/ayodhya.webp',
-      alt: 'Illustrated scene of Ayodhya beside the Sarayu river at dawn.',
-      coords: { x: 600, y: 134 },
-      href: '/vanvas/#ayodhya',
-    },
-    {
-      id: 'exile',
-      indexLabel: '04 / 52',
-      arc: 'The Exile',
-      place: 'Ayodhya',
-      title: 'Fourteen years for a promise',
-      citation: 'Ayodhya Kanda · 9–11, 18–19, 27–31',
-      story:
-        'Kaikeyi claims her two promises. Her son Bharata will inherit the throne. Rama must leave for fourteen years. The order names Rama alone—Sita and his brother Lakshmana choose to go with him.',
-      image: '/vanvas/exile.webp',
-      alt: 'Rama, Sita, and Lakshmana depart Ayodhya into fourteen years of forest exile.',
-      coords: { x: 559, y: 152 },
-      href: '/vanvas/#exile',
-    },
-    {
-      id: 'deer',
-      indexLabel: '11 / 52',
-      arc: 'The Forest Years',
-      place: 'Panchavati',
-      title: 'The golden deer',
-      citation: 'Aranya Kanda · 42–44',
-      story:
-        'A golden deer enchants Sita. As Rama pursues it, Lakshmana suspects a trick. The deer is Maricha. With his last breath, he cries for help in Rama’s voice.',
-      image: '/vanvas/deer.webp',
-      alt: 'A luminous golden deer draws Rama deep into the forest of Panchavati.',
-      coords: { x: 410, y: 249 },
-      href: '/vanvas/#deer',
-    },
-    {
-      id: 'leap',
-      indexLabel: '23 / 52',
-      arc: 'The Search',
-      place: 'Southern Shore',
-      title: 'The leap to Lanka',
-      citation: 'Sundara Kanda · 1',
-      story:
-        'Hanuman presses his feet into Mount Mahendra and springs into the sky. For a moment, whole trees rise with him, their flowers raining down across the ocean.',
-      image: '/vanvas/leap.webp',
-      alt: 'Hanuman launches across the sea from Mount Mahendra toward Lanka.',
-      coords: { x: 513, y: 457 },
-      href: '/vanvas/#leap',
-    },
-    {
-      id: 'bridge',
-      indexLabel: '37 / 52',
-      arc: 'The War',
-      place: 'Ram Setu',
-      title: 'A road across the ocean',
-      citation: 'Yuddha Kanda · 22 · Ram Setu',
-      story:
-        'Rama’s army reaches the sea. The ocean god names Nala as the builder. Under his direction, thousands of vanaras carry timber and boulders into the waves to build Ram Setu.',
-      image: '/vanvas/bridge.webp',
-      alt: 'Vanaras build the stone bridge Ram Setu across turquoise waves toward golden Lanka.',
-      coords: { x: 538, y: 477 },
-      href: '/vanvas/#bridge',
-    },
-    {
-      id: 'lamps',
-      indexLabel: '51 / 52',
-      arc: 'The Return',
-      place: 'Ayodhya',
-      title: 'Diwali lights the way home',
-      citation: 'Yuddha Kanda · 127–128 · Festival tradition',
-      story:
-        'Fourteen years ago, Ayodhya watched three figures leave. Now rows of clay lamps welcome Rama, Sita, and Lakshmana home. Many families light diyas at Diwali in memory of this night.',
-      image: '/vanvas/lamps.webp',
-      alt: 'Thousands of clay lamps illuminate Ayodhya as Rama, Sita, and Lakshmana return.',
-      coords: { x: 600, y: 134 },
-      href: '/vanvas/#lamps',
+      image: '/kurukshetra/art/welcome.webp',
+      alt: 'Krishna and Arjuna stand in a white-horsed chariot between two vast armies on the plain of Kurukshetra at dawn.',
+      objectPosition: '50% 38%',
+      /* Authentic Kurukshetra obsidian, iron, ember & gold palette (kurukshetra/kurukshetra.css) */
+      theme: {
+        bgTop: '#20181d',
+        bgBottom: '#0d0a0c',
+        fade: 'rgba(13, 10, 12, 0.95)',
+        title: '#f7ecd8',
+        accent: '#e8be74',
+        accentBright: '#f8dda4',
+        body: '#dfd5c6',
+        muted: '#cbbda6',
+        border: 'rgba(200, 75, 44, 0.42)',
+        borderHover: 'rgba(227, 101, 67, 0.82)',
+        divider: 'rgba(232, 190, 116, 0.18)',
+        badgeBg: 'rgba(13, 10, 12, 0.86)',
+        badgeBorder: 'rgba(227, 101, 67, 0.62)',
+        badgeText: '#f8dda4',
+        glow: 'rgba(32, 24, 29, 0.28)',
+      },
     },
   ],
 };

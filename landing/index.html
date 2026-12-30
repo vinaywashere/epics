@@ -3,584 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071e20">
-  <title>Epics | Illustrated Literary Atlases</title>
-  <meta name="description" content="A curated collection of illustrated, interactive literary atlases. Explore Volume I: Vanvas · The Ramayana Atlas and Volume II: Kurukshetra · The Mahabharata.">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>Epics | Illustrated Interactive Editions</title>
+  <meta name="description" content="Explore illustrated, interactive editions of classical epics: Vanvas · The Ramayana Atlas and Kurukshetra · The Mahabharata.">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Epics · Illustrated Literary Atlases">
-  <meta property="og:description" content="Timeless epics reimagined as interactive illustrated editions. Explore Volume I: Vanvas and Volume II: Kurukshetra.">
+  <meta property="og:title" content="Epics · Illustrated Interactive Editions">
+  <meta property="og:description" content="Explore Vanvas · The Ramayana Atlas and Kurukshetra · The Mahabharata.">
   <meta property="og:image" content="/vanvas/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Epics · Illustrated Literary Atlases">
-  <meta name="twitter:description" content="Timeless epics reimagined as interactive illustrated editions. Explore Volume I: Vanvas and Volume II: Kurukshetra.">
+  <meta name="twitter:title" content="Epics · Illustrated Interactive Editions">
+  <meta name="twitter:description" content="Explore Vanvas · The Ramayana Atlas and Kurukshetra · The Mahabharata.">
   <meta name="twitter:image" content="/vanvas/og-preview.jpg">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='27' fill='%23071e20'/%3E%3Ccircle r='20' fill='none' stroke='%23efc880' stroke-width='1.2' stroke-opacity='.55'/%3E%3Cg fill='%23efc880'%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z'/%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z' transform='rotate(90)'/%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z' transform='rotate(180)'/%3E%3Cpath d='M0-23L3-6L0-2L-3-6Z' transform='rotate(270)'/%3E%3Ccircle r='4.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='27' fill='%23f7f2e8' stroke='%239a7026' stroke-width='1.5'/%3E%3Cg fill='%239a7026'%3E%3Cpath d='M0-21L3-6L0-2L-3-6Z'/%3E%3Cpath d='M0-21L3-6L0-2L-3-6Z' transform='rotate(90)'/%3E%3Cpath d='M0-21L3-6L0-2L-3-6Z' transform='rotate(180)'/%3E%3Cpath d='M0-21L3-6L0-2L-3-6Z' transform='rotate(270)'/%3E%3Ccircle r='4.2'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preload" as="image" href="/vanvas/welcome.webp">
-  <link rel="stylesheet" href="/epics.css?v=3">
-  <script defer src="/catalog.js?v=3"></script>
-  <script defer src="/epics.js?v=2"></script>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Epics — Illustrated Literary Atlases",
-      "url": "https://epics-vinaywashere.cloud.run/",
-      "description": "A growing library of illustrated interactive editions of classic epics, featuring Volume I: Vanvas · The Ramayana Atlas and Volume II: Kurukshetra · The Mahabharata.",
-      "hasPart": [
-        {
-          "@type": "WebSite",
-          "name": "Vanvas · The Ramayana Atlas",
-          "url": "https://epics-vinaywashere.cloud.run/vanvas/"
-        },
-        {
-          "@type": "WebSite",
-          "name": "Kurukshetra · The Mahabharata",
-          "url": "https://epics-vinaywashere.cloud.run/kurukshetra/"
-        }
-      ]
-    }
-  </script>
+  <link rel="preload" as="image" href="/kurukshetra/art/welcome.webp">
+  <link rel="stylesheet" href="/epics.css?v=7">
+  <script defer src="/catalog.js?v=5"></script>
+  <script defer src="/epics.js?v=5"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to epics</a>
 
-  <header class="site-header" id="siteHeader">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Epics home">
-        <svg class="brand-emblem" viewBox="-26 -26 52 52" fill="none" stroke="currentColor" aria-hidden="true">
-          <circle r="23" stroke-width="1" stroke-opacity="0.45"></circle>
-          <circle r="17" stroke-width="0.7" stroke-dasharray="2 3" stroke-opacity="0.6"></circle>
-          <path d="M0 -22 L3.4 -5 L0 -2 L-3.4 -5 Z" fill="currentColor" stroke="none"></path>
-          <path d="M0 22 L3.4 5 L0 2 L-3.4 5 Z" fill="currentColor" stroke="none"></path>
-          <path d="M-22 0 L-5 -3.4 L-2 0 L-5 3.4 Z" fill="currentColor" stroke="none"></path>
-          <path d="M22 0 L5 -3.4 L2 0 L5 3.4 Z" fill="currentColor" stroke="none"></path>
-          <path d="M-12 -12 L-3.2 -5.8 L-5.8 -3.2 Z" fill="currentColor" fill-opacity="0.65" stroke="none"></path>
-          <path d="M12 -12 L5.8 -3.2 L3.2 -5.8 Z" fill="currentColor" fill-opacity="0.65" stroke="none"></path>
-          <path d="M-12 12 L-5.8 3.2 L-3.2 5.8 Z" fill="currentColor" fill-opacity="0.65" stroke="none"></path>
-          <path d="M12 12 L3.2 5.8 L5.8 3.2 Z" fill="currentColor" fill-opacity="0.65" stroke="none"></path>
-          <circle r="4.2" fill="currentColor" stroke="none"></circle>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">Epics</span>
-          <span class="brand-sub">Illustrated Literary Atlases</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#editions">Editions</a>
-        <a href="#preview">Inside Vanvas</a>
-        <a href="#craft">The Craft</a>
-        <a href="#guide">Reading Guide</a>
-        <a href="#faq">Notes &amp; FAQ</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="btn btn--primary btn--compact header-cta" href="/vanvas/">
-          <span>Explore Vanvas</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="navToggle"
-          aria-expanded="false"
-          aria-controls="mobileDrawer"
-          aria-label="Toggle navigation menu"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-row">
+          <svg class="brand-emblem" viewBox="-26 -26 52 52" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle r="23" stroke-width="1" stroke-opacity="0.45"></circle>
+            <circle r="17" stroke-width="0.7" stroke-dasharray="2 3" stroke-opacity="0.6"></circle>
+            <path d="M0 -22 L3.4 -5 L0 -2 L-3.4 -5 Z" fill="currentColor" stroke="none"></path>
+            <path d="M0 22 L3.4 5 L0 2 L-3.4 5 Z" fill="currentColor" stroke="none"></path>
+            <path d="M-22 0 L-5 -3.4 L-2 0 L-5 3.4 Z" fill="currentColor" stroke="none"></path>
+            <path d="M22 0 L5 -3.4 L2 0 L5 3.4 Z" fill="currentColor" stroke="none"></path>
+            <circle r="4.2" fill="currentColor" stroke="none"></circle>
           </svg>
-        </button>
+          <h1 class="brand-title">Epics</h1>
+        </div>
+        <p class="brand-sub">Illustrated Interactive Editions</p>
       </div>
     </div>
-
-    <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <div class="wrap">
-        <nav aria-label="Mobile navigation">
-          <a href="#editions">Editions</a>
-          <a href="#preview">Inside Vanvas</a>
-          <a href="#craft">The Craft</a>
-          <a href="#guide">Reading Guide</a>
-          <a href="#faq">Notes &amp; FAQ</a>
-        </nav>
-        <a class="btn btn--primary mobile-drawer-cta" href="/vanvas/">
-          <span>Explore Vanvas · The Ramayana Atlas</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
-  <main id="main">
-    <!-- ==================== 1. Cinematic Editorial Hero ==================== -->
-    <section class="hero" id="top" aria-labelledby="heroHeading">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="/vanvas/bharata.webp" alt="" width="1600" height="800">
-      </div>
-
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Volume I · Now Live</p>
-          <h1 id="heroHeading">Ancient epics, <em>mapped &amp; illuminated.</em></h1>
-          <p class="hero-lead">
-            <strong>Epics</strong> is a digital library of illustrated, map-driven editions of timeless literature.
-            Every volume pairs original panoramic artwork with hand-plotted geography, character lineages, and verse scholarship—crafted to read cleanly on desktop and phone alike.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn--primary" href="/vanvas/">
-              <span>Enter Vanvas · The Ramayana Atlas</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn--secondary" href="#preview">
-              <span>Preview the Atlas</span>
-            </a>
-          </div>
-
-          <div class="hero-meta" aria-label="Library overview">
-            <span><strong id="heroEditionCount">2</strong> Published Editions</span>
-            <span><strong>Zero</strong> Accounts or Trackers</span>
-            <span><strong>Open</strong> Static Web Architecture</span>
-          </div>
-        </div>
-
-        <figure class="hero-plate">
-          <a class="hero-plate-frame" href="/vanvas/" aria-label="Open Vanvas, The Ramayana Atlas">
-            <img
-              src="/vanvas/welcome.webp"
-              alt="Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka."
-              fetchpriority="high"
-              width="1200"
-              height="600"
-            >
-            <div class="hero-plate-overlay">
-              <div>
-                <div class="plate-tag">Flagship Edition · Volume I</div>
-                <div class="plate-title">Vanvas · The Ramayana Atlas</div>
-              </div>
-            </div>
-          </a>
-          <figcaption class="hero-plate-stats">
-            <div class="stat-cell">
-              <strong>52</strong>
-              <span>Illustrated Episodes</span>
-            </div>
-            <div class="stat-cell">
-              <strong>14</strong>
-              <span>Mapped Stops</span>
-            </div>
-            <div class="stat-cell">
-              <strong>50</strong>
-              <span>Characters</span>
-            </div>
-            <div class="stat-cell">
-              <strong>6</strong>
-              <span>Valmiki Kandas</span>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ==================== 2. Scalable Editions Library ==================== -->
-    <section class="section-block" id="editions" aria-labelledby="editionsHeading">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow">The Library</p>
-            <h2 id="editionsHeading">Editions in the Archive</h2>
-            <p>
-              Begin with our inaugural atlas, <em>Vanvas · The Ramayana Atlas</em>. The platform is designed from the ground up so every future epic slots seamlessly into this collection.
-            </p>
-          </div>
-          <div class="filter-bar" role="group" aria-label="Filter editions by availability">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Editions</button>
-            <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Published (<span id="liveCount">1</span>)</button>
-            <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Forthcoming</button>
-          </div>
-        </div>
-
-        <div class="editions-grid" id="editionsGrid" aria-live="polite">
-          <!-- Hydrated from catalog.js with static noscript fallback below -->
-          <noscript>
-            <article class="edition-card edition-card--live">
-              <div class="edition-card-inner">
-                <div class="edition-media">
-                  <img src="/vanvas/lamps.webp" alt="Rama, Sita, and Lakshmana return to Ayodhya lit by clay lamps." width="1200" height="600">
-                  <span class="edition-vol-stamp">Volume I</span>
-                </div>
-                <div class="edition-body">
-                  <div class="edition-titles">
-                    <h3>Vanvas</h3>
-                    <p class="edition-subtitle">The Ramayana Atlas</p>
-                  </div>
-                  <p class="edition-summary">Explore Rama’s fourteen-year exile and return home across 52 illustrated episodes, an interactive map, timeline, and character guide.</p>
-                  <div class="edition-actions">
-                    <a class="btn btn--primary" href="/vanvas/">Begin the Journey</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </noscript>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. Interactive "Inside Vanvas" Preview ==================== -->
-    <section class="section-block section-block--tinted" id="preview" aria-labelledby="previewHeading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Interactive Preview</p>
-          <h2 id="previewHeading">Inside Vanvas: Six Pivotal Crossings</h2>
-          <p>
-            Select any milestone along the exile and return path below—or click a pin on the map—to inspect its painting, Valmiki citation, and jump directly into that episode.
-          </p>
-        </div>
-
-        <div class="preview-shell reveal">
-          <div class="preview-map-panel">
-            <div class="preview-map-header">
-              <span class="plate-tag">Route Cartography</span>
-              <div class="map-legend">
-                <span>Exile</span>
-                <span>Return flight</span>
-              </div>
-            </div>
-
-            <div class="mini-map-stage">
-              <img src="/vanvas/bharata.webp" alt="Illustrated map of ancient Bharata and Lanka showing the exile and return routes." loading="lazy" width="1100" height="550">
-              <svg class="mini-map-svg" viewBox="0 0 1100 550" preserveAspectRatio="none" aria-label="Interactive route markers">
-                <path class="route-outbound" d="M600 134 Q581 136 559 152 L570 166 Q545 165 523 184 Q496 205 514 231 C482 246 438 218 410 249 L424 267 Q413 308 448 343 L466 326 C497 356 471 407 513 457 Q539 446 560 496"></path>
-                <path class="route-return" d="M560 496 Q553 448 513 457 C508 407 524 367 466 326 Q432 303 410 249 Q482 262 523 184 L570 166 Q586 161 589 142 L600 134"></path>
-                <g id="miniMapPins"></g>
-              </svg>
-            </div>
-
-            <div class="preview-map-note">
-              <span><strong>6</strong> of 52 episodes previewed</span>
-              <span>Tap any stop or pin</span>
-            </div>
-
-            <div class="preview-stop-list" id="previewStopList" role="tablist" aria-label="Preview milestones"></div>
-          </div>
-
-          <article class="preview-stage" id="previewStage" aria-live="polite">
-            <div class="preview-art">
-              <img id="previewImg" src="/vanvas/ayodhya.webp" alt="Illustrated scene of Ayodhya beside the Sarayu river at dawn." loading="lazy" width="1200" height="600">
-              <span class="preview-art-index" id="previewIndexLabel">01 / 52</span>
-            </div>
-            <div class="preview-copy">
-              <div>
-                <div class="preview-meta-line">
-                  <span id="previewArc">Prologue</span>
-                  <span class="citation-tag" id="previewCitation">Bala Kanda · 18–22, 31</span>
-                </div>
-                <h3 id="previewTitle">The prince of Ayodhya</h3>
-                <p class="preview-place" id="previewPlace">Ayodhya</p>
-                <p id="previewStory">
-                  Rama, eldest son of King Dasharatha and Queen Kausalya, grows up beside the Sarayu. His first journey with the sage Vishvamitra will lead him to Sita, princess of Mithila.
-                </p>
-              </div>
-
-              <div class="preview-footer">
-                <div class="preview-step-btns">
-                  <button type="button" class="icon-btn" id="previewPrev" aria-label="Previous preview milestone" title="Previous milestone">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-                  </button>
-                  <button type="button" class="icon-btn" id="previewNext" aria-label="Next preview milestone" title="Next milestone">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-                  </button>
-                </div>
-
-                <a class="btn btn--primary btn--compact" id="previewLink" href="/vanvas/#ayodhya">
-                  <span>Open Episode in Vanvas</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. The Four Craft Pillars ==================== -->
-    <section class="section-block" id="craft" aria-labelledby="craftHeading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Editorial Standard</p>
-          <h2 id="craftHeading">How Every Atlas Is Crafted</h2>
-          <p>
-            Great epics span continents, generations, and shifting traditions. Every volume in this library follows four design principles built to make complex narratives effortless to explore.
-          </p>
-        </div>
-
-        <div class="pillars-grid reveal">
-          <article class="pillar">
-            <span class="pillar-num">I</span>
-            <h3>Living Cartography</h3>
-            <p>
-              Stories unfold across real terrain. Interactive pan-and-zoom maps trace outbound and return journeys progressively so readers always know where an episode sits in the wider world.
-            </p>
-          </article>
-
-          <article class="pillar">
-            <span class="pillar-num">II</span>
-            <h3>Illustrated Chronology</h3>
-            <p>
-              Each chapter pairs a dedicated panoramic painting with concise literary prose, an interactive scrubber, and fluid keyboard or vertical swipe navigation across all screen sizes.
-            </p>
-          </article>
-
-          <article class="pillar">
-            <span class="pillar-num">III</span>
-            <h3>Interwoven Characters</h3>
-            <p>
-              An integrated cast index links every scene to its figures—allowing readers to tap a portrait and follow that character’s complete arc across courts, forests, and battlefields.
-            </p>
-          </article>
-
-          <article class="pillar">
-            <span class="pillar-num">IV</span>
-            <h3>Grounded Scholarship</h3>
-            <p>
-              Every episode cites its textual anchor—such as Valmiki’s Kandas and sargas—while clearly distinguishing beloved regional tellings and living folk traditions from canonical passages.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. Philosophy & Reader's Field Guide ==================== -->
-    <section class="section-block section-block--tinted" id="guide" aria-labelledby="guideHeading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Reader’s Field Guide</p>
-          <h2 id="guideHeading">Designed for Quiet Study &amp; Effortless Discovery</h2>
-        </div>
-
-        <div class="guide-layout reveal">
-          <figure class="manifesto-quote">
-            <blockquote>
-              “When someone tells you a truth you’d rather not hear, let them finish. Then find the courage to act on it.”
-            </blockquote>
-            <figcaption>From the Epilogue of Vanvas · The Ramayana Atlas</figcaption>
-          </figure>
-
-          <div class="guide-cards">
-            <article class="guide-card">
-              <h3>
-                <span>Keyboard Navigation</span>
-                <span class="kbd-pair"><kbd>←</kbd><kbd>→</kbd><kbd>F</kbd></span>
-              </h3>
-              <p>
-                Step forward or backward through episodes with arrow keys, and press <strong>F</strong> at any time to inspect the full-resolution painting in gallery view.
-              </p>
-            </article>
-
-            <article class="guide-card">
-              <h3><span>Mobile-Native Reading</span></h3>
-              <p>
-                Swipe vertically between episodes like visual stories, pinch and pan the route map with touch gestures, or scrub straight to any chapter.
-              </p>
-            </article>
-
-            <article class="guide-card">
-              <h3><span>Shareable Episode Links</span></h3>
-              <p>
-                Every episode and the Epilogue has a stable anchor URL—such as <code>/vanvas/#bridge</code> or <code>/vanvas/#epilogue</code>—so you can bookmark or share any moment.
-              </p>
-            </article>
-
-            <article class="guide-card">
-              <h3><span>Fast, Private &amp; Self-Contained</span></h3>
-              <p>
-                No logins, no popups, no third-party ad scripts. All WebP artwork and typography are served locally with aggressive caching for instant scene transitions.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. Editorial Notes & FAQ ==================== -->
-    <section class="section-block" id="faq" aria-labelledby="faqHeading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Questions &amp; Context</p>
-          <h2 id="faqHeading">About the Epics Project</h2>
-        </div>
-
-        <div class="faq-list reveal">
-          <details class="faq-item" open>
-            <summary>
-              <span>What is Epics?</span>
-              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
-            </summary>
-            <p class="faq-answer">
-              Epics is an independent web library dedicated to presenting classical epics as interactive visual atlases. Instead of long walls of unillustrated text, each edition weaves together narrative episodes, geography, character guides, and primary source citations.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span>How does Vanvas distinguish Valmiki’s text from popular folklore?</span>
-              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
-            </summary>
-            <p class="faq-answer">
-              Every numbered episode carries a clickable source pill referencing its Kanda and sarga numbers in Valmiki’s Ramayana. Scenes rooted in beloved regional or living traditions—such as the Lakshman Rekha, Shabari tasting berries, Ram Setu’s squirrel, or North Indian Diwali lamps—are explicitly labeled and accompanied by source notes.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span>Will more epics be added alongside Vanvas?</span>
-              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
-            </summary>
-            <p class="faq-answer">
-              Yes. Right now <em>Vanvas · The Ramayana Atlas</em> is our inaugural live volume at <code>/vanvas/</code>. Both the landing catalog and the server routing layer are built to mount additional interactive epics cleanly as future editions are researched, illustrated, and published.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span>How is the site engineered and hosted?</span>
-              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
-            </summary>
-            <p class="faq-answer">
-              The entire project runs on zero-dependency static HTML, modern CSS, vanilla JavaScript, optimized WebP artwork, and locally hosted web fonts served through a lightweight Python server on Google Cloud Run at <strong>epics-vinaywashere.cloud.run</strong>.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. Closing Invitation ==================== -->
-    <section class="section-block" aria-labelledby="closingHeading">
-      <div class="wrap">
-        <div class="closing-band reveal">
-          <p class="eyebrow">Begin Reading</p>
-          <h2 id="closingHeading">Step onto the road from Ayodhya to Lanka.</h2>
-          <p>
-            Fifty-two illustrated episodes, fourteen mapped places, and fifty characters—ready to explore in your browser with no sign-up required.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn--primary" href="/vanvas/">
-              <span>Launch Vanvas · The Ramayana Atlas</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <button type="button" class="btn btn--secondary" data-open-colophon>
-              <span>Colophon &amp; Architecture</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== 8. Architectural Colophon Footer ==================== -->
-  <footer class="site-footer">
+  <main class="gallery-main" id="main">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="#top" aria-label="Epics home">
-            <svg class="brand-emblem" viewBox="-26 -26 52 52" fill="none" stroke="currentColor" aria-hidden="true">
-              <circle r="23" stroke-width="1" stroke-opacity="0.45"></circle>
-              <path d="M0 -22 L3.4 -5 L0 -2 L-3.4 -5 Z" fill="currentColor" stroke="none"></path>
-              <path d="M0 22 L3.4 5 L0 2 L-3.4 5 Z" fill="currentColor" stroke="none"></path>
-              <path d="M-22 0 L-5 -3.4 L-2 0 L-5 3.4 Z" fill="currentColor" stroke="none"></path>
-              <path d="M22 0 L5 -3.4 L2 0 L5 3.4 Z" fill="currentColor" stroke="none"></path>
-              <circle r="4.2" fill="currentColor" stroke="none"></circle>
-            </svg>
-            <span class="brand-name">Epics</span>
-          </a>
-          <p>
-            An interactive digital archive of illustrated literary atlases, uniting narrative art, cartography, and source scholarship.
-          </p>
-        </div>
+      <section class="epics-grid" id="epicsGrid" data-count="2" aria-label="Available epics">
+        <!-- Progressive fallback matching catalog.js themes with zero FOUC -->
+        <a
+          class="epic-card"
+          data-epic="vanvas"
+          href="/vanvas/"
+          aria-label="Vanvas — The Ramayana Atlas"
+          style="--card-bg-top:#0e3332;--card-bg-bottom:#071f21;--card-fade:rgba(7,31,33,0.94);--card-title:#fff3d8;--card-accent:#efc880;--card-accent-bright:#ffe4a8;--card-body:#dce5da;--card-muted:#9eb7b1;--card-border:rgba(217,182,109,0.36);--card-border-hover:rgba(239,200,128,0.78);--card-divider:rgba(239,200,128,0.18);--card-badge-bg:rgba(7,31,33,0.86);--card-badge-border:rgba(239,200,128,0.42);--card-badge-text:#ffe4a8;--card-glow:rgba(9,40,40,0.24)"
+        >
+          <div class="epic-media">
+            <img src="/vanvas/welcome.webp" alt="Rama and Ravana clash above the clouds, golden sunlight meeting a storm over Lanka." width="1200" height="750" fetchpriority="high" style="object-position:50% 28%">
+            <span class="epic-vol">Volume I</span>
+          </div>
+          <div class="epic-body">
+            <h2 class="epic-title">Vanvas</h2>
+            <p class="epic-subtitle">The Ramayana Atlas</p>
+            <p class="epic-tagline">Fourteen years, one promise.</p>
+          </div>
+          <div class="epic-foot">
+            <span class="epic-meta">52 Episodes · Interactive Map</span>
+            <span class="epic-cta">
+              <span>Explore</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
 
-        <div class="footer-col">
-          <h3>Editions</h3>
-          <ul>
-            <li><a href="/vanvas/">Vanvas · The Ramayana Atlas</a></li>
-            <li><a href="/vanvas/#epilogue">Vanvas · Epilogue</a></li>
-            <li><a href="/kurukshetra/">Kurukshetra · The Mahabharata</a></li>
-            <li><a href="/kurukshetra/#epilogue">Kurukshetra · Epilogue</a></li>
-            <li><a href="#editions">Upcoming Volumes</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="#preview">Interactive Preview</a></li>
-            <li><a href="#craft">Editorial Craft</a></li>
-            <li><a href="#guide">Reading Guide</a></li>
-            <li><a href="#faq">Notes &amp; FAQ</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Project</h3>
-          <ul>
-            <li><button type="button" data-open-colophon>Colophon &amp; Credits</button></li>
-            <li><a href="https://github.com/vinaywashere/epics" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>Epics · Hosted on Google Cloud Run at epics-vinaywashere.cloud.run</span>
-        <span>Typography: Cinzel, Cormorant Garamond &amp; DM Sans (locally bundled)</span>
-      </div>
+        <a
+          class="epic-card"
+          data-epic="kurukshetra"
+          href="/kurukshetra/"
+          aria-label="Kurukshetra — The Mahabharata"
+          style="--card-bg-top:#20181d;--card-bg-bottom:#0d0a0c;--card-fade:rgba(13,10,12,0.95);--card-title:#f7ecd8;--card-accent:#e8be74;--card-accent-bright:#f8dda4;--card-body:#dfd5c6;--card-muted:#cbbda6;--card-border:rgba(200,75,44,0.42);--card-border-hover:rgba(227,101,67,0.82);--card-divider:rgba(232,190,116,0.18);--card-badge-bg:rgba(13,10,12,0.86);--card-badge-border:rgba(227,101,67,0.62);--card-badge-text:#f8dda4;--card-glow:rgba(32,24,29,0.28)"
+        >
+          <div class="epic-media">
+            <img src="/kurukshetra/art/welcome.webp" alt="Krishna and Arjuna stand in a white-horsed chariot between two vast armies on the plain of Kurukshetra at dawn." width="1200" height="750" fetchpriority="high" style="object-position:50% 38%">
+            <span class="epic-vol">Volume II</span>
+          </div>
+          <div class="epic-body">
+            <h2 class="epic-title">Kurukshetra</h2>
+            <p class="epic-subtitle">The Mahabharata</p>
+            <p class="epic-tagline">Eighteen days that unmade an age.</p>
+          </div>
+          <div class="epic-foot">
+            <span class="epic-meta">18 Days · War Chronicle</span>
+            <span class="epic-cta">
+              <span>Explore</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+      </section>
     </div>
-  </footer>
-
-  <!-- Native Top-Layer Colophon Dialog -->
-  <dialog class="colophon-dialog" id="colophonDialog" aria-labelledby="colophonTitle">
-    <div class="dialog-head">
-      <h2 id="colophonTitle">Colophon &amp; Architecture</h2>
-      <button type="button" class="dialog-close" id="closeColophon" aria-label="Close colophon">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-    </div>
-    <div class="dialog-body">
-      <div>
-        <h3>Edition Philosophy</h3>
-        <p>
-          <strong>Epics</strong> is designed as an enduring, distraction-free reading environment. Every atlas runs as self-contained static HTML, CSS, and vanilla JavaScript with zero third-party trackers, external font requests, or runtime secrets.
-        </p>
-      </div>
-      <div>
-        <h3>Extensible Multi-Epic Routing</h3>
-        <p>
-          Each epic lives in its own isolated route prefix (starting with <code>/vanvas/</code>) while sharing the root library manifest at <code>/</code>. New editions can be added by registering a route mount and catalog entry without altering existing volumes.
-        </p>
-      </div>
-      <dl class="colophon-grid">
-        <div class="colophon-item">
-          <dt>Display Type</dt>
-          <dd>Cinzel (600)</dd>
-        </div>
-        <div class="colophon-item">
-          <dt>Editorial Serif</dt>
-          <dd>Cormorant Garamond</dd>
-        </div>
-        <div class="colophon-item">
-          <dt>Interface Sans</dt>
-          <dd>DM Sans (400 / 600)</dd>
-        </div>
-        <div class="colophon-item">
-          <dt>Hosting</dt>
-          <dd>Google Cloud Run</dd>
-        </div>
-      </dl>
-    </div>
-  </dialog>
+  </main>
 </body>
 </html>
