@@ -292,7 +292,7 @@ html.cover:not(.epilogue) #welcomeCover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 36%;
+  object-position: 42% 32%;
   animation: slowDrift 26s ease-out forwards;
 }
 @keyframes slowDrift {
@@ -304,12 +304,30 @@ html.cover:not(.epilogue) #welcomeCover {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgba(9, 6, 8, 0.96) 0%, rgba(11, 8, 10, 0.82) 22%, rgba(11, 8, 10, 0.28) 48%, rgba(11, 8, 10, 0.18) 100%),
+    linear-gradient(0deg, rgba(9, 6, 8, 0.96), rgba(11, 8, 10, 0.79) 20%, transparent 60%),
     radial-gradient(ellipse 76% 56% at 0% 100%, rgba(8, 5, 7, 0.94) 0%, rgba(8, 5, 7, 0.55) 55%, transparent 100%);
 }
+.cover-expand {
+  position: absolute;
+  z-index: 4;
+  top: clamp(1.1rem, 2.2vw, 2rem);
+  right: clamp(1.5rem, 4.2vw, 4.8rem);
+  display: grid;
+  place-items: center;
+  width: max(2.6rem, 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(12, 9, 11, 0.72);
+  cursor: zoom-in;
+}
+.cover-expand:hover { color: var(--gold-bright); border-color: var(--gold); }
+.cover-stage--epilogue .cover-backdrop { height: min(57vw, 80dvh); }
+#epilogueImg { object-position: 72% 28%; }
 .cover-scrim--epilogue {
   background:
-    linear-gradient(180deg, rgba(10, 9, 14, 0.52) 0%, rgba(10, 9, 14, 0.45) 34%, rgba(10, 9, 14, 0.94) 72%, rgba(10, 9, 14, 0.98) 100%);
+    linear-gradient(0deg, var(--obsidian), transparent 60%),
+    linear-gradient(90deg, rgba(10, 9, 14, 0.94), rgba(10, 9, 14, 0.7) 37%, transparent 70%);
 }
 
 .cover-library-pill {
@@ -677,12 +695,15 @@ html.cover:not(.epilogue) #welcomeCover {
   overflow: hidden;
 }
 .has-portrait {
-  background-image: url(art/portraits.webp);
-  background-size: 400% 400%;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-image: url(art/portraits.webp?v=2);
+  background-size: 500% 600%;
   background-repeat: no-repeat;
-  color: transparent !important;
   box-shadow: 0 0 0 1px rgba(232, 190, 116, 0.75);
 }
+.cast-card .has-portrait { width: 2.75rem; height: 2.75rem; }
+.profile-hero .has-portrait { width: 5.5rem; height: 5.5rem; }
 .dialogue-turn[data-faction="kaurava"] .speaker-badge,
 .person-chip[data-faction="kaurava"] .avatar-dot {
   background-color: rgba(214, 92, 62, 0.2);
@@ -827,8 +848,7 @@ html.cover:not(.epilogue) #welcomeCover {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, var(--obsidian) 0%, rgba(13, 10, 12, 0.58) 15%, transparent 42%),
-    linear-gradient(180deg, rgba(13, 10, 12, 0.25) 0%, transparent 18%);
+    linear-gradient(0deg, var(--obsidian), rgba(13, 10, 12, 0.38) 9%, transparent 24%);
   pointer-events: none;
 }
 .art-expand {
@@ -921,16 +941,6 @@ html.cover:not(.epilogue) #welcomeCover {
 }
 .person-chip[data-faction="kaurava"] { border-color: rgba(214, 92, 62, 0.42); }
 .person-chip[data-faction="kaurava"]:hover { border-color: #ee7d61; background: rgba(214, 92, 62, 0.16); color: #ffd0c4; }
-
-.avatar-dot.has-portrait,
-.speaker-badge.has-portrait {
-  width: 1.75rem;
-  height: 1.75rem;
-  background-image: url(art/portraits.webp) !important;
-  background-size: 400% 400% !important;
-  background-repeat: no-repeat !important;
-  color: transparent !important;
-}
 
 .mobile-dialogue-btn {
   display: none;
@@ -1085,7 +1095,9 @@ html.cover:not(.epilogue) #welcomeCover {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  max-width: 82ch;
+  max-width: min(50vw, 82ch);
+  min-height: min(32vw, 46dvh);
+  justify-content: center;
 }
 .epilogue-columns {
   display: grid;
@@ -1369,6 +1381,12 @@ dialog::backdrop {
     --pad: clamp(16px, 4.2vw, 28px);
   }
 
+  .cover-stage { padding-top: max(15rem, 55vw); }
+  .cover-stage .cover-backdrop { height: max(19rem, 75vw); }
+  .cover-scrim {
+    background: linear-gradient(0deg, var(--obsidian), transparent 40%);
+  }
+  .epilogue-header { max-width: 100%; min-height: 0; }
   .frontispiece-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -1397,7 +1415,7 @@ dialog::backdrop {
   .dialogue-stage { display: none; }
   .day-article { grid-column: 1; grid-row: 1; }
   .episode-body { overflow-y: auto; }
-  .art-stage { flex: none; aspect-ratio: 2 / 1; min-height: 185px; max-height: 44dvh; }
+  .art-stage { flex: none; aspect-ratio: 16 / 9; min-height: 185px; max-height: 50dvh; }
   .art-frame { flex: 1 1 0; height: 100%; min-height: 185px; }
   .copy-block { margin-top: -6px; padding-top: 8px; padding-bottom: 18px; }
   #dayTitle { font-size: clamp(1.85rem, 6.6vw, 2.5rem); }
@@ -1411,6 +1429,11 @@ dialog::backdrop {
 }
 
 @media (max-width: 640px) {
+  .cover-library-pill { padding: 0.55rem; gap: 0; }
+  .cover-library-pill span { display: none; }
+  .frontispiece-sub-actions { display: grid; grid-template-columns: auto auto auto; }
+  .frontispiece-sub-actions .btn-ghost { padding-inline: 0.35rem; gap: 0.25rem; font-size: 0.8rem; }
+  .cover-stats dd { font-size: 0.64rem; letter-spacing: 0.055em; }
   .wordmark small, .library-back span, .chakra-emblem { display: none; }
   .library-back { padding: 6px; }
   .brand-cluster { gap: 8px; }
@@ -1427,11 +1450,14 @@ dialog::backdrop {
   .timeline-row img { width: 88px; }
   .position-btn { font-size: 0.76rem; padding: 8px 10px; }
   .next-btn { font-size: 0.82rem; padding: 8px 12px; }
+  .lightbox-nav { top: auto; bottom: 1.25rem; transform: none; }
+  .lightbox-dialog img { max-height: 68dvh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }

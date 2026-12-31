@@ -25,25 +25,15 @@
     el.innerHTML = iconSvg(el.dataset.icon);
   });
 
-  // 4x4 Painted Portrait Sprite Coordinates (art/portraits.webp)
-  const PORTRAIT_INDEX = {
-    Krishna: 0,
-    Arjuna: 1,
-    Bhishma: 2,
-    Bhima: 3,
-    Drona: 4,
-    Abhimanyu: 5,
-    Yudhishthira: 6,
-    Satyaki: 7,
-    Bhurisravas: 8,
-    Karna: 9,
-    Duryodhana: 10,
-    Vyasa: 11,
-    Nakula: 12,
-    Sahadeva: 13,
-    Dhrishtadyumna: 14,
-    Sanjaya: 15,
-  };
+  // Rows in art/portraits.webp, independent of the cast list's display order.
+  const PORTRAITS = [
+    'Krishna', 'Arjuna', 'Yudhishthira', 'Bhima', 'Nakula',
+    'Sahadeva', 'Dhrishtadyumna', 'Abhimanyu', 'Ghatotkacha', 'Shikhandi',
+    'Satyaki', 'Virata', 'Drupada', 'Iravan', 'Yuyutsu',
+    'Bhishma', 'Drona', 'Karna', 'Shalya', 'Duryodhana',
+    'Dushasana', 'Shakuni', 'Ashvatthama', 'Jayadratha', 'Bhagadatta',
+    'Kripa', 'Kritavarma', 'Bhurisravas', 'Sanjaya', 'Vyasa',
+  ];
 
   function avatarMarkup(name, cls = 'avatar-dot') {
     const initials = name
@@ -52,13 +42,11 @@
       .join('')
       .slice(0, 2)
       .toUpperCase();
-    if (Object.hasOwn(PORTRAIT_INDEX, name)) {
-      const idx = PORTRAIT_INDEX[name];
-      const col = idx % 4;
-      const row = Math.floor(idx / 4);
-      const xPct = (col / 3) * 100;
-      const yPct = (row / 3) * 100;
-      return `<span class="${cls} has-portrait" style="background-position:${xPct.toFixed(2)}% ${yPct.toFixed(2)}%" aria-hidden="true">${initials}</span>`;
+    const idx = PORTRAITS.indexOf(name);
+    if (idx >= 0) {
+      const xPct = (idx % 5) * 25;
+      const yPct = Math.floor(idx / 5) * 20;
+      return `<span class="${cls} has-portrait" style="background-position:${xPct}% ${yPct}%" aria-hidden="true"></span>`;
     }
     return `<span class="${cls}" aria-hidden="true">${initials}</span>`;
   }
@@ -423,9 +411,11 @@
       renderDay(current);
       document.title = `Day ${current + 1}: ${DATA.days[current].title} | Kurukshetra`;
     } else if (isEpilogue) {
+      $('epilogueImg').src = DATA.epilogue.image;
       document.title = 'Epilogue | Kurukshetra · The Mahabharata';
       window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
+      $('welcomeImg').src = DATA.welcome.image;
       document.title = 'Kurukshetra | The Mahabharata';
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -554,11 +544,11 @@
             <section class="phase-group">
               <div class="phase-heading"><h2>Bookends</h2><span>Prelude & Aftermath</span></div>
               <button type="button" class="timeline-row" data-jump-day="-1">
-                <img src="art/welcome.webp" alt="" loading="lazy" width="112" height="56">
+                <img src="${escapeHtml(DATA.welcome.image)}" alt="" loading="lazy" width="112" height="56">
                 <div class="timeline-meta"><small>Cover & Prelude</small><strong>The Road to Kurukshetra</strong><span>From Hastinapura to War Eve</span></div>
               </button>
               <button type="button" class="timeline-row" data-jump-day="${DATA.days.length}">
-                <img src="art/epilogue.webp" alt="" loading="lazy" width="112" height="56">
+                <img src="${escapeHtml(DATA.epilogue.image)}" alt="" loading="lazy" width="112" height="56">
                 <div class="timeline-meta"><small>Epilogue</small><strong>After the Silence, the Story Remains</strong><span>The 11 survivors & the nested narrators</span></div>
               </button>
             </section>
@@ -710,20 +700,20 @@
     });
   }
 
-  /* ==================== 7. Fullscreen Lightbox (Single Photo Per Day) ==================== */
+  /* ==================== 7. Fullscreen paintings, from cover through epilogue ==================== */
   function openLightbox() {
-    if (current < 0 || current >= DATA.days.length) return;
-    const day = DATA.days[current];
-    lightboxImg.src = day.image;
-    lightboxImg.alt = day.alt;
-    lightboxCaption.innerHTML = `${escapeHtml(day.title)}<small>Day ${day.day} of 18 · ${escapeHtml(day.parva)}</small>`;
-    $('lightboxPrev').disabled = current === 0;
-    $('lightboxNext').disabled = current === DATA.days.length - 1;
+    const scene = current === -1 ? DATA.welcome : DATA.days[current] || DATA.epilogue;
+    lightboxImg.src = scene.image;
+    lightboxImg.alt = scene.alt;
+    const label = scene.day ? `Day ${scene.day} of ${DATA.days.length} · ${scene.parva}` : scene.eyebrow;
+    lightboxCaption.innerHTML = `${escapeHtml(scene.title)}<small>${escapeHtml(label)}</small>`;
+    $('lightboxPrev').disabled = current === -1;
+    $('lightboxNext').disabled = current === DATA.days.length;
     if (!lightboxDialog.open) lightboxDialog.showModal();
   }
 
   function stepLightbox(delta) {
-    if (current + delta >= 0 && current + delta < DATA.days.length) {
+    if (current + delta >= -1 && current + delta <= DATA.days.length) {
       goTo(current + delta);
       openLightbox();
     }
@@ -800,6 +790,7 @@
   });
 
   $('artFrame').addEventListener('click', openLightbox);
+  document.querySelectorAll('.cover-expand').forEach((button) => button.addEventListener('click', openLightbox));
   $('lightboxClose').addEventListener('click', () => lightboxDialog.close());
   $('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
   $('lightboxNext').addEventListener('click', () => stepLightbox(1));
@@ -818,10 +809,11 @@
       return;
     }
 
+    if (!preludeDrawer.hidden) return;
+    if (e.key.toLowerCase() === 'l' || e.key.toLowerCase() === 'f') openLightbox();
     if (current >= 0 && current < DATA.days.length) {
       if (e.key === 'ArrowRight') goTo(current + 1);
       else if (e.key === 'ArrowLeft') goTo(current - 1);
-      else if (e.key.toLowerCase() === 'l' || e.key.toLowerCase() === 'f') openLightbox();
     }
   });
 

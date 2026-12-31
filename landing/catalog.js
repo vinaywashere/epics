@@ -52,8 +52,8 @@ window.EPICS_LIBRARY = {
       tagline: 'Eighteen days that unmade an age.',
       meta: '18 Days · War Chronicle',
       href: '/kurukshetra/',
-      image: '/kurukshetra/art/welcome.webp',
-      alt: 'Krishna and Arjuna stand in a white-horsed chariot between two vast armies on the plain of Kurukshetra at dawn.',
+      image: '/kurukshetra/art/welcome.webp?v=2',
+      alt: 'Krishna sounds his conch beside Arjuna as four white horses draw their chariot beneath a scarlet banner.',
       objectPosition: '50% 38%',
       /* Authentic Kurukshetra obsidian, iron, ember & gold palette (kurukshetra/kurukshetra.css) */
       theme: {
