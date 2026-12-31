@@ -100,8 +100,8 @@
     --font-serif: 'Cormorant', Georgia, serif;
     --font-sans: 'DM', system-ui, -apple-system, sans-serif;
 
-    --gutter: clamp(1.1rem, 4vw, 3.5rem);
-    --container-max: 74rem;
+    --gutter: clamp(1.1rem, 3.5vw, 3rem);
+    --container-max: 82rem;
     --radius: 14px;
 
     color-scheme: light;
@@ -262,7 +262,7 @@
     }
 
     .epics-grid:not([data-count="1"]):not([data-count="2"]) {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     }
   }
 }
