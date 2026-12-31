@@ -18,7 +18,6 @@ window.EPICS_LIBRARY = {
   catalog: [
     {
       id: 'vanvas',
-      volume: 'Volume I',
       title: 'Vanvas',
       subtitle: 'The Ramayana Atlas',
       tagline: 'Fourteen years, one promise.',
@@ -48,7 +47,6 @@ window.EPICS_LIBRARY = {
     },
     {
       id: 'kurukshetra',
-      volume: 'Volume II',
       title: 'Kurukshetra',
       subtitle: 'The Mahabharata',
       tagline: 'Eighteen days that unmade an age.',

@@ -54,7 +54,6 @@
         <a class="epic-card" data-epic="${esc(epic.id)}" href="${esc(epic.href)}" aria-label="${esc(epic.title)} — ${esc(epic.subtitle)}"${cardTheme}>
           <div class="epic-media">
             <img src="${esc(epic.image)}" alt="${esc(epic.alt)}" width="1200" height="750"${priority}${pos}>
-            <span class="epic-vol">${esc(epic.volume)}</span>
           </div>
           <div class="epic-body">
             <h2 class="epic-title">${esc(epic.title)}</h2>

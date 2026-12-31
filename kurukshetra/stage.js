@@ -101,54 +101,6 @@
     return `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">${g[kind] || g.star}</svg>`;
   }
 
-  // Multi-frame 2:1 Ultra-Wide + Hero Close-Up reels
-  const MULTI_SHOTS = {
-    1: [
-      { src: 'art/day-01.webp', shot: 'Wide · Between Armies', focus: '50% 38%' },
-      { src: 'art/day-01-closeup.webp', shot: 'Close-Up · The Gita', focus: '50% 40%' },
-      { src: 'art/welcome.webp', shot: 'Panorama · Dawn Muster', focus: '50% 42%' },
-    ],
-    2: [
-      { src: 'art/day-02.webp', shot: 'Wide · Krauncha vs Garuda', focus: '50% 42%' },
-      { src: 'art/day-02-closeup.webp', shot: 'Close-Up · Arrow Volley', focus: '50% 42%' },
-    ],
-    3: [
-      { src: 'art/day-03.webp', shot: 'Wide · The Broken Vow', focus: '50% 36%' },
-      { src: 'art/day-03-closeup.webp', shot: 'Close-Up · Blazing Wheel', focus: '50% 36%' },
-    ],
-    4: [
-      { src: 'art/day-04.webp', shot: 'Wide · Elephant Charge', focus: '50% 36%' },
-      { src: 'art/day-04-closeup.webp', shot: 'Close-Up · Bhima’s Mace', focus: '50% 36%' },
-    ],
-    5: [
-      { src: 'art/day-05.webp', shot: 'Wide · Makara Clash', focus: '50% 42%' },
-      { src: 'art/day-05-closeup.webp', shot: 'Close-Up · Crossed Blades', focus: '50% 45%' },
-    ],
-    6: [
-      { src: 'art/day-06.webp', shot: 'Wide · Broken Ranks', focus: '50% 40%' },
-      { src: 'art/day-06-closeup.webp', shot: 'Close-Up · Drona’s Storm', focus: '50% 40%' },
-    ],
-    9: [
-      { src: 'art/day-09.webp', shot: 'Wide · Midnight Pavilion', focus: '50% 38%' },
-      { src: 'art/day-09-closeup.webp', shot: 'Close-Up · Grandsire’s Secret', focus: '50% 38%' },
-    ],
-    10: [
-      { src: 'art/day-10.webp', shot: 'Wide · Bed of Arrows', focus: '50% 42%' },
-      { src: 'art/day-10-closeup.webp', shot: 'Close-Up · Fallen Patriarch', focus: '50% 42%' },
-    ],
-    13: [
-      { src: 'art/day-13.webp', shot: 'Aerial · Seven-Ring Chakravyuha', focus: '50% 42%' },
-      { src: 'art/day-13-closeup.webp', shot: 'Close-Up · Abhimanyu’s Last Stand', focus: '50% 40%' },
-    ],
-  };
-
-  function getDayFrames(day) {
-    if (MULTI_SHOTS[day.day]) {
-      return MULTI_SHOTS[day.day].map((f) => ({ ...f, alt: day.alt }));
-    }
-    return [{ src: day.image, alt: day.alt, shot: '2:1 Cinema Frame', focus: day.focus || '50% 38%' }];
-  }
-
   // Render war-chariot chakra emblem in topbar
   const emblemSlot = $('emblemSlot');
   if (emblemSlot) {
@@ -187,7 +139,6 @@
       .replaceAll("'", '&#39;');
 
   let current = -1;
-  let activeFrameIndex = 0;
   let preludeIndex = 0;
   let dialogueStepCount = null;
   let activeCastFilter = 'all';
@@ -315,7 +266,7 @@
       .join('');
   }
 
-  /* ==================== 3. Day Workspace Rendering ==================== */
+  /* ==================== 3. Day Workspace Rendering (Single Primary Photo Per Day) ==================== */
   function buildProgressTicks() {
     const ticksEl = $('progressTicks');
     ticksEl.innerHTML = DATA.phases
@@ -327,35 +278,14 @@
       .join('');
   }
 
-  function renderActiveFrame(day, frameIdx) {
-    const frames = getDayFrames(day);
-    activeFrameIndex = Math.max(0, Math.min(frames.length - 1, frameIdx));
-    const frame = frames[activeFrameIndex];
-
+  function renderDayPhoto(day) {
     const img = $('dayPainting');
     img.classList.remove('entering');
-    img.src = frame.src;
-    img.alt = frame.alt || day.alt;
-    img.style.setProperty('--focus', frame.focus || '50% 38%');
+    img.src = day.image;
+    img.alt = day.alt;
+    img.style.setProperty('--focus', day.focus || '50% 38%');
     void img.offsetWidth;
     img.classList.add('entering');
-
-    const reelEl = $('frameReel');
-    if (frames.length > 1) {
-      reelEl.hidden = false;
-      reelEl.innerHTML = frames
-        .map(
-          (f, i) => `
-            <button type="button" class="reel-pill" aria-pressed="${i === activeFrameIndex}" data-frame="${i}">
-              <span>${i + 1}/${frames.length} · ${escapeHtml(f.shot)}</span>
-            </button>
-          `
-        )
-        .join('');
-    } else {
-      reelEl.hidden = true;
-      reelEl.innerHTML = '';
-    }
   }
 
   function renderDialogueList(day, container) {
@@ -420,7 +350,7 @@
     renderDialogueList(day, $('dialogueList'));
     $('dialogueList').scrollTop = 0;
 
-    renderActiveFrame(day, 0);
+    renderDayPhoto(day);
 
     $('dayEyebrow').textContent = `${day.parva} · Day ${String(day.day).padStart(2, '0')}`;
     $('dayCitation').textContent = day.citation;
@@ -765,7 +695,7 @@
       panelContent.innerHTML = `
         <div class="profile-hero">
           <div class="eyebrow">Volume II · Epics Library</div>
-          <p><strong>Kurukshetra · The Mahabharata</strong> chronicles the eighteen days of the great war through the voices of its warriors, paired with 2:1 ultra-wide panoramic plates, close-up hero shots, tactical Vyuha schematics, and concise daily summaries.</p>
+          <p><strong>Kurukshetra · The Mahabharata</strong> chronicles the eighteen days of the great war through the voices of its warriors, paired with original battle illustrations, tactical Vyuha schematics, and concise daily summaries.</p>
           <p style="color:var(--muted)">Where Volume I (<em>Vanvas</em>) follows Rama across fourteen years of geography, Kurukshetra unfolds on one battlefield—placing dramatic dialogue, conscience, and the slow fracture of the war code at center stage.</p>
         </div>
         <section class="phase-group">
@@ -774,34 +704,26 @@
         </section>
         <section class="phase-group">
           <div class="phase-heading"><h2>Controls</h2><span>Keyboard & Touch</span></div>
-          <p style="font-size:.9rem;color:#dfd4c3">Use <strong>← / →</strong> to move between days, click any painting (or press <strong>F</strong> / <strong>L</strong>) to inspect the full 2400×1200 cinema frame, switch camera angles on multi-shot days, and tap any warrior portrait to follow their vow and appearances.</p>
+          <p style="font-size:.9rem;color:#dfd4c3">Use <strong>← / →</strong> to move between days, click any painting (or press <strong>F</strong> / <strong>L</strong>) to inspect in fullscreen view, and tap any warrior portrait to follow their vow and appearances.</p>
         </section>
       `;
     });
   }
 
-  /* ==================== 7. Fullscreen Cinema Lightbox ==================== */
+  /* ==================== 7. Fullscreen Lightbox (Single Photo Per Day) ==================== */
   function openLightbox() {
     if (current < 0 || current >= DATA.days.length) return;
     const day = DATA.days[current];
-    const frames = getDayFrames(day);
-    const frame = frames[activeFrameIndex];
-    lightboxImg.src = frame.src;
-    lightboxImg.alt = frame.alt || day.alt;
-    lightboxCaption.innerHTML = `${escapeHtml(day.title)}<small>Day ${day.day} of 18 · ${escapeHtml(frame.shot)} · ${escapeHtml(day.parva)}</small>`;
-    $('lightboxPrev').disabled = current === 0 && activeFrameIndex === 0;
-    $('lightboxNext').disabled = current === DATA.days.length - 1 && activeFrameIndex === frames.length - 1;
+    lightboxImg.src = day.image;
+    lightboxImg.alt = day.alt;
+    lightboxCaption.innerHTML = `${escapeHtml(day.title)}<small>Day ${day.day} of 18 · ${escapeHtml(day.parva)}</small>`;
+    $('lightboxPrev').disabled = current === 0;
+    $('lightboxNext').disabled = current === DATA.days.length - 1;
     if (!lightboxDialog.open) lightboxDialog.showModal();
   }
 
   function stepLightbox(delta) {
-    if (current < 0 || current >= DATA.days.length) return;
-    const frames = getDayFrames(DATA.days[current]);
-    const nextFrame = activeFrameIndex + delta;
-    if (nextFrame >= 0 && nextFrame < frames.length) {
-      renderActiveFrame(DATA.days[current], nextFrame);
-      openLightbox();
-    } else if (current + delta >= 0 && current + delta < DATA.days.length) {
+    if (current + delta >= 0 && current + delta < DATA.days.length) {
       goTo(current + delta);
       openLightbox();
     }
@@ -831,12 +753,6 @@
   $('nextDayBtn').addEventListener('click', () => goTo(current + 1));
   $('positionBtn').addEventListener('click', openTimelineDrawer);
   $('mobileDialogueBtn').addEventListener('click', openMobileDialogueDrawer);
-
-  $('frameReel').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-frame]');
-    if (!btn || current < 0 || current >= DATA.days.length) return;
-    renderActiveFrame(DATA.days[current], Number(btn.dataset.frame));
-  });
 
   $('dialogueRevealBtn').addEventListener('click', () => {
     if (current < 0 || current >= DATA.days.length) return;

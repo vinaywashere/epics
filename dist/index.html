@@ -36,17 +36,23 @@
       document.head.append(link)
     }
   </script>
-  <link rel="stylesheet" href="atlas.css?v=32">
+  <link rel="stylesheet" href="atlas.css?v=33">
   <script defer src="journey.js?v=26"></script>
   <script defer src="atlas.js?v=32"></script>
 </head>
 <body>
   <header>
-    <button class="wordmark" id="home" aria-label="Vanvas home">
-      <span class="sun" aria-hidden="true"></span>
-      <span>Vanvas</span>
-      <small>The Ramayana Atlas</small>
-    </button>
+    <div class="brand-cluster">
+      <a class="library-back" href="/" title="Back to Epics Library" aria-label="Back to Epics Library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M19 10l-3 2 3 2"/></svg>
+        <span>Epics</span>
+      </a>
+      <button class="wordmark" id="home" aria-label="Vanvas home">
+        <span class="sun" aria-hidden="true"></span>
+        <span>Vanvas</span>
+        <small>The Ramayana Atlas</small>
+      </button>
+    </div>
     <nav aria-label="Explore">
       <button id="routeTab" aria-current="page" title="Fit full route on map"><i data-icon="map"></i>Map</button>
       <button id="timeline"><i data-icon="list"></i>Timeline</button>
@@ -55,6 +61,10 @@
     </nav>
   </header>
   <main>
+    <a class="cover-library-back" href="/" title="Back to Epics Library" aria-label="Back to Epics Library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M19 10l-3 2 3 2"/></svg>
+      <span>Epics</span>
+    </a>
     <div class="map-panel">
       <div class="map-key">
         <div id="compass" aria-hidden="true"></div>
