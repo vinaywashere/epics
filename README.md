@@ -1,8 +1,22 @@
-# Vanvas · The Ramayana Atlas
+# Epics · Illustrated Interactive Editions
+
+Run `python3 server.py` from the repository root with Python 3.10 or later. Open [Epics](http://127.0.0.1:8080/) to visit [Vanvas](http://127.0.0.1:8080/vanvas/) or [Kurukshetra](http://127.0.0.1:8080/kurukshetra/). Set `PORT` to change the default port. The server listens on all interfaces. Run it on a trusted network.
+
+The server mounts `landing/` at the root, `dist/` at `/vanvas/` and `kurukshetra/` at `/kurukshetra/`. Keep all three directories together when hosting the library. Both editions use the local fonts in `dist/`.
+
+## Kurukshetra · The Mahabharata
+
+Use the expand button on the cover, a day painting or the epilogue to view the complete illustration. The left and right arrows move through all 20 scenes. Escape closes the viewer. To check navigation, open [Day 13](http://127.0.0.1:8080/kurukshetra/#day-13), reload, open **Cast**, then visit the [epilogue](http://127.0.0.1:8080/kurukshetra/#epilogue). Check the artwork and text at phone and desktop widths.
+
+The new illustrations were generated from written scene descriptions based on the chronicle. The cover, 18 days and epilogue are landscape WebP files in `kurukshetra/art/`. The single portrait sheet has five columns and six rows in the order listed in `stage.js`. The cover also supplies the library card and the 1200 × 630 social preview.
+
+Keep image paths, descriptions and crop positions in `chronicle.js` aligned with the preload in `index.html`. When replacing art, update the version query in its references, including the gallery catalog and HTML fallback for the cover. For rollback, restore the matching assets, styles, scripts and gallery references together from the previous revision.
+
+## Vanvas · The Ramayana Atlas
 
 Explore 52 illustrated episodes, a route map, a timeline and a character guide. The welcome page and epilogue sit outside the numbered journey.
 
-## Run locally
+### Run Vanvas on its own
 
 From the repository root, use Python 3.8+ or another static HTTP server.
 
@@ -12,7 +26,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Open [the atlas](http://127.0.0.1:8000/) in a modern browser. On Windows, `py -3` can replace `python`. Choose **Begin the journey**, then use **Next episode**, **Map** or **Timeline**. The [epilogue](http://127.0.0.1:8000/#epilogue) also has a direct link. Press Ctrl+C in the terminal to stop the server.
 
-## Source and hosting
+### Vanvas source and hosting
 
 The files in `dist/` are the editable source. There is no separate compilation step, package installation, server API, database, ChatGPT login or runtime secret. Deploy only the contents of `dist/` to a static web host. Keep the filenames and relative paths intact.
 
@@ -23,8 +37,8 @@ The files in `dist/` are the editable source. There is no separate compilation s
 
 The original `.openai/hosting.json` records the Sites project identifier and static root. Other hosts ignore it. This repository does not deploy to ChatGPT Sites.
 
-## History and verification
+### Vanvas history and verification
 
-[Saved versions](VERSIONS.md) maps all 26 Sites versions to original Git commits. The current source is version 26. The migration added documentation and ignore rules separately.
+[Saved versions](VERSIONS.md) maps all 26 Sites versions to original Git commits. Version 26 was the migration baseline. The migration added documentation and ignore rules separately.
 
-The latest version was tested in Chrome over loopback with external requests blocked. Checks covered the welcome screen, all 52 episodes and their paintings, the epilogue, mobile navigation and the timeline. For a quick manual check, visit two episodes, reload a chapter link, then open the timeline at a narrow window width.
+The migration was tested in Chrome over loopback with external requests blocked. Checks covered the welcome screen, all 52 episodes and their paintings, the epilogue, mobile navigation and the timeline. For a quick manual check, visit two episodes, reload a chapter link, then open the timeline at a narrow window width.
