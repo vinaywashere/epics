@@ -100,9 +100,10 @@
     --font-serif: 'Cormorant', Georgia, serif;
     --font-sans: 'DM', system-ui, -apple-system, sans-serif;
 
-    --gutter: clamp(1.1rem, 3.5vw, 3rem);
-    --container-max: 82rem;
-    --radius: 14px;
+    --stage-gap: clamp(1.25rem, min(3.7vw, 6.7dvh), 4.35rem);
+    --gutter: var(--stage-gap);
+    --container-max: 116rem;
+    --radius: 16px;
 
     color-scheme: light;
   }
@@ -180,7 +181,7 @@
 
   /* Minimal Royal Header */
   .site-header {
-    padding-block: clamp(1.85rem, 5dvh, 3.25rem) clamp(1rem, 2.5dvh, 1.75rem);
+    padding-block: clamp(1.5rem, 4.4dvh, 3rem) 0;
     text-align: center;
   }
 
@@ -198,15 +199,15 @@
   }
 
   .brand-emblem {
-    inline-size: clamp(2rem, 1.7rem + 1vw, 2.55rem);
-    block-size: clamp(2rem, 1.7rem + 1vw, 2.55rem);
+    inline-size: clamp(2rem, 1.7rem + 1vw, 2.7rem);
+    block-size: clamp(2rem, 1.7rem + 1vw, 2.7rem);
     color: var(--royal-gold);
     flex: none;
   }
 
   .brand-title {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 1.38rem + 1.85vw, 2.85rem);
+    font-size: clamp(1.9rem, 1.4rem + 1.9vw, 3.05rem);
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-royal);
@@ -218,7 +219,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: clamp(0.74rem, 0.7rem + 0.18vw, 0.82rem);
+    font-size: clamp(0.74rem, 0.68rem + 0.22vw, 0.88rem);
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -233,27 +234,27 @@
     background: var(--page-hairline);
   }
 
-  /* Main Gallery Stage — centered cleanly in the full viewport with no footer */
+  /* Main Gallery Stage — centered cleanly with equal framing around the cards */
   .gallery-main {
     display: grid;
     align-content: center;
-    padding-block: clamp(1rem, 3dvh, 2.25rem) clamp(2.25rem, 6.5dvh, 4.5rem);
+    padding-block: var(--stage-gap);
   }
 
   /* Responsive auto-scaling grid:
      - 1 card: centered solo showcase
      - 2 cards: balanced 2-column split on desktop, crisp stack on mobile
-     - 3+ cards: fluid multi-column gallery with zero layout rework */
+     - 3+ cards: fluid multi-column gallery with equal edge and inner rhythm */
   .epics-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.35rem, 3vw, 2.5rem);
+    gap: var(--stage-gap);
     align-items: stretch;
   }
 
   @media (min-width: 48rem) {
     .epics-grid[data-count="1"] {
-      max-inline-size: 40rem;
+      max-inline-size: 42rem;
       margin-inline: auto;
     }
 
@@ -262,7 +263,7 @@
     }
 
     .epics-grid:not([data-count="1"]):not([data-count="2"]) {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
     }
   }
 }
@@ -270,12 +271,14 @@
 @layer cards {
   /* Each card consumes its own --card-* theme tokens from catalog.js */
   .epic-card {
+    container: epic-card / inline-size;
     display: grid;
     grid-template-rows: auto 1fr auto;
     background: linear-gradient(168deg, var(--card-bg-top, #1b1917), var(--card-bg-bottom, #0e0d0c));
     border: 1px solid var(--card-border, rgba(154, 112, 38, 0.35));
     border-radius: var(--radius);
     overflow: hidden;
+    overflow: clip;
     box-shadow:
       0 20px 44px var(--card-glow, rgba(29, 25, 20, 0.2)),
       0 4px 14px rgba(29, 25, 20, 0.1);
@@ -283,6 +286,12 @@
       transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.24s ease,
       box-shadow 0.32s ease;
+  }
+
+  @media (min-width: 60rem) and (min-height: 40rem) {
+    .epic-card {
+      min-block-size: clamp(29rem, 64.5dvh, 42.5rem);
+    }
   }
 
   .epic-card:hover {
@@ -299,8 +308,9 @@
 
   .epic-media {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 10.5;
     overflow: hidden;
+    overflow: clip;
     background: var(--card-bg-bottom, #0e0d0c);
   }
 
@@ -341,15 +351,15 @@
   }
 
   .epic-body {
-    padding: clamp(1.25rem, 2.5vw, 1.85rem) clamp(1.25rem, 2.6vw, 2rem) clamp(1rem, 2vw, 1.35rem);
+    padding: clamp(1.35rem, 5.4cqi, 2.25rem) clamp(1.35rem, 6.8cqi, 2.45rem) clamp(1.25rem, 5cqi, 2rem);
     display: grid;
-    gap: 0.4rem;
-    align-content: start;
+    gap: clamp(0.45rem, 1.5cqi, 0.72rem);
+    align-content: center;
   }
 
   .epic-title {
     font-family: var(--font-display);
-    font-size: clamp(1.55rem, 1.25rem + 1vw, 2.15rem);
+    font-size: clamp(1.65rem, 1rem + 4.5cqi, 2.62rem);
     letter-spacing: 0.09em;
     text-transform: uppercase;
     line-height: 1.08;
@@ -359,14 +369,14 @@
   .epic-subtitle {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.48rem);
-    line-height: 1.15;
+    font-size: clamp(1.22rem, 0.88rem + 2.55cqi, 1.78rem);
+    line-height: 1.16;
     color: var(--card-accent, #efc880);
   }
 
   .epic-tagline {
-    margin-block-start: 0.35rem;
-    font-size: clamp(0.92rem, 0.88rem + 0.16vw, 1rem);
+    margin-block-start: clamp(0.45rem, 1.8cqi, 0.9rem);
+    font-size: clamp(0.92rem, 0.72rem + 1.05cqi, 1.16rem);
     color: var(--card-body, #dce5da);
   }
 
@@ -375,9 +385,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.95rem clamp(1.25rem, 2.6vw, 2rem) 1.15rem;
+    padding: clamp(1rem, 3.6cqi, 1.38rem) clamp(1.35rem, 6.8cqi, 2.45rem) clamp(1.15rem, 4.1cqi, 1.52rem);
     border-block-start: 1px solid var(--card-divider, rgba(239, 200, 128, 0.16));
-    font-size: 0.82rem;
+    font-size: clamp(0.84rem, 0.74rem + 0.7cqi, 0.98rem);
   }
 
   .epic-meta {
@@ -395,8 +405,8 @@
   }
 
   .epic-cta svg {
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
     transition: transform 0.22s ease;
   }
 
