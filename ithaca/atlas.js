@@ -98,14 +98,31 @@ let mapWidth, mapHeight
 const pins = new Map()
 const { width: artWidth, height: artHeight } = $('route').viewBox.baseVal
 
-for (const [id, [name, x, y]] of Object.entries(places)) {
+// Coastal anchors use the same projection as the route paths and terrain.
+const anchors = {
+  troy: [847,252], ismarus: [825,213], lotus: [386,490], cyclops: [511,340],
+  aeolia: [492,300], laestrygonians: [355,210], aeaea: [451,202],
+  underworld: [103,276], sirens: [493,226], strait: [528,315],
+  thrinacia: [500,375], ogygia: [198,350], pylos: [710,366],
+  scheria: [655,265], ithaca: [680,313]
+}
+for (const [id, [name, x, y, col, row]] of Object.entries(places)) {
+  const [ax, ay] = anchors[id]
+  $('route').insertAdjacentHTML('beforeend',
+    `<g id="stop-${id}"><line x1="${ax}" y1="${ay}" x2="${x}" y2="${y}"/><circle cx="${ax}" cy="${ay}" r="3"/></g>`)
+  const landmark = document.createElement('div')
+  landmark.className = 'landmark'
+  landmark.style.backgroundPosition = col * 25 + '% ' + row * 50 + '%'
+  world.insertBefore(landmark, $('markers'))
   const pin = document.createElement('button')
   pin.className = 'pin'
   pin.dataset.place = id
-  pin.style.left = x / artWidth * 100 + '%'
-  pin.style.top = y / artHeight * 100 + '%'
+  landmark.style.left = pin.style.left = x / artWidth * 100 + '%'
+  landmark.style.top = pin.style.top = y / artHeight * 100 + '%'
   pin.innerHTML = '<span>' + name + '</span>'
-  pin.setAttribute('aria-label', name)
+  const episodes = journey.flatMap((item, i) => item.place === id ? [i + 1] : [])
+  pin.dataset.first = episodes[0] || 'Start'
+  pin.setAttribute('aria-label', name + (episodes.length ? ', episodes ' + episodes.join(', ') : ', start'))
   pin.onfocus = () => {
     if (!pin.matches(':focus-visible')) return
     // Keep keyboard focus on the chart, including stops beyond the viewport.
@@ -139,12 +156,6 @@ function drawMap() {
   world.style.height = height + 'px'
   world.style.transform = 'translate(' + mapX + 'px,' + mapY + 'px)'
 
-  const active = sceneAt(current).place
-  for (const [key, pin] of pins) {
-    const selected = key === active
-    pin.classList.toggle('active', selected)
-    pin.setAttribute('aria-pressed', selected)
-  }
   $('minus').disabled = scale <= 1.001
   $('plus').disabled = scale >= 4.99
 }
@@ -154,8 +165,8 @@ function fit(animate = false) {
   if (animate) animateWorld()
   else stopWorldAnimation()
   scale = 1
-  // Leave each of the five island groups enough room for a readable label.
-  mapWidth = Math.max(800, map.clientWidth, map.clientHeight * artWidth / artHeight)
+  // Keep neighboring labels apart at minimum zoom.
+  mapWidth = Math.max(1030, map.clientWidth, map.clientHeight * artWidth / artHeight)
   mapHeight = mapWidth * artHeight / artWidth
   centreMarker(sceneAt(current).place)
 }
@@ -180,7 +191,7 @@ function centreOnPlace(zoomTarget = 1.65) {
 function centreMarker(id) {
   const [, x, y] = places[id]
   mapX = map.clientWidth / 2 - mapWidth * scale * x / artWidth
-  mapY = map.clientHeight / 2 - 12 - mapHeight * scale * y / artHeight
+  mapY = map.clientHeight / 2 + 6 - mapHeight * scale * y / artHeight
   drawMap()
 }
 
@@ -457,7 +468,6 @@ function showEpisode(i, focus = false, swipeDir = null) {
   firstRender = false
 
   const [x, y] = focusPoints[row.id] || [50, 32]
-  $('art').style.setProperty('--painting', 'url("' + row.image + '")')
   $('art').style.setProperty('--focus', x + '% ' + y + '%')
   $('art').setAttribute('aria-label', 'View full painting · ' + row.title)
 
@@ -487,6 +497,13 @@ function showEpisode(i, focus = false, swipeDir = null) {
 
   updateSwipeHint()
 
+  for (const [key, pin] of pins) {
+    const selected = key === row.place
+    pin.firstElementChild.dataset.sequence = selected && !cover ? i + 1 : pin.dataset.first
+    $('stop-' + key).classList.toggle('active', selected)
+    pin.classList.toggle('active', selected)
+    pin.setAttribute('aria-pressed', selected)
+  }
   if (!cover) {
     if (wasCover) fit(false)
     if (focus && !stacked.matches) centreOnPlace(1.05)
@@ -605,7 +622,7 @@ function about() {
     (note ? '<p>' + note[0] + '</p><a href="' + note[2] + '" target="_blank" rel="noopener">' + note[1] + '</a>' : '') : ''
   showPanel('About Ithaca · The Odyssey', reference +
     '<h3>All 24 Books of Homer</h3><p>Ancient Alexandrian scholars divided Homer’s Odyssey into 24 Books—one for each letter of the Greek alphabet. This atlas adapts the complete epic across 24 chronological episodes so major arcs films routinely omit—Telemachus’s voyage, the Laestrygonians sinking eleven ships, Achilles and Anticleia in the Underworld, faithful Argos, Eurycleia’s scar, and Book XXIV’s peace—all shine in full.</p>' +
-    '<h3>Reading the sea map</h3><p>This is a story map. It brings real places such as Troy and Ithaca together with islands from the poem. Drag to explore, zoom in for a closer look, or choose a name to visit its episodes. Gold follows Odysseus. The dashed blue line follows Telemachus.</p>' +
+    '<h3>Reading the sea map</h3><p>The coastlines follow the Mediterranean. The sea routes and the locations of mythical islands are approximate. The gold label shows your current episode. Other numbers mark the first episode at each stop. Drag to explore, zoom in for a closer look, or choose a name to visit its episodes. Gold follows Odysseus. The dashed blue line follows Telemachus.</p>' +
     '<h3>Controls</h3><p>Tap any island pin to view its episodes, click a portrait for a character profile, or tap any painting for the fullscreen 26-plate gallery. On mobile, swipe up or down on the story card; on desktop, use arrow keys or click the progress rail.</p>')
 }
 

@@ -1,21 +1,22 @@
 // The map, timeline, fleet ledger and character index all use this reading order.
-// Coordinates map directly onto mediterranean.webp in its 1100 x 550 SVG space.
+// Label anchors in the 1020 × 655 chart, followed by landmark sprite column and row.
+// Offset crowded labels from their coastal positions on the SVG routes.
 const places = {
-  troy: ['Troy', 1000, 114],
-  ismarus: ['Ismarus', 780, 107],
-  lotus: ['Lotus-Eaters', 768, 470],
-  cyclops: ['Cyclops’s Isle', 550, 475],
-  aeolia: ['Aeolia', 320, 260],
-  laestrygonians: ['Laestrygonians', 320, 100],
-  aeaea: ['Circe’s Isle', 560, 102],
-  underworld: ['Underworld', 93, 104],
-  sirens: ['Sirens', 543, 277],
-  strait: ['Scylla & Charybdis', 325, 461],
-  thrinacia: ['Thrinacia', 110, 461],
-  ogygia: ['Ogygia', 94, 275],
-  pylos: ['Pylos & Sparta', 993, 271],
-  scheria: ['Scheria', 748, 276],
-  ithaca: ['Ithaca', 1000, 468]
+  troy: ['Troy', 925, 264, 4, 0],
+  ismarus: ['Ismarus', 792, 161, 3, 0],
+  lotus: ['Lotus-Eaters', 358, 535, 3, 2],
+  cyclops: ['Cyclops’s Isle', 602, 433, 2, 2],
+  aeolia: ['Aeolia', 355, 320, 1, 1],
+  laestrygonians: ['Laestrygonians', 272, 188, 1, 0],
+  aeaea: ['Circe’s Isle', 437, 132, 2, 0],
+  underworld: ['Underworld', 103, 276, 0, 0],
+  sirens: ['Sirens', 484, 253, 2, 1],
+  strait: ['Scylla & Charybdis', 610, 301, 1, 2],
+  thrinacia: ['Thrinacia', 465, 422, 0, 2],
+  ogygia: ['Ogygia', 198, 389, 0, 1],
+  pylos: ['Pylos & Sparta', 768, 470, 4, 1],
+  scheria: ['Scheria', 633, 166, 3, 1],
+  ithaca: ['Ithaca', 761, 333, 4, 2]
 }
 
 const chapters = [

@@ -1443,10 +1443,10 @@ dialog::backdrop {
   .prelude-card p { font-size: 1.02rem; line-height: 1.58; }
   .prelude-step-btn { font-size: 0.9rem; }
 
-  /* Left column: compact 20%-width dramatic character dialogue (restores previous compact scale) */
+  /* Give the scene and replay controls more room as the panel grows. */
   .dialogue-stage .dialogue-head {
-    padding: 0.68rem 0.88rem 0.58rem;
-    gap: 0.32rem;
+    padding: clamp(.75rem, 4dvh - 1rem, 2.2rem) .88rem;
+    gap: .65rem;
   }
   .dialogue-stage .kicker {
     font-size: 0.6rem;
@@ -1486,7 +1486,7 @@ dialog::backdrop {
     gap: clamp(0.24rem, 0.5dvh, 0.42rem);
   }
   .dialogue-stage .speaker-btn {
-    font-size: 0.62rem;
+    font-size: clamp(.65rem, .76vw, .85rem);
     gap: 0.4rem;
     letter-spacing: 0.11em;
   }
@@ -1501,14 +1501,18 @@ dialog::backdrop {
     letter-spacing: 0.09em;
   }
   .dialogue-stage .dialogue-line {
-    font-size: clamp(0.86rem, 0.45rem + 0.36vw, 1.02rem);
-    line-height: 1.4;
+    font-size: clamp(1rem, min(1.22vw, 2.1dvh), 1.36rem);
+    line-height: 1.3;
   }
   .dialogue-stage .dialogue-foot {
     flex-direction: column;
     align-items: stretch;
-    padding: 0.48rem 0.85rem 0.52rem;
-    gap: 0.38rem;
+    padding: clamp(.75rem, 4dvh - 1rem, 2.2rem) .85rem;
+    gap: .8rem;
+  }
+  .dialogue-stage .attrition-meter {
+    flex: none;
+    gap: .4rem;
   }
   .dialogue-stage .attrition-label {
     font-size: 0.54rem;
@@ -1735,8 +1739,8 @@ dialog::backdrop {
     --header: 3.75rem;
   }
   .dialogue-stage .dialogue-head {
-    padding: 0.48rem 0.78rem 0.42rem;
-    gap: 0.22rem;
+    padding: clamp(.4rem, 4dvh - 1rem, .9rem) .78rem;
+    gap: .36rem;
   }
   .dialogue-stage .vyuha-glyph {
     width: 1.7rem;
@@ -1760,12 +1764,12 @@ dialog::backdrop {
     height: 1.2rem;
   }
   .dialogue-stage .dialogue-line {
-    font-size: 0.76rem;
+    font-size: clamp(.76rem, 2.2dvh, 1rem);
     line-height: 1.26;
   }
   .dialogue-stage .dialogue-foot {
-    padding: 0.36rem 0.75rem 0.4rem;
-    gap: 0.26rem;
+    padding: clamp(.4rem, 4dvh - 1rem, .9rem) .75rem;
+    gap: .5rem;
   }
   .art-stage {
     padding: 0;
