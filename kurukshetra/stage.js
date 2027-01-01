@@ -229,29 +229,6 @@
     $('epilogueLead').textContent = ep.lead;
     $('epilogueImg').alt = ep.alt;
     $('epilogueQuote').textContent = ep.closingQuote;
-
-    $('aftermathList').innerHTML = ep.aftermath
-      .map(
-        (item) => `
-          <div class="epilogue-item">
-            <h3>${escapeHtml(item.heading)}</h3>
-            <p>${escapeHtml(item.body)}</p>
-          </div>
-        `
-      )
-      .join('');
-
-    $('tellingList').innerHTML = ep.telling
-      .map(
-        (item) => `
-          <div class="epilogue-item">
-            <span class="item-meta">${escapeHtml(item.place)}</span>
-            <h3>${escapeHtml(item.narrator)}</h3>
-            <p>${escapeHtml(item.body)}</p>
-          </div>
-        `
-      )
-      .join('');
   }
 
   /* ==================== 3. Day Workspace Rendering (Single Primary Photo Per Day) ==================== */

@@ -1032,7 +1032,7 @@ window.KURUKSHETRA_DATA = {
     id: 'epilogue',
     eyebrow: 'Epilogue · Stri to Svargarohana Parva',
     title: 'After the Silence, the Story Remains',
-    subtitle: 'What happened after Day 18—and how the Mahabharata reached us',
+    subtitle: 'Victory without celebration—only memory endures',
     image: 'art/epilogue.webp?v=2',
     alt: 'Blindfolded Gandhari rests her hand on a broken wheel while grieving women cross the battlefield at dawn.',
     lead:
