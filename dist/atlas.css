@@ -68,8 +68,6 @@ article.dragging .episode-body{transition:none;transform:translateY(var(--drag-y
 @keyframes copyFade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #art:hover i{color:var(--gold);border-color:currentColor}
 #art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),#09282865 17%,transparent 40%);pointer-events:none}
-#art.complete:after{background:linear-gradient(to top,var(--ink),transparent 8%)}
-#art.complete+.copy{margin-top:0;padding-top:6px}
 #art i{position:absolute;top:18px;right:18px;border:1px solid #ffe6b576;background:#091c1bbd;border-radius:50%;padding:9px;width:37px;height:37px;color:var(--paper)}
 .copy{padding:0 var(--pad) 22px;position:relative;margin-top:-10px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(9px,1.55vh,20px);flex:none}
 .eyebrow,.kicker,.panel-section{font:600 .75rem/1.35 var(--body);color:var(--gold);text-transform:uppercase;letter-spacing:.18em}
@@ -233,13 +231,12 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  article{
   --heading:clamp(3rem,min(6vw,8.7dvh),6.25rem);
   --space:clamp(9px,1.45dvh,20px);
-  --overlap:calc(var(--heading) + var(--space) * 2 + 1.25rem);
+  /* Keep the caption on the fade and start the story below the image. */
+  --overlap:calc(var(--reader-title) + var(--space) * 2 + 1rem);
   position:relative;container-type:inline-size;
  }
  #art{max-height:72cqw;min-height:calc(var(--overlap) + 90px)}
- #art.complete+.copy{margin-top:calc(-1 * (var(--overlap) + var(--extra,0px)));padding-top:0}
- #art.complete:after{background:linear-gradient(to top,var(--ink),transparent 8%),radial-gradient(ellipse 43% calc(var(--overlap)*1.85 + var(--extra,0px)) at bottom left,#041d1fff 19%,#041d1fd4 52%,transparent)}
- #art:after{background:linear-gradient(to top,var(--ink) 2px,#092828db calc(var(--overlap) * .45),#05181785 var(--overlap),transparent calc(var(--overlap) * 1.85))}
+ #art:after{background:linear-gradient(to top,var(--ink) 4px,#092828db calc(var(--overlap) * .45),#05181785 var(--overlap),transparent calc(var(--overlap) * 1.85))}
  .copy{
   display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
   margin-top:calc(-1 * var(--overlap));gap:var(--space) 14px;padding-bottom:clamp(16px,2.65dvh,36px);
@@ -260,11 +257,6 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  .pin[aria-label="Panchavati"]:not(.west,[hidden])+.pin span{margin-top:12px}
  .pin[aria-label="Nandigrama"].west span{margin-top:-20px}
 }
-/* Give low details a little more height on wide screens. Keep text in the shaded corner. */
-@media(min-width:801px) and (min-height:541px) and (min-aspect-ratio:8/5){
- .episode-body:has(#art.deep){--extra:clamp(0px,calc(24cqw - 29dvh),3.4rem)}
- #art.deep+.copy h2{text-shadow:0 2px 7px #041617}
-}
 @media(min-width:801px) and (min-height:541px) and (orientation:landscape) and (max-aspect-ratio:7/4){
  #art.boundary img{object-position:4% 78%}
  #art.boundary+.copy h1{font-size:min(var(--heading),7cqw)}
@@ -278,8 +270,6 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  main{grid-template-columns:1fr;grid-template-rows:27dvh minmax(min-content,1fr)}
  article{--pad:4vw;--space:clamp(10px,1.2dvh,18px);border-left:0;border-top:1px solid var(--border);overscroll-behavior-y:contain}
  #art{min-height:170px;max-height:68vw}
- #art.complete+.copy{margin-top:0;padding-top:6px}
- #art.complete:after{background:linear-gradient(to top,var(--ink),transparent 11%)}
  #story{font-size:clamp(1rem,2vw,1.3rem)}
  .pin span{font-size:1rem;padding:3px 7px}
  .pin.active span{font-size:1.12rem;padding:5px 10px}
@@ -354,7 +344,7 @@ dialog::backdrop{background:#011416bc;backdrop-filter:blur(6px)}
  .pin[aria-label="Panchavati"]:not(.west) span{margin-top:15px}
  article{border:0;border-top:1px solid var(--border);overscroll-behavior-y:contain}
  #art{min-height:118px}
- #art:after{background:linear-gradient(to top,var(--ink) 2px,#082525be 16%,transparent 52%)}
+ #art:after{background:linear-gradient(to top,var(--ink) 4px,#082525be 16%,transparent 52%)}
  #art i{top:10px;right:12px;width:32px;height:32px;padding:7px}
  .copy{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(6px,1dvh,12px) 8px;margin-top:-46px;padding-bottom:clamp(10px,1.65dvh,20px)}
  .copy>*{grid-column:1/-1}
@@ -598,7 +588,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 /* The cover is a full-bleed frontispiece, outside the numbered atlas. */
 .cover{--inset:clamp(24px,5vw,105px);--base:clamp(27px,5.6dvh,90px)}
 .cover :is(header,.map-panel,.map-key,#progress,#previous,#position,#castRow,#swipeHint){display:none!important}
-.cover:not(.epilogue) .cover-library-back{
+.cover .cover-library-back{
   display:inline-flex;position:fixed;top:max(18px,env(safe-area-inset-top));left:var(--inset);z-index:5;
   padding:7px 14px;background:#061e1fd6;backdrop-filter:blur(8px);border-color:#efc88066;color:#f8e8cd;
 }
@@ -670,7 +660,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 .epilogue main footer{right:0;left:0;bottom:var(--end-base);display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
 .epilogue main footer #next,.epilogue main footer #resume{flex:none;min-width:0;min-height:var(--end-button);padding-block:0}
 .epilogue main footer #previous{
-  display:grid!important;position:fixed;top:18px;left:18px;width:39px;height:39px;min-height:0;border-radius:50%;
+  display:grid!important;position:fixed;top:calc(max(18px,env(safe-area-inset-top)) + 46px);left:var(--inset);width:39px;height:39px;min-height:0;border-radius:50%;
   color:var(--paper);background:#091c1bc9;border:1px solid #ffe6b576
 }
 .epilogue main footer #previous:hover{color:var(--gold);border-color:currentColor}
@@ -719,7 +709,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
   .epilogue .copy h2{font-size:1.15rem}
   .epilogue #story{max-width:105ch;font-size:.885rem;line-height:1.24;margin-top:2px}
   .epilogue main footer #next,.epilogue main footer #resume{font-size:.9rem}
-  .epilogue main footer #previous{top:8px;left:10px;width:32px;height:32px}
+  .epilogue main footer #previous{width:32px;height:32px}
 }
 @media (orientation:landscape) and (max-height:455px){
   .epilogue .eyebrow{display:none}
@@ -756,6 +746,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 #paintingCaption strong{font:600 clamp(1.1rem,2vw,1.5rem)/1.2 var(--serif);color:var(--paper)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+:root{--reader-title:clamp(1.95rem,min(.85rem + 2vw,4.4dvh),3.1rem)}
 /* Match the day heading in Kurukshetra. Keep the original cover grid. */
 .cover .episode-heading{display:contents}
 :root:not(.cover) .episode-heading{
@@ -763,7 +754,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
  text-shadow:0 2px 8px #020d16,0 0 18px #020d16;
 }
 :root:not(.cover) #place{
- font:600 clamp(1.95rem,min(.85rem + 2vw,4.4dvh),3.1rem)/1.06 var(--serif);
+ font:600 var(--reader-title)/1.06 var(--serif);
  letter-spacing:-.022em;flex:none;
 }
 :root:not(.cover) #title{

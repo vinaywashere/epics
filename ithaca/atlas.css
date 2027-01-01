@@ -72,8 +72,6 @@ article.dragging .episode-body{transition:none;transform:translateY(var(--drag-y
 @keyframes copyFade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #art:hover i{color:var(--gold);border-color:currentColor}
 #art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),#08121f75 18%,transparent 42%);pointer-events:none}
-#art.complete:after{background:linear-gradient(to top,var(--ink),transparent 8%)}
-#art.complete+.copy{margin-top:0;padding-top:6px}
 #art i{position:absolute;top:18px;right:18px;border:1px solid #f5daa076;background:#06111fc2;border-radius:50%;padding:9px;width:37px;height:37px;color:var(--paper)}
 
 .copy{padding:0 var(--pad) 22px;position:relative;margin-top:-10px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(9px,1.55vh,20px);flex:none}
@@ -226,13 +224,12 @@ dialog::backdrop{background:#030a14c2;backdrop-filter:blur(6px)}
  article{
   --heading:clamp(2.85rem,min(5.6vw,8.2dvh),5.8rem);
   --space:clamp(9px,1.45dvh,20px);
-  --overlap:calc(var(--heading) + var(--space) * 2 + 1.25rem);
+  /* Keep the caption on the fade and start the story below the image. */
+  --overlap:calc(var(--reader-title) + var(--space) * 2 + 1rem);
   position:relative;container-type:inline-size;
  }
  #art{max-height:72cqw;min-height:calc(var(--overlap) + 90px)}
- #art.complete+.copy{margin-top:calc(-1 * (var(--overlap) + var(--extra,0px)));padding-top:0}
- #art.complete:after{background:linear-gradient(to top,var(--ink),transparent 8%),radial-gradient(ellipse 43% calc(var(--overlap)*1.85 + var(--extra,0px)) at bottom left,#061120ff 19%,#061120d4 52%,transparent)}
- #art:after{background:linear-gradient(to top,var(--ink) 2px,#08121fe0 calc(var(--overlap) * .45),#06101c8c var(--overlap),transparent calc(var(--overlap) * 1.85))}
+ #art:after{background:linear-gradient(to top,var(--ink) 4px,#08121fe0 calc(var(--overlap) * .45),#06101c8c var(--overlap),transparent calc(var(--overlap) * 1.85))}
  .copy{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;margin-top:calc(-1 * var(--overlap));gap:var(--space) 14px;padding-bottom:clamp(16px,2.65dvh,36px)}
  .copy>*{grid-column:1/-1}
  .eyebrow{position:relative;text-shadow:0 1px 6px #030a14,0 0 14px #030a14;color:#f5daa0}
@@ -255,8 +252,6 @@ dialog::backdrop{background:#030a14c2;backdrop-filter:blur(6px)}
  main{grid-template-columns:1fr;grid-template-rows:27dvh minmax(min-content,1fr)}
  article{--pad:4vw;--space:clamp(10px,1.2dvh,18px);border-left:0;border-top:1px solid var(--border);overscroll-behavior-y:contain}
  #art{min-height:170px;max-height:68vw}
- #art.complete+.copy{margin-top:0;padding-top:6px}
- #art.complete:after{background:linear-gradient(to top,var(--ink),transparent 11%)}
  #story{font-size:clamp(1rem,2vw,1.3rem)}
 }
 @container (max-width:565px){
@@ -309,7 +304,7 @@ dialog::backdrop{background:#030a14c2;backdrop-filter:blur(6px)}
  .pin.active:before{width:11px;height:11px;border-width:3px}
  article{border:0;border-top:1px solid var(--border);overscroll-behavior-y:contain}
  #art{min-height:118px}
- #art:after{background:linear-gradient(to top,var(--ink) 2px,#08121fc2 16%,transparent 52%)}
+ #art:after{background:linear-gradient(to top,var(--ink) 4px,#08121fc2 16%,transparent 52%)}
  #art i{top:10px;right:12px;width:32px;height:32px;padding:7px}
  .copy{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(6px,1dvh,12px) 8px;margin-top:-46px;padding-bottom:clamp(10px,1.65dvh,20px)}
  .copy>*{grid-column:1/-1}
@@ -466,7 +461,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 /* Full-bleed Welcome Cover & Epilogue Frontispiece */
 .cover{--inset:clamp(24px,5vw,105px);--base:clamp(27px,5.6dvh,90px)}
 .cover :is(header,.map-panel,.map-key,#progress,#previous,#position,#castRow,#swipeHint){display:none!important}
-.cover:not(.epilogue) .cover-library-back{
+.cover .cover-library-back{
   display:inline-flex;position:fixed;top:max(18px,env(safe-area-inset-top));left:var(--inset);z-index:5;
   padding:7px 14px;background:#061221d6;backdrop-filter:blur(8px);border-color:#e2bd7866;color:#f6efe2;
 }
@@ -540,7 +535,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
 .epilogue main footer{right:0;left:0;bottom:var(--end-base);display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
 .epilogue main footer #next,.epilogue main footer #resume{flex:none;min-width:0;min-height:var(--end-button);padding-block:0}
 .epilogue main footer #previous{
-  display:grid!important;position:fixed;top:18px;left:18px;width:39px;height:39px;min-height:0;border-radius:50%;
+  display:grid!important;position:fixed;top:calc(max(18px,env(safe-area-inset-top)) + 46px);left:var(--inset);width:39px;height:39px;min-height:0;border-radius:50%;
   color:var(--paper);background:#071424c9;border:1px solid #f5daa076
 }
 .epilogue main footer #previous:hover{color:var(--gold);border-color:currentColor}
@@ -597,6 +592,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
   .epilogue #art:after{background:linear-gradient(to top,var(--ink),#050e1aeb 36%,#050e1a99 65%,transparent 86%)}
 }
 
+:root{--reader-title:clamp(1.95rem,min(.85rem + 2vw,4.4dvh),3.1rem)}
 /* Match the day heading in Kurukshetra. Keep the original cover grid. */
 .cover .episode-heading{display:contents}
 :root:not(.cover) .episode-heading{
@@ -604,7 +600,7 @@ main:has(> footer) #tools button+button{border-bottom:1px solid var(--border)}
  text-shadow:0 2px 8px #020d16,0 0 18px #020d16;
 }
 :root:not(.cover) #place{
- font:600 clamp(1.95rem,min(.85rem + 2vw,4.4dvh),3.1rem)/1.06 var(--serif);
+ font:600 var(--reader-title)/1.06 var(--serif);
  letter-spacing:-.022em;flex:none;
 }
 :root:not(.cover) #title{
