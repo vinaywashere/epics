@@ -65,7 +65,34 @@ const cast = {
 }
 
 function artFile(id) {
-  return id + '.webp'
+  return id + '.webp?v=2'
+}
+
+const paintingDescriptions = {
+  ismarus: 'Odysseus signals a retreat through the surf as mounted warriors charge down a poppy-covered ridge.',
+  lotus: 'A sailor closes his eyes over a pink lotus while Odysseus drags another man toward the ships.',
+  cyclops: 'A tiny Odysseus offers wine to the one-eyed giant crouched among sheep in a firelit cave.',
+  winds: 'A white spiral of wind erupts from the opened bag while Odysseus sleeps on deck.',
+  giants: 'A giant raises a boulder above the fleet trapped in a narrow turquoise harbor.',
+  circe: 'Circe points her wand at Odysseus across a table surrounded by swine and flowering vines.',
+  underworld: 'Odysseus reaches for the translucent figure of his mother as Tiresias watches over a crimson stream.',
+  sirens: 'Three brightly winged Sirens swoop toward Odysseus, bound to the mast above his rowers.',
+  scylla: 'Scylla strikes from the cliffs as a red-sailed ship skirts a vast whirlpool.',
+  thrinacia: 'Lightning tears the last ship apart behind Odysseus as he clings to floating timber.',
+  calypso: 'Hermes descends into a flowering grotto where Calypso watches Odysseus grieving by the sea.',
+  shroud: 'By lamplight Penelope draws a gold thread from her weaving as the suitors feast behind her.',
+  sparta: 'Menelaus tells Telemachus his story as a sea god and a lion take shape above the palace.',
+  storm: 'Ino reaches down with a white veil toward Odysseus in the breaking waves.',
+  scheria: 'Odysseus hides his tears as the bard plays and the wooden horse looms above the court.',
+  mist: 'Athena parts the mist above a sunlit cove while Odysseus kneels beneath the olives.',
+  reunion: 'Odysseus and Telemachus press their foreheads together outside the swineherd’s hut.',
+  argos: 'The old hound raises his head from the straw as his disguised master hides a tear.',
+  scar: 'Eurycleia looks up from the scar on the stranger’s knee as he signals for silence.',
+  bow: 'The disguised king draws his bow in line with a row of iron axe rings.',
+  hall: 'Odysseus and his son confront the suitors beneath Athena’s blazing shield as a golden cup falls.',
+  bed: 'Penelope embraces Odysseus beneath the olive tree growing through their moonlit chamber.',
+  orchard: 'Odysseus holds his elderly father’s hands beneath branches laden with fruit.',
+  peace: 'Athena intervenes between opposing warriors as lightning strikes the ground.'
 }
 
 function episode(id, place, chapter, title, story, people, book, verses, detail, geoNote = '') {
@@ -73,7 +100,7 @@ function episode(id, place, chapter, title, story, people, book, verses, detail,
     id, place, chapter, title, story,
     people: people.split(' '),
     book, verses, detail, geoNote,
-    image: artFile(id)
+    image: artFile(id), alt: paintingDescriptions[id]
   }
 }
 
