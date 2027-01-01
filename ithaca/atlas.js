@@ -68,24 +68,24 @@ $('compass').innerHTML =
 // Welcome cover sits outside the 24-episode count
 const welcome = {
   id: 'welcome',
-  image: 'welcome.webp',
+  image: artFile('welcome'),
   place: 'troy',
   people: [],
   title: 'Ten years at sea, one shore called home',
   story: 'After ten years of war and the fall of Troy by the Wooden Horse, King Odysseus sets sail with twelve black-prowed ships for Ithaca—only to lose ten more years to Poseidon’s wrath, monsters, sorceresses, and time itself. Follow all twenty-four Books of Homer’s Odyssey across an interactive Mediterranean sea map, from burning Troy to Penelope’s rooted olive-tree bed.',
-  alt: 'Odysseus stands at the prow of a black-hulled Greek galley as twelve ships sail away from burning Troy beneath sunlit storm clouds.'
+  alt: 'Odysseus grips the rigging as Poseidon rises from a towering wave above the fleet.'
 }
 
 // Epilogue sits outside the 24-episode count
 const epilogue = {
   id: 'epilogue',
-  image: 'epilogue.webp',
+  image: artFile('epilogue'),
   place: 'ithaca',
   people: [],
   heading: 'The Inland Oar',
   title: 'Until death comes gently from the sea',
   story: 'Even after peace seals Ithaca in Book XXIV, Tiresias’s prophecy awaits: one day Odysseus must shoulder a wooden oar and walk so far inland that a stranger mistakes it for a winnowing fan, plant it in the earth to reconcile with Poseidon, and grow old in quiet prosperity beside Penelope. Born as oral song among Bronze Age bards and divided into twenty-four Greek Books in Alexandria, the Odyssey endures because every traveler still seeks the smoke rising from home.',
-  alt: 'Odysseus and Penelope stand beneath a gnarled olive tree overlooking the calm Ionian sea beside a weathered ship’s oar planted in the earth.'
+  alt: 'Odysseus carries an oar across his shoulder through golden wheat fields toward the setting sun.'
 }
 
 const sceneAt = i => i === -1 ? welcome : i === journey.length ? epilogue : journey[i]
@@ -287,45 +287,39 @@ $('minus').onclick = () => zoom(1 / 1.4)
 $('reset').onclick = () => fit(true)
 new ResizeObserver(() => fit(false)).observe(map)
 
-// Verified painted face crops from all 26 classical oil paintings (matching Vanvas's portrait technique)
+// Face centers as fractions of each landscape painting, followed by zoom.
 const portraits = {
-  Odysseus: ['welcome', .390, .355, 6.2],
-  Penelope: ['shroud', .338, .335, 6.0],
-  Telemachus: ['orchard', .782, .355, 7.2],
-  Athena: ['mist', .614, .240, 6.8],
-  Polyphemus: ['cyclops', .802, .290, 6.4],
-  Circe: ['circe', .685, .315, 7.2],
-  Tiresias: ['underworld', .642, .265, 7.2],
-  Anticleia: ['underworld', .560, .315, 8.2],
-  Achilles: ['underworld', .762, .225, 7.8],
-  Sirens: ['sirens', .845, .440, 7.0],
-  Scylla: ['scylla', .420, .240, 5.4],
-  Antinous: ['ismarus', .642, .410, 7.8],
-  Calypso: ['calypso', .756, .275, 7.2],
-  Hermes: ['calypso', .342, .120, 7.6],
-  Menelaus: ['sparta', .784, .415, 7.6],
-  Ino: ['storm', .690, .235, 7.4],
-  Demodocus: ['scheria', .262, .425, 7.4],
-  Nausicaa: ['scheria', .466, .455, 9.2],
-  Alcinous: ['scheria', .696, .358, 9.5],
-  Eumaeus: ['reunion', .712, .315, 8.0],
-  Argos: ['argos', .355, .675, 5.8],
-  Eurycleia: ['scar', .338, .305, 6.4],
-  Laertes: ['orchard', .418, .445, 7.0]
+  Odysseus: ['welcome', .36, .38, 6],
+  Penelope: ['shroud', .35, .25, 4],
+  Telemachus: ['reunion', .50, .39, 4],
+  Athena: ['mist', .415, .15, 7],
+  Polyphemus: ['cyclops', .55, .145, 5],
+  Circe: ['circe', .25, .16, 7],
+  Tiresias: ['underworld', .85, .12, 7],
+  Anticleia: ['underworld', .41, .24, 7],
+  Achilles: ['underworld', .21, .13, 8],
+  Sirens: ['sirens', .50, .09, 8],
+  Scylla: ['scylla', .34, .25, 5],
+  Antinous: ['hall', .91, .48, 7],
+  Calypso: ['calypso', .80, .35, 8],
+  Hermes: ['calypso', .54, .15, 9],
+  Menelaus: ['sparta', .40, .44, 6],
+  Ino: ['storm', .64, .14, 7],
+  Demodocus: ['scheria', .12, .22, 5],
+  Eumaeus: ['reunion', .91, .25, 10],
+  Argos: ['argos', .34, .61, 4],
+  Eurycleia: ['scar', .36, .25, 5],
+  Laertes: ['orchard', .30, .35, 5]
 }
 
-// Greek bronze coin medallions (5 cols x 3 rows in medallions.webp) for unseen cosmic Olympians (Poseidon, Zeus, Helios, Aeolus)
-const medallionNames = [
-  'Poseidon', 'Zeus', 'Hermes', 'Helios', 'Ino',
-  'Calypso', 'Aeolus', 'Nausicaa', 'Alcinous', 'Menelaus',
-  'Eumaeus', 'Eurycleia', 'Laertes', 'Argos', 'Demodocus'
-]
+// The six standalone portraits form a three-column sheet in reading order.
+const medallionNames = ['Poseidon', 'Zeus', 'Helios', 'Aeolus', 'Nausicaa', 'Alcinous']
 const miniatures = {}
 medallionNames.forEach((name, idx) => {
-  const col = idx % 5
-  const row = Math.floor(idx / 5)
-  miniatures[name] = 'background-image:url(medallions.webp);background-size:500% 300%;background-position:' +
-    (col * 25) + '% ' + (row * 50) + '%'
+  const col = idx % 3
+  const row = Math.floor(idx / 3)
+  miniatures[name] = 'background-image:url(medallions.webp?v=2);background-size:300% 200%;background-position:' +
+    (col * 50) + '% ' + (row * 100) + '%'
 })
 
 function portraitStyle(name) {
@@ -333,7 +327,8 @@ function portraitStyle(name) {
   if (!portrait) return miniatures[name] || ''
   const [id, x, y, k] = portrait
   const px = (x * k - .5) / (k - 1) * 100
-  const py = (y * k / 2 - .5) / (k / 2 - 1) * 100
+  const height = k * 9 / 16
+  const py = Math.max(0, Math.min(100, (y * height - .5) / (height - 1) * 100))
   return 'background-image:url(thumb-' + artFile(id) + ');background-size:' + k * 100 + '% auto;background-position:' + px + '% ' + py + '%'
 }
 
@@ -348,12 +343,12 @@ function locationName(row) { return places[row.place][0] }
 // Focal points tuned for widescreen desktop & narrow mobile framing
 const focusPoints = {
   welcome: [44, 34], epilogue: [56, 36],
-  ismarus: [55, 42], lotus: [40, 38], cyclops: [58, 32], winds: [48, 36],
-  giants: [50, 34], circe: [50, 30], underworld: [56, 28], sirens: [48, 32],
+  ismarus: [55, 42], lotus: [32, 25], cyclops: [55, 0], winds: [48, 36],
+  giants: [50, 34], circe: [48, 10], underworld: [56, 28], sirens: [45, 0],
   scylla: [44, 28], thrinacia: [52, 42], calypso: [52, 34], shroud: [42, 30],
-  sparta: [52, 36], storm: [54, 36], scheria: [48, 40], mist: [52, 30],
-  reunion: [48, 32], argos: [46, 38], scar: [44, 34], bow: [44, 34],
-  hall: [46, 32], bed: [58, 34], orchard: [44, 34], peace: [52, 32]
+  sparta: [52, 36], storm: [54, 16], scheria: [48, 40], mist: [42, 8],
+  reunion: [48, 32], argos: [46, 38], scar: [50, 8], bow: [44, 34],
+  hall: [46, 32], bed: [43, 12], orchard: [44, 34], peace: [52, 32]
 }
 
 // Chapter boundary ticks on interactive progress rail

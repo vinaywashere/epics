@@ -81,9 +81,9 @@ window.EPICS_LIBRARY = {
       tagline: 'Ten years at sea, one shore called home.',
       meta: '24 Episodes · Sea Atlas',
       href: '/ithaca/',
-      image: '/ithaca/welcome.webp',
-      alt: 'Odysseus stands at the prow of a black-hulled Greek galley as twelve ships sail away from burning Troy across golden dawn waves.',
-      objectPosition: '46% 34%',
+      image: '/ithaca/welcome.webp?v=2',
+      alt: 'Odysseus grips the rigging as Poseidon rises from a towering wave above the fleet.',
+      objectPosition: '43% 34%',
       /* Authentic Ithaca Aegean ultramarine, wine-dark navy & terracotta-gold palette (ithaca/atlas.css) */
       theme: {
         bgTop: '#132a46',
