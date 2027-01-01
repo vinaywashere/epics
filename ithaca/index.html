@@ -32,13 +32,13 @@
       const link = document.createElement('link')
       link.rel = 'preload'
       link.as = 'image'
-      link.href = 'mediterranean.webp'
+      link.href = 'mediterranean.webp?v=2'
       document.head.append(link)
     }
   </script>
-  <link rel="stylesheet" href="atlas.css?v=3">
-  <script defer src="journey.js?v=2"></script>
-  <script defer src="atlas.js?v=4"></script>
+  <link rel="stylesheet" href="atlas.css?v=4">
+  <script defer src="journey.js?v=3"></script>
+  <script defer src="atlas.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -54,7 +54,7 @@
       </button>
     </div>
     <nav aria-label="Explore">
-      <button id="routeTab" aria-current="page" title="Fit full sea chart"><i data-icon="map"></i>Sea Map</button>
+      <button id="routeTab" aria-current="page" title="Reset sea chart"><i data-icon="map"></i>Sea Map</button>
       <button id="timeline"><i data-icon="list"></i>24 Episodes</button>
       <button id="characters"><i data-icon="people"></i>Cast</button>
       <button id="about" aria-label="About Ithaca" title="About Ithaca"><i data-icon="info"></i></button>
@@ -70,18 +70,18 @@
         <div id="compass" aria-hidden="true"></div>
         <div class="legend"><span>Odysseus</span><span>Telemachus</span></div>
       </div>
-      <section id="map" aria-label="Mediterranean sea map of the Odyssey" tabindex="0">
+      <section id="map" aria-label="Illustrated story map of the Odyssey" tabindex="0">
         <div id="world">
           <svg id="route" viewBox="0 0 1100 550" aria-hidden="true">
-            <path id="outbound" d="M924 178 Q882 145 822 138 C762 215 748 386 675 432 C588 486 498 492 415 470 Q378 392 364 315 L342 264 C398 286 462 308 488 308 C432 266 368 232 342 264 Q276 180 242 92 Q296 128 338 174 C246 138 156 108 82 88 C184 148 284 190 392 224 Q344 238 298 250 L282 315 C208 308 152 256 118 198 C242 204 422 184 565 198 Q562 262 522 315"/>
-            <path id="returning" d="M522 315 Q612 316 692 336 Q618 362 522 315"/>
+            <path id="outbound" d="M1000 114 Q884 150 780 107 C694 200 923 390 768 470 Q650 529 550 475 Q389 437 320 260 Q402 165 320 100 Q428 146 560 102 C450 146 207 159 93 104 Q267 350 543 277 Q496 426 325 461 Q209 520 110 461 Q40 356 94 275 C277 364 572 345 748 276 Q860 349 1000 468"/>
+            <path id="returning" d="M1000 468 Q910 376 993 271 Q1068 375 1000 468"/>
           </svg>
           <div id="markers"></div>
         </div>
       </section>
       <div id="tools">
         <button aria-label="Zoom out" title="Zoom out" id="minus"><i data-icon="minus"></i></button>
-        <button aria-label="Full sea chart" title="Full sea chart" id="reset"><i data-icon="fit"></i></button>
+        <button aria-label="Reset sea chart" title="Reset sea chart" id="reset"><i data-icon="fit"></i></button>
         <button aria-label="Zoom in" title="Zoom in" id="plus"><i data-icon="plus"></i></button>
       </div>
     </div>
@@ -90,8 +90,10 @@
         <button aria-haspopup="dialog" id="art" aria-label="Enlarge painting"><img id="painting" alt="" fetchpriority="high"><i data-icon="expand"></i></button>
         <div class="copy" aria-live="polite">
           <div class="eyebrow" id="era"></div>
-          <h1 id="place"></h1>
-          <h2 id="title"></h2>
+          <div class="episode-heading">
+            <h1 id="place"></h1>
+            <h2 id="title"></h2>
+          </div>
           <p id="story"></p>
           <div id="castRow"></div>
         </div>

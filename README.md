@@ -15,11 +15,15 @@ The server mounts `landing/` at the root, `dist/` at `/vanvas/`, `kurukshetra/` 
 
 ## Ithaca · The Odyssey
 
-Explore all 24 Books of Homer's *Odyssey* across 24 fully illustrated classical oil-painting episodes, a painted interactive Mediterranean & Mythic Sea map (`mediterranean.webp`), dual SVG sea routes (Odysseus's ten-year voyage and Telemachus's search), 27 character & monster profiles, a timeline with 4-act filters, and a 26-painting fullscreen viewer. Open [The Cyclops](http://127.0.0.1:8080/ithaca/#cyclops), [The Great Bow](http://127.0.0.1:8080/ithaca/#bow), or the [Epilogue](http://127.0.0.1:8080/ithaca/#epilogue) directly.
+Explore all 24 Books of Homer's *Odyssey* across 24 fully illustrated classical oil-painting episodes, an illustrated story map (`mediterranean.webp`), dual SVG sea routes (Odysseus's ten-year voyage and Telemachus's search), 27 character & monster profiles, a timeline with 4-act filters, and a 26-painting fullscreen viewer. Open [The Cyclops](http://127.0.0.1:8080/ithaca/#cyclops), [The Great Bow](http://127.0.0.1:8080/ithaca/#bow), or the [Epilogue](http://127.0.0.1:8080/ithaca/#epilogue) directly.
+
+The map places 15 landmarks on an imaginary archipelago. The map uses the 1100 × 550 coordinate system shared by the stops in `ithaca/journey.js` and the routes in `ithaca/index.html`. Keep them aligned when replacing `mediterranean.webp`. Test panning, zoom, reset and the selected label on mobile, especially at Pylos and Ithaca.
 
 The cover, 24 episodes and inland-oar finale use original AI-generated paintings based on the story text. Each 1672 × 941 WebP has a 576-pixel-wide `thumb-` companion. Keep the scene descriptions in `journey.js`, the focal points and face crops in `atlas.js`, and the six standalone portraits in `medallions.webp` aligned. The cover also supplies the library card and 1200 × 630 social preview. Bump image query versions in the scripts, preloads and landing card together when replacing cached artwork. Restore those references and their assets together for rollback.
 
 ## Kurukshetra · The Mahabharata
+
+The daily subtitles, summaries and four dialogue lines per day live in `kurukshetra/chronicle.js`. The dialogue is a dramatic retelling. Check the ribbon at laptop height and open **Voices** on mobile.
 
 Use the expand button on the cover, a day painting or the epilogue to view the complete illustration. The left and right arrows move through all 20 scenes. Escape closes the viewer. To check navigation, open [Day 13](http://127.0.0.1:8080/kurukshetra/#day-13), reload, open **Cast**, then visit the [epilogue](http://127.0.0.1:8080/kurukshetra/#epilogue). Check the artwork and text at phone and desktop widths.
 

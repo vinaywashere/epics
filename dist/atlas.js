@@ -530,6 +530,7 @@ function showEpisode(i, focus=false, swipeDir=null) {
   firstRender = false
 
   const [x,y]=focusPoints[row.id]||[50,21]
+  $('art').style.setProperty('--painting', 'url("' + row.image + '")')
   $('art').style.setProperty('--focus',x+'% '+y+'%')
   $('art').classList.toggle('boundary',row.id==='rekha')
   $('art').classList.toggle('complete',lowDetails.has(row.id))
