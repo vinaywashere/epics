@@ -1634,12 +1634,14 @@ dialog::backdrop {
     font-size: 0.92rem;
   }
   .next-btn {
-    width: clamp(20rem, 27vw, 27rem);
+    inline-size: 17rem;
+    max-inline-size: 100%;
     flex: none;
     justify-content: space-between;
+    gap: 0.65rem;
     font-size: 0.96rem;
-    min-height: 2.75rem;
-    padding: 0.6rem 1.25rem;
+    min-block-size: 2.75rem;
+    padding: 0.6rem 1.2rem;
   }
   .next-btn span {
     min-width: 0;
