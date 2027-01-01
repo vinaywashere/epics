@@ -53,24 +53,24 @@
 
   // Day-by-day Tactical Attrition (Pandava out of 7, Kaurava out of 11) & Dharma War-Code Ledger
   const DAY_TACTICAL = [
-    { p: 6.7, k: 10.8, broken: false, code: 'War Code Intact · Dawn Blessings Given', glyph: 'wedge' },
-    { p: 6.4, k: 10.1, broken: false, code: 'War Code Intact · Krauncha Pierces Garuda', glyph: 'wings' },
-    { p: 6.0, k: 9.5,  broken: true,  code: 'First Tremor · Krishna Nearly Breaks His Non-Combat Vow', glyph: 'crescent' },
-    { p: 5.7, k: 8.7,  broken: false, code: 'Fierce Mace & Elephant Combat · 8 Kaurava Princes Fall', glyph: 'ring' },
-    { p: 5.3, k: 8.1,  broken: false, code: 'Attrition Across Flanks · Satyaki’s Ten Sons Fall', glyph: 'jaws' },
-    { p: 4.9, k: 7.5,  broken: false, code: 'Formations Dissolve Into Close-Quarters Melee', glyph: 'wings' },
-    { p: 4.6, k: 6.9,  broken: false, code: 'Mandala Ring Holds · Virata’s Son Shankha Slain', glyph: 'ring' },
-    { p: 4.2, k: 6.1,  broken: false, code: 'Iravan Falls · 17 Kaurava Brothers Slain by Bhima', glyph: 'shield' },
-    { p: 3.8, k: 5.6,  broken: false, code: 'Midnight Truce · Bhishma Reveals His Own Defeat', glyph: 'star' },
-    { p: 3.5, k: 4.9,  broken: true,  code: 'Rule Bent · Arjuna Fires From Behind Non-Target Shikhandi', glyph: 'wedge' },
-    { p: 3.2, k: 4.4,  broken: false, code: 'Drona Commands · Karna Enters the Field', glyph: 'wings' },
-    { p: 2.9, k: 3.8,  broken: false, code: 'Krishna Absorbs the Infallible Vaishnavastra', glyph: 'crescent' },
-    { p: 2.5, k: 3.3,  broken: true,  code: 'Code Shattered · Six Commanders Slay Unarmed Abhimanyu', glyph: 'chakra' },
-    { p: 1.9, k: 2.1,  broken: true,  code: 'Sunset Code Broken · First Torchlit Night Battle', glyph: 'lotus' },
-    { p: 1.4, k: 1.5,  broken: true,  code: 'Truth Compromised · Unarmed Drona Slain in Meditation', glyph: 'lotus' },
-    { p: 1.0, k: 1.0,  broken: false, code: 'Karna Spares Four Pandavas to Honor Kunti’s Secret', glyph: 'jaws' },
-    { p: 0.6, k: 0.4,  broken: true,  code: 'Code Broken · Karna Struck Down Beside Mired Wheel', glyph: 'sun' },
-    { p: 0.1, k: 0.05, broken: true,  code: 'Final Breaches · Thigh Strike & Midnight Camp Raid', glyph: 'star' },
+    { p: 6.7, k: 10.8, broken: false, code: 'Krishna guides Arjuna', glyph: 'wedge' },
+    { p: 6.4, k: 10.1, broken: false, code: 'Bhima breaks through', glyph: 'wings' },
+    { p: 6.0, k: 9.5,  broken: true,  code: 'A vow nearly broken', glyph: 'crescent' },
+    { p: 5.7, k: 8.7,  broken: false, code: 'Eight brothers fall', glyph: 'ring' },
+    { p: 5.3, k: 8.1,  broken: false, code: 'The lines hold', glyph: 'jaws' },
+    { p: 4.9, k: 7.5,  broken: false, code: 'The ranks break up', glyph: 'wings' },
+    { p: 4.6, k: 6.9,  broken: false, code: 'Shankha falls', glyph: 'ring' },
+    { p: 4.2, k: 6.1,  broken: false, code: 'Illusions spread fear', glyph: 'shield' },
+    { p: 3.8, k: 5.6,  broken: false, code: 'The fighting pauses', glyph: 'star' },
+    { p: 3.5, k: 4.9,  broken: true,  code: 'Both sides stop fighting', glyph: 'wedge' },
+    { p: 3.2, k: 4.4,  broken: false, code: 'Karna joins the fight', glyph: 'wings' },
+    { p: 2.9, k: 3.8,  broken: false, code: 'A weapon turns to flowers', glyph: 'crescent' },
+    { p: 2.5, k: 3.3,  broken: true,  code: 'Many attack one', glyph: 'chakra' },
+    { p: 1.9, k: 2.1,  broken: true,  code: 'Fighting goes on at night', glyph: 'lotus' },
+    { p: 1.4, k: 1.5,  broken: true,  code: 'An unarmed teacher dies', glyph: 'lotus' },
+    { p: 1.0, k: 1.0,  broken: false, code: 'Nakula walks free', glyph: 'jaws' },
+    { p: 0.6, k: 0.4,  broken: true,  code: 'Karna asks for time', glyph: 'sun' },
+    { p: 0.1, k: 0.05, broken: true,  code: 'A blow below the waist', glyph: 'star' },
   ];
 
   function vyuhaSvg(kind) {
@@ -297,8 +297,8 @@
     const kPct = ((tac.k / 18) * 100).toFixed(1);
     const surviveLabel =
       day.day === 18
-        ? '11 Survivors Remain'
-        : `${(tac.p + tac.k).toFixed(1)} / 18 Akshauhinis Standing`;
+        ? '11 survivors'
+        : `${(tac.p + tac.k).toFixed(1)} of 18 divisions left`;
     $('attritionMeter').innerHTML = `
       <div class="attrition-label">
         <span>Commander · ${escapeHtml(day.commander)}</span>
@@ -310,7 +310,7 @@
       </div>
     `;
 
-    $('dialogueRevealBtn').querySelector('span').textContent = 'Step Lines';
+    $('dialogueRevealBtn').querySelector('span').textContent = 'One line at a time';
 
     renderDialogueList(day, $('dialogueList'));
     $('dialogueList').scrollTop = 0;
@@ -320,6 +320,7 @@
     $('dayEyebrow').textContent = `${day.parva} · Day ${String(day.day).padStart(2, '0')}`;
     $('dayCitation').textContent = day.citation;
     $('dayTitle').textContent = day.title;
+    $('daySubtitle').textContent = day.subtitle;
     $('dayGist').textContent = day.gist;
 
     $('castRow').innerHTML = day.people
@@ -486,7 +487,7 @@
             const matching = DATA.days.filter((d) => {
               if (d.phase !== pIdx) return false;
               if (!q) return true;
-              const hay = `${d.day} ${d.title} ${d.gist} ${d.vyuha} ${d.commander} ${d.people.join(' ')}`.toLowerCase();
+              const hay = `${d.day} ${d.title} ${d.subtitle} ${d.gist} ${d.vyuha} ${d.commander} ${d.people.join(' ')}`.toLowerCase();
               return hay.includes(q);
             });
             if (!matching.length) return '';
@@ -731,7 +732,7 @@
       dialogueStepCount += 1;
       $('dialogueRevealBtn').querySelector('span').textContent =
         dialogueStepCount >= day.dialogue.length
-          ? 'Step Lines'
+          ? 'One line at a time'
           : `Line ${dialogueStepCount} / ${day.dialogue.length}`;
     }
     renderDialogueList(day, $('dialogueList'));

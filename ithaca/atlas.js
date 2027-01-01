@@ -72,7 +72,7 @@ const welcome = {
   place: 'troy',
   people: [],
   title: 'Ten years at sea, one shore called home',
-  story: 'After ten years of war and the fall of Troy by the Wooden Horse, King Odysseus sets sail with twelve black-prowed ships for Ithaca—only to lose ten more years to Poseidon’s wrath, monsters, sorceresses, and time itself. Follow all twenty-four Books of Homer’s Odyssey across an interactive Mediterranean sea map, from burning Troy to Penelope’s rooted olive-tree bed.',
+  story: 'The war at Troy is over. Odysseus sets out for Ithaca with twelve ships, eager to see his wife Penelope and the son he left as a baby. It will take him ten years to get there. Follow his voyage on the story map, and see what happens when his son sets out to find him.',
   alt: 'Odysseus grips the rigging as Poseidon rises from a towering wave above the fleet.'
 }
 
@@ -84,7 +84,7 @@ const epilogue = {
   people: [],
   heading: 'The Inland Oar',
   title: 'Until death comes gently from the sea',
-  story: 'Even after peace seals Ithaca in Book XXIV, Tiresias’s prophecy awaits: one day Odysseus must shoulder a wooden oar and walk so far inland that a stranger mistakes it for a winnowing fan, plant it in the earth to reconcile with Poseidon, and grow old in quiet prosperity beside Penelope. Born as oral song among Bronze Age bards and divided into twenty-four Greek Books in Alexandria, the Odyssey endures because every traveler still seeks the smoke rising from home.',
+  story: 'Odysseus has one more journey to make. Tiresias told him to carry an oar inland until someone mistakes it for a tool for tossing grain. There, among people who have never seen the sea, he must plant the oar in the ground and make peace with Poseidon. Only then can he return to Penelope and grow old at home.',
   alt: 'Odysseus carries an oar across his shoulder through golden wheat fields toward the setting sun.'
 }
 
@@ -98,22 +98,20 @@ let mapWidth, mapHeight
 const pins = new Map()
 const { width: artWidth, height: artHeight } = $('route').viewBox.baseVal
 
-// Place labels on the less crowded side of each Mediterranean waypoint
-const west = new Set(['ismarus', 'troy', 'laestrygonians', 'strait', 'thrinacia', 'pylos'])
-const offsets = {
-  troy: -6, ismarus: -8, lotus: 6, cyclops: 8, aeolia: -8,
-  laestrygonians: 6, aeaea: -6, underworld: 6, sirens: -4,
-  strait: -8, thrinacia: 10, ogygia: 6, pylos: 8, scheria: -6, ithaca: 10
-}
-
 for (const [id, [name, x, y]] of Object.entries(places)) {
   const pin = document.createElement('button')
-  pin.className = 'pin' + (west.has(id) ? ' west' : '')
+  pin.className = 'pin'
+  pin.dataset.place = id
   pin.style.left = x / artWidth * 100 + '%'
   pin.style.top = y / artHeight * 100 + '%'
-  pin.style.setProperty('--dy', (offsets[id] || 0) + 'px')
   pin.innerHTML = '<span>' + name + '</span>'
   pin.setAttribute('aria-label', name)
+  pin.onfocus = () => {
+    if (!pin.matches(':focus-visible')) return
+    // Keep keyboard focus on the chart, including stops beyond the viewport.
+    map.scrollLeft = map.scrollTop = 0
+    centreMarker(id)
+  }
   pin.onclick = () => openPlace(id)
   pins.set(id, pin)
   $('markers').append(pin)
@@ -132,74 +130,23 @@ function stopWorldAnimation() {
   clearTimeout(animTimer)
   world.classList.remove('animating')
 }
-function clampVisiblePinLabels() {
-  const mRect = map.getBoundingClientRect()
-  if (!mRect.width) return
-  const pad = 6
-  for (const pin of pins.values()) {
-    const label = pin.firstElementChild
-    label.style.setProperty('--edge-x', '0px')
-    label.style.setProperty('--edge-y', '0px')
-    if (pin.hidden) continue
-    const lRect = label.getBoundingClientRect()
-    if (!lRect.width) continue
-    let shiftX = 0, shiftY = 0
-    if (lRect.left < mRect.left + pad) shiftX = (mRect.left + pad) - lRect.left
-    else if (lRect.right > mRect.right - pad) shiftX = (mRect.right - pad) - lRect.right
-    if (lRect.top < mRect.top + pad) shiftY = (mRect.top + pad) - lRect.top
-    else if (lRect.bottom > mRect.bottom - pad) shiftY = (mRect.bottom - pad) - lRect.bottom
-    if (Math.abs(shiftX) > 0.5) label.style.setProperty('--edge-x', Math.round(shiftX) + 'px')
-    if (Math.abs(shiftY) > 0.5) label.style.setProperty('--edge-y', Math.round(shiftY) + 'px')
-  }
-}
-
 function drawMap() {
   const width = mapWidth * scale
   const height = mapHeight * scale
-  const marginX = map.clientWidth - width
-  const marginY = map.clientHeight - height
-  mapX = marginX > 0 ? marginX / 2 : clamp(mapX, marginX, 0)
-  mapY = marginY > 0 ? marginY * .446 : clamp(mapY, marginY, 0)
-  world.classList.toggle('framed', marginX > 1)
-  world.classList.toggle('extended', marginY > 0)
+  mapX = clamp(mapX, map.clientWidth - width, 0)
+  mapY = clamp(mapY, map.clientHeight - height, 0)
   world.style.width = width + 'px'
   world.style.height = height + 'px'
   world.style.transform = 'translate(' + mapX + 'px,' + mapY + 'px)'
 
   const active = sceneAt(current).place
-  const overview = height < 340 || map.clientWidth < 260 || scale < 1.8
-  map.classList.toggle('overview', overview)
-  map.classList.toggle('full-route', scale === 1)
-  map.classList.toggle('mini', height < 240)
-  map.classList.toggle('tiny', height < 190)
-
   for (const [key, pin] of pins) {
     const selected = key === active
     pin.classList.toggle('active', selected)
     pin.setAttribute('aria-pressed', selected)
-    pin.hidden = !selected && key === 'troy' && current >= 0 && scale < 1.5
-    const x = mapX + width * places[key][1] / artWidth
-    const nearRight = x > map.clientWidth - 125
-    const nearLeft = x < 125
-    pin.classList.toggle('west', nearRight || (west.has(key) && !nearLeft))
   }
-
-  const pin = pins.get(active)
-  if (pin) {
-    const x = mapX + width * places[active][1] / artWidth
-    const y = mapY + height * places[active][2] / artHeight
-    const room = pin.firstElementChild.offsetWidth + 24
-    const right = map.clientWidth - x - (stacked.matches ? 48 : 0)
-    const left = x - (stacked.matches && y < 58 ? 48 : 0)
-    if (left < room || right < room) pin.classList.toggle('west', left > right)
-    const centered = left < room && right < room
-    pin.classList.toggle('above', centered && y >= 50)
-    pin.classList.toggle('below', centered && y < 50)
-  }
-
   $('minus').disabled = scale <= 1.001
   $('plus').disabled = scale >= 4.99
-  requestAnimationFrame(clampVisiblePinLabels)
 }
 
 function fit(animate = false) {
@@ -207,22 +154,10 @@ function fit(animate = false) {
   if (animate) animateWorld()
   else stopWorldAnimation()
   scale = 1
-  if (desktop.matches) {
-    // Fill 100% of the desktop map panel height edge-to-edge and center on the active stop
-    mapHeight = map.clientHeight
-    mapWidth = mapHeight * artWidth / artHeight
-  } else {
-    // Mobile/portrait: fit the full Mediterranean width cleanly across the map header
-    const fitByW = map.clientWidth * 1.02
-    const fitByH = map.clientHeight * (artWidth / artHeight)
-    mapWidth = Math.max(fitByW, fitByH)
-    mapHeight = mapWidth * artHeight / artWidth
-  }
-  const active = sceneAt(current).place
-  const [, ax, ay] = places[active]
-  mapX = map.clientWidth / 2 - mapWidth * ax / artWidth
-  mapY = map.clientHeight / 2 - mapHeight * ay / artHeight
-  drawMap()
+  // Leave each of the five island groups enough room for a readable label.
+  mapWidth = Math.max(800, map.clientWidth, map.clientHeight * artWidth / artHeight)
+  mapHeight = mapWidth * artHeight / artWidth
+  centreMarker(sceneAt(current).place)
 }
 
 function zoom(factor, x = map.clientWidth / 2, y = map.clientHeight / 2) {
@@ -238,10 +173,14 @@ function zoom(factor, x = map.clientWidth / 2, y = map.clientHeight / 2) {
 function centreOnPlace(zoomTarget = 1.65) {
   if (!map.clientWidth) return
   animateWorld()
-  const [, x, y] = places[sceneAt(current).place]
   scale = Math.max(zoomTarget, scale)
+  centreMarker(sceneAt(current).place)
+}
+
+function centreMarker(id) {
+  const [, x, y] = places[id]
   mapX = map.clientWidth / 2 - mapWidth * scale * x / artWidth
-  mapY = map.clientHeight / 2 - mapHeight * scale * y / artHeight
+  mapY = map.clientHeight / 2 - 12 - mapHeight * scale * y / artHeight
   drawMap()
 }
 
@@ -518,6 +457,7 @@ function showEpisode(i, focus = false, swipeDir = null) {
   firstRender = false
 
   const [x, y] = focusPoints[row.id] || [50, 32]
+  $('art').style.setProperty('--painting', 'url("' + row.image + '")')
   $('art').style.setProperty('--focus', x + '% ' + y + '%')
   $('art').setAttribute('aria-label', 'View full painting · ' + row.title)
 
@@ -665,7 +605,7 @@ function about() {
     (note ? '<p>' + note[0] + '</p><a href="' + note[2] + '" target="_blank" rel="noopener">' + note[1] + '</a>' : '') : ''
   showPanel('About Ithaca · The Odyssey', reference +
     '<h3>All 24 Books of Homer</h3><p>Ancient Alexandrian scholars divided Homer’s Odyssey into 24 Books—one for each letter of the Greek alphabet. This atlas adapts the complete epic across 24 chronological episodes so major arcs films routinely omit—Telemachus’s voyage, the Laestrygonians sinking eleven ships, Achilles and Anticleia in the Underworld, faithful Argos, Eurycleia’s scar, and Book XXIV’s peace—all shine in full.</p>' +
-    '<h3>Reading the sea map</h3><p>Troy, Ismarus, Pylos, Sparta, and Ithaca are real Aegean and Ionian landmarks. Once storms sweep Odysseus past Cape Malea, Homer shifts into mythic waters; pins across the central Mediterranean follow classic 2,500-year-old identifications (Sicily, the Strait of Messina, Aeolian Islands, and Corfu).</p>' +
+    '<h3>Reading the sea map</h3><p>This is a story map. It brings real places such as Troy and Ithaca together with islands from the poem. Drag to explore, zoom in for a closer look, or choose a name to visit its episodes. Gold follows Odysseus. The dashed blue line follows Telemachus.</p>' +
     '<h3>Controls</h3><p>Tap any island pin to view its episodes, click a portrait for a character profile, or tap any painting for the fullscreen 26-plate gallery. On mobile, swipe up or down on the story card; on desktop, use arrow keys or click the progress rail.</p>')
 }
 

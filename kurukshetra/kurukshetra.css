@@ -643,7 +643,7 @@ html.cover:not(.epilogue) #welcomeCover {
   display: flex;
   flex-direction: column;
   gap: 0.28rem;
-  animation: turnIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dialogueFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .dialogue-turn[data-faction="kaurava"] {
   border-left-color: var(--kaurava);
@@ -655,6 +655,7 @@ html.cover:not(.epilogue) #welcomeCover {
 }
 .dialogue-turn.is-dimmed { opacity: 0.25; }
 
+@keyframes dialogueFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes turnIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1904,4 +1905,55 @@ dialog::backdrop {
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.episode-heading {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 1.2vw, 22px);
+}
+#daySubtitle {
+  font: italic 600 clamp(1.26rem, min(.55rem + 1.4vw, 3.1dvh), 2.1rem)/1.12 var(--serif);
+  color: var(--gold);
+  text-wrap: balance;
+}
+@media (max-width: 960px) {
+  .episode-heading { align-items: center; }
+  #daySubtitle { font-size: clamp(1rem, 4.25vw, 1.6rem); }
+}
+@media (max-width: 640px) and (max-height: 760px) {
+  .copy-block { gap: 5px; padding-block: 4px 8px; }
+  #dayGist { line-height: 1.35; }
+  .cast-label, .mobile-dialogue-btn { display: none; } /* Voices remains in the header. */
+  .art-stage, .art-frame { min-height: 0; }
+  .art-stage { flex: 1 1 130px; }
+}
+@media (max-width: 360px) {
+  .wordmark-title { font-size: .85rem; letter-spacing: .035em; }
+  .primary-nav { gap: 7px; }
+  #daySubtitle { font-size: .93rem; }
+  .eyebrow-row { gap: 3px; }
+  #dayGist { font-size: .92rem; }
+}
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
+  .day-article .episode-body { display: grid; grid-template-columns: 40% minmax(0, 1fr); }
+  #daySubtitle { font-size: 1.15rem; }
+  .art-stage { aspect-ratio: auto; max-height: none; }
+  .copy-block { min-width: 0; padding: 8px 14px; margin: 0; gap: 5px; }
+  #dayGist { line-height: 1.3; }
+  .cast-label, .mobile-dialogue-btn { display: none; }
+  .cast-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  body:has(#dayWorkspace:not([hidden])) .wordmark small { display: none; }
+  .primary-nav { gap: 14px; }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .day-article .episode-body { grid-template-columns: 34% minmax(0, 1fr); }
+  .day-article .copy-block { padding-inline: 10px; }
+}
+@media (min-width: 961px) and (max-height: 510px) {
+  .dialogue-stage .dialogue-head, .dialogue-stage .dialogue-foot { padding-block: 3px; }
+  .dialogue-stage .dialogue-scroll { gap: 3px; padding-block: 3px; }
+  .dialogue-stage .dialogue-turn { padding-block: 3px; }
 }
