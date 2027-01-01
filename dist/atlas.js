@@ -355,8 +355,6 @@ const focusPoints={
   mountain:[50,1], duel:[58,21], lament:[40,46], flight:[30,20],
   messenger:[33,43], reunion:[52,72], lamps:[49,17]
 }
-const lowDetails=new Set(['jatayu','throne','simhika','lankini','bow','rekha','hermit','anklets','burning','squirrel','angada','garuda','reunion'])
-const deepFrames=new Set(['jatayu','throne','bow','rekha','angada','burning','garuda'])
 
 // Chapter boundary ticks on the interactive progress rail
 const progressEl = $('progress')
@@ -533,8 +531,6 @@ function showEpisode(i, focus=false, swipeDir=null) {
   $('art').style.setProperty('--painting', 'url("' + row.image + '")')
   $('art').style.setProperty('--focus',x+'% '+y+'%')
   $('art').classList.toggle('boundary',row.id==='rekha')
-  $('art').classList.toggle('complete',lowDetails.has(row.id))
-  $('art').classList.toggle('deep',deepFrames.has(row.id))
   $('art').setAttribute('aria-label','View full painting · '+row.title)
 
   const visible=row.people.slice(0,i===0?2:3)

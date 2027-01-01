@@ -58,8 +58,8 @@ window.KURUKSHETRA_DATA = {
 
   welcome: {
     id: 'welcome',
-    eyebrow: 'Volume II · The Mahabharata',
-    title: 'Welcome to Kurukshetra',
+    eyebrow: 'Welcome to Kurukshetra',
+    title: 'The Mahabharata',
     subtitle: 'Eighteen days that changed a family forever',
     lead:
       'The Pandavas and Kauravas grew up together. Now the cousins face each other on the plain of Kurukshetra. How did a family quarrel bring so many armies here? Follow the events that led to war, then hear the story of each day through imagined conversations between the people who were there.',
