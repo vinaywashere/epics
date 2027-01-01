@@ -1,8 +1,17 @@
 # Epics · Illustrated Interactive Editions
 
+**Live Library:** [https://epics-vinaywashere.cloud.run](https://epics-vinaywashere.cloud.run) — [Vanvas · The Ramayana Atlas](https://epics-vinaywashere.cloud.run/vanvas/) · [Kurukshetra · The Mahabharata](https://epics-vinaywashere.cloud.run/kurukshetra/) · [Ithaca · The Odyssey](https://epics-vinaywashere.cloud.run/ithaca/)
+
+## Run locally
+
 Run `python3 server.py` from the repository root with Python 3.10 or later. Open [Epics](http://127.0.0.1:8080/) to visit [Vanvas](http://127.0.0.1:8080/vanvas/), [Kurukshetra](http://127.0.0.1:8080/kurukshetra/), or [Ithaca](http://127.0.0.1:8080/ithaca/). Set `PORT` to change the default port. The server listens on all interfaces. Run it on a trusted network.
 
 The server mounts `landing/` at the root, `dist/` at `/vanvas/`, `kurukshetra/` at `/kurukshetra/`, and `ithaca/` at `/ithaca/`. Keep all four directories together when hosting the library. All editions reuse the local fonts in `dist/`.
+
+## Adding a new epic
+
+1. Add the epic's self-contained static directory (e.g. `<slug>/`) and mount `"/<slug>"` in `EPIC_MOUNTS` inside `server.py`.
+2. Append the edition and its native `theme` tokens to `EPICS_LIBRARY.catalog` in `landing/catalog.js` and add a matching progressive fallback card in `landing/index.html`.
 
 ## Ithaca · The Odyssey
 
