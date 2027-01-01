@@ -1,8 +1,12 @@
 # Epics · Illustrated Interactive Editions
 
-Run `python3 server.py` from the repository root with Python 3.10 or later. Open [Epics](http://127.0.0.1:8080/) to visit [Vanvas](http://127.0.0.1:8080/vanvas/) or [Kurukshetra](http://127.0.0.1:8080/kurukshetra/). Set `PORT` to change the default port. The server listens on all interfaces. Run it on a trusted network.
+Run `python3 server.py` from the repository root with Python 3.10 or later. Open [Epics](http://127.0.0.1:8080/) to visit [Vanvas](http://127.0.0.1:8080/vanvas/), [Kurukshetra](http://127.0.0.1:8080/kurukshetra/), or [Ithaca](http://127.0.0.1:8080/ithaca/). Set `PORT` to change the default port. The server listens on all interfaces. Run it on a trusted network.
 
-The server mounts `landing/` at the root, `dist/` at `/vanvas/` and `kurukshetra/` at `/kurukshetra/`. Keep all three directories together when hosting the library. Both editions use the local fonts in `dist/`.
+The server mounts `landing/` at the root, `dist/` at `/vanvas/`, `kurukshetra/` at `/kurukshetra/`, and `ithaca/` at `/ithaca/`. Keep all four directories together when hosting the library. All editions reuse the local fonts in `dist/`.
+
+## Ithaca · The Odyssey
+
+Explore all 24 Books of Homer's *Odyssey* across 24 fully illustrated classical oil-painting episodes, a painted interactive Mediterranean & Mythic Sea map (`mediterranean.webp`), dual SVG sea routes (Odysseus's ten-year voyage and Telemachus's search), 27 character & monster profiles, a timeline with 4-act filters, and a 26-painting fullscreen viewer. Open [The Cyclops](http://127.0.0.1:8080/ithaca/#cyclops), [The Great Bow](http://127.0.0.1:8080/ithaca/#bow), or the [Epilogue](http://127.0.0.1:8080/ithaca/#epilogue) directly.
 
 ## Kurukshetra · The Mahabharata
 

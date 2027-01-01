@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08121f">
+  <title>Ithaca | The Odyssey Atlas</title>
+  <meta name="description" content="Explore Homer’s Odyssey in 24 illustrated episodes across all 24 Books. Follow Odysseus’s ten years at sea from Troy to Ithaca on an interactive Mediterranean map.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ithaca · The Odyssey">
+  <meta property="og:description" content="Ten years at sea, one shore called home—explore all 24 Books of Homer’s Odyssey with an interactive Mediterranean map, timeline, and character guide.">
+  <meta property="og:image" content="og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ithaca · The Odyssey">
+  <meta name="twitter:description" content="Explore Homer’s Odyssey in 24 illustrated episodes, an interactive Mediterranean sea map, timeline, and character guide.">
+  <meta name="twitter:image" content="og-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -28 56 56'%3E%3Ccircle r='27' fill='%2308121f'/%3E%3Ccircle r='21' fill='none' stroke='%23e2bd78' stroke-width='1.5'/%3E%3Cpath d='M0-22L4-4L22 0L4 4L0 22L-4 4L-22 0L-4-4Z' fill='%23e2bd78'/%3E%3Ccircle r='5' fill='%23c96a42'/%3E%3C/svg%3E">
+  <script>
+    const closingPage = location.hash.toLowerCase() === '#epilogue'
+    const isCover = !location.hash || closingPage
+    if (isCover) {
+      document.documentElement.classList.add('cover')
+      document.documentElement.classList.toggle('epilogue', closingPage)
+      const link = document.createElement('link')
+      link.rel = 'preload'
+      link.as = 'image'
+      link.href = closingPage ? 'epilogue.webp' : 'welcome.webp'
+      document.head.append(link)
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'preload'
+      link.as = 'image'
+      link.href = 'mediterranean.webp'
+      document.head.append(link)
+    }
+  </script>
+  <link rel="stylesheet" href="atlas.css?v=2">
+  <script defer src="journey.js?v=1"></script>
+  <script defer src="atlas.js?v=3"></script>
+</head>
+<body>
+  <header>
+    <div class="brand-cluster">
+      <a class="library-back" href="/" title="Back to Epics Library" aria-label="Back to Epics Library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M19 10l-3 2 3 2"/></svg>
+        <span>Epics</span>
+      </a>
+      <button class="wordmark" id="home" aria-label="Ithaca home">
+        <span class="helm" aria-hidden="true"></span>
+        <span>Ithaca</span>
+        <small>The Odyssey</small>
+      </button>
+    </div>
+    <nav aria-label="Explore">
+      <button id="routeTab" aria-current="page" title="Fit full sea chart"><i data-icon="map"></i>Sea Map</button>
+      <button id="timeline"><i data-icon="list"></i>24 Episodes</button>
+      <button id="characters"><i data-icon="people"></i>Cast</button>
+      <button id="about" aria-label="About Ithaca" title="About Ithaca"><i data-icon="info"></i></button>
+    </nav>
+  </header>
+  <main>
+    <a class="cover-library-back" href="/" title="Back to Epics Library" aria-label="Back to Epics Library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M19 10l-3 2 3 2"/></svg>
+      <span>Epics</span>
+    </a>
+    <div class="map-panel">
+      <div class="map-key">
+        <div id="compass" aria-hidden="true"></div>
+        <div class="legend"><span>Odysseus</span><span>Telemachus</span></div>
+      </div>
+      <section id="map" aria-label="Mediterranean sea map of the Odyssey" tabindex="0">
+        <div id="world">
+          <svg id="route" viewBox="0 0 1100 550" aria-hidden="true">
+            <path id="outbound" d="M924 178 Q882 145 822 138 C762 215 748 386 675 432 C588 486 498 492 415 470 Q378 392 364 315 L342 264 C398 286 462 308 488 308 C432 266 368 232 342 264 Q276 180 242 92 Q296 128 338 174 C246 138 156 108 82 88 C184 148 284 190 392 224 Q344 238 298 250 L282 315 C208 308 152 256 118 198 C242 204 422 184 565 198 Q562 262 522 315"/>
+            <path id="returning" d="M522 315 Q612 316 692 336 Q618 362 522 315"/>
+          </svg>
+          <div id="markers"></div>
+        </div>
+      </section>
+      <div id="tools">
+        <button aria-label="Zoom out" title="Zoom out" id="minus"><i data-icon="minus"></i></button>
+        <button aria-label="Full sea chart" title="Full sea chart" id="reset"><i data-icon="fit"></i></button>
+        <button aria-label="Zoom in" title="Zoom in" id="plus"><i data-icon="plus"></i></button>
+      </div>
+    </div>
+    <article aria-label="Episode">
+      <div class="episode-body">
+        <button aria-haspopup="dialog" id="art" aria-label="Enlarge painting"><img id="painting" alt="" fetchpriority="high"><i data-icon="expand"></i></button>
+        <div class="copy" aria-live="polite">
+          <div class="eyebrow" id="era"></div>
+          <h1 id="place"></h1>
+          <h2 id="title"></h2>
+          <p id="story"></p>
+          <div id="castRow"></div>
+        </div>
+      </div>
+      <div id="swipeHint" hidden aria-hidden="true"><i data-icon="up"></i><span>Swipe up for next episode</span></div>
+      <footer>
+        <div id="progress" role="slider" tabindex="0" aria-label="Voyage progress" aria-valuemin="1" aria-valuemax="24" aria-valuenow="1">
+          <div id="progressTrack">
+            <div id="progressFill"></div>
+            <div id="progressTicks" aria-hidden="true"></div>
+          </div>
+          <div id="progressTip" hidden aria-hidden="true"></div>
+        </div>
+        <button id="previous" aria-label="Previous episode" title="Previous episode"><i data-icon="prev"></i></button>
+        <button id="position" title="Open 24 episodes"></button>
+        <button id="resume" hidden></button>
+        <button id="next"></button>
+      </footer>
+    </article>
+  </main>
+  <dialog id="panel" closedby="any" aria-labelledby="panelTitle">
+    <div class="panel-top">
+      <button id="panelBack" aria-label="Go back"><i data-icon="prev"></i></button>
+      <h2 id="panelTitle"></h2>
+      <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <dialog id="paintingView" closedby="any" aria-label="Full painting">
+    <img id="fullPainting" alt="">
+    <button id="paintingPrev" class="gallery-nav" aria-label="Previous painting" title="Previous painting"><i data-icon="prev"></i></button>
+    <button id="paintingNext" class="gallery-nav" aria-label="Next painting" title="Next painting"><i data-icon="next"></i></button>
+    <div id="paintingCaption" aria-live="polite"></div>
+    <button id="closePainting" aria-label="Close painting" autofocus><i data-icon="close"></i></button>
+  </dialog>
+</body>
+</html>
