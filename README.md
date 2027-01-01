@@ -6,7 +6,7 @@ The server mounts `landing/` at the root, `dist/` at `/vanvas/`, `kurukshetra/` 
 
 ## Ithaca · The Odyssey
 
-Explore all 24 Books of Homer's *Odyssey* across 24 chronological episodes, a painted interactive Mediterranean & Mythic Sea map (`mediterranean.webp`), dual SVG sea routes (Odysseus's ten-year voyage and Telemachus's search), 27 character & monster profiles, a timeline with 4-act filters, and a 26-plate fullscreen viewer. Open [The Cyclops](http://127.0.0.1:8080/ithaca/#cyclops), [The Underworld](http://127.0.0.1:8080/ithaca/#underworld), or the [Epilogue](http://127.0.0.1:8080/ithaca/#epilogue) directly. See `ithaca/ART_PROMPTS.md` for the remaining oil-painting prompt manifest for Acts III–IV.
+Explore all 24 Books of Homer's *Odyssey* across 24 fully illustrated classical oil-painting episodes, a painted interactive Mediterranean & Mythic Sea map (`mediterranean.webp`), dual SVG sea routes (Odysseus's ten-year voyage and Telemachus's search), 27 character & monster profiles, a timeline with 4-act filters, and a 26-painting fullscreen viewer. Open [The Cyclops](http://127.0.0.1:8080/ithaca/#cyclops), [The Great Bow](http://127.0.0.1:8080/ithaca/#bow), or the [Epilogue](http://127.0.0.1:8080/ithaca/#epilogue) directly.
 
 ## Kurukshetra · The Mahabharata
 

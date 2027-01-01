@@ -287,12 +287,12 @@ $('minus').onclick = () => zoom(1 / 1.4)
 $('reset').onclick = () => fit(true)
 new ResizeObserver(() => fit(false)).observe(map)
 
-// Verified painted face crops from our classical oil paintings (matching Vanvas's portrait technique)
+// Verified painted face crops from all 26 classical oil paintings (matching Vanvas's portrait technique)
 const portraits = {
   Odysseus: ['welcome', .390, .355, 6.2],
   Penelope: ['shroud', .338, .335, 6.0],
-  Telemachus: ['shroud', .832, .565, 10.5],
-  Athena: ['shroud', .892, .565, 10.5],
+  Telemachus: ['orchard', .782, .355, 7.2],
+  Athena: ['mist', .614, .240, 6.8],
   Polyphemus: ['cyclops', .802, .290, 6.4],
   Circe: ['circe', .685, .315, 7.2],
   Tiresias: ['underworld', .642, .265, 7.2],
@@ -300,10 +300,21 @@ const portraits = {
   Achilles: ['underworld', .762, .225, 7.8],
   Sirens: ['sirens', .845, .440, 7.0],
   Scylla: ['scylla', .420, .240, 5.4],
-  Antinous: ['ismarus', .642, .410, 7.8]
+  Antinous: ['ismarus', .642, .410, 7.8],
+  Calypso: ['calypso', .756, .275, 7.2],
+  Hermes: ['calypso', .342, .120, 7.6],
+  Menelaus: ['sparta', .784, .415, 7.6],
+  Ino: ['storm', .690, .235, 7.4],
+  Demodocus: ['scheria', .262, .425, 7.4],
+  Nausicaa: ['scheria', .466, .455, 9.2],
+  Alcinous: ['scheria', .696, .358, 9.5],
+  Eumaeus: ['reunion', .712, .315, 8.0],
+  Argos: ['argos', .355, .675, 5.8],
+  Eurycleia: ['scar', .338, .305, 6.4],
+  Laertes: ['orchard', .418, .445, 7.0]
 }
 
-// Greek bronze coin medallions (5 cols x 3 rows in medallions.webp) for Olympians & Act III–IV cast
+// Greek bronze coin medallions (5 cols x 3 rows in medallions.webp) for unseen cosmic Olympians (Poseidon, Zeus, Helios, Aeolus)
 const medallionNames = [
   'Poseidon', 'Zeus', 'Hermes', 'Helios', 'Ino',
   'Calypso', 'Aeolus', 'Nausicaa', 'Alcinous', 'Menelaus',
@@ -339,7 +350,10 @@ const focusPoints = {
   welcome: [44, 34], epilogue: [56, 36],
   ismarus: [55, 42], lotus: [40, 38], cyclops: [58, 32], winds: [48, 36],
   giants: [50, 34], circe: [50, 30], underworld: [56, 28], sirens: [48, 32],
-  scylla: [44, 28], thrinacia: [52, 42], shroud: [42, 30]
+  scylla: [44, 28], thrinacia: [52, 42], calypso: [52, 34], shroud: [42, 30],
+  sparta: [52, 36], storm: [54, 36], scheria: [48, 40], mist: [52, 30],
+  reunion: [48, 32], argos: [46, 38], scar: [44, 34], bow: [44, 34],
+  hall: [46, 32], bed: [58, 34], orchard: [44, 34], peace: [52, 32]
 }
 
 // Chapter boundary ticks on interactive progress rail
