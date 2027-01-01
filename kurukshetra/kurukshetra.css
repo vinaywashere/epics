@@ -5,11 +5,8 @@
 @font-face { font-family: Cinzel; src: url(/vanvas/cinzel-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
 /*
- * Desktop reference canvas calibrated to 1920 x 1080 (16:9 Full HD).
- * At 1920x1080 -> 1rem = 16px.
- * On laptops with 125%-150% OS display scaling (e.g. 1536x864 or 1280x720 CSS px),
- * root sizing scales down proportionally so the 1920x1080 layout fits cleanly without looking zoomed in.
- * On 2K/4K displays (2560x1440, 3840x2160), it scales up smoothly while preserving exact proportions.
+ * Desktop typography aligned with Vanvas and Ithaca (100% / 16px root with fluid clamp() scaling).
+ * Mobile (<=960px) retains its dedicated responsive rules below untouched.
  */
 :root {
   --obsidian: #0d0a0c;
@@ -29,16 +26,16 @@
   --body: DM, system-ui, -apple-system, sans-serif;
   --serif: Cormorant, Georgia, serif;
   --display: Cinzel, Georgia, serif;
-  --header: 3.625rem; /* 58px at 1920x1080 */
-  --pad: clamp(1.15rem, 2vw, 2.5rem); /* ~38px at 1920x1080 */
-  --dialogue-col: clamp(19.5rem, 26.5vw, 34rem); /* ~508px at 1920x1080 -> 73.5% right stage */
+  --header: 3.625rem;
+  --pad: clamp(1.15rem, 2vw, 2.5rem);
+  --dialogue-col: clamp(19.5rem, 26.5vw, 34rem);
   --radius: 0.625rem;
 
   color-scheme: dark;
   background: var(--obsidian);
   color: var(--parchment);
   font-family: var(--body);
-  font-size: clamp(12.25px, min(0.8333vw, 1.4815dvh), 24px);
+  font-size: 100%;
   line-height: 1.5;
 }
 
@@ -1372,6 +1369,293 @@ dialog::backdrop {
 .lightbox-nav--prev { left: 1.25rem; }
 .lightbox-nav--next { right: 1.25rem; }
 .lightbox-close:hover, .lightbox-nav:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+/* ==================== Desktop Typography Alignment (>= 961px, matches Vanvas & Ithaca) ==================== */
+@media (min-width: 961px) {
+  :root {
+    --header: clamp(4rem, 7.2dvh, 4.875rem);
+    --pad: clamp(1.5rem, 2.5vw, 3.25rem);
+    --dialogue-col: clamp(20.5rem, 27.5vw, 35rem);
+  }
+
+  /* Header */
+  .library-back {
+    padding: 0.38rem 0.78rem;
+    font-size: 0.75rem;
+  }
+  .chakra-emblem {
+    width: clamp(2.25rem, 2.7vw, 2.8rem);
+    height: clamp(2.25rem, 2.7vw, 2.8rem);
+  }
+  .wordmark-title {
+    font-size: clamp(1.45rem, 0.6rem + 1.55vw, 2.15rem);
+  }
+  .wordmark small {
+    font-size: clamp(0.78rem, 0.4rem + 0.55vw, 0.98rem);
+  }
+  .nav-btn {
+    font-size: 0.95rem;
+  }
+
+  /* Shared editorial labels & buttons */
+  .eyebrow, .kicker {
+    font-size: 0.76rem;
+  }
+  .source-pill {
+    padding: 0.24rem 0.72rem;
+    font-size: 0.7rem;
+  }
+  .btn-primary, .btn-ghost {
+    font-size: 0.95rem;
+  }
+
+  /* Welcome cover & prelude drawer */
+  .cover-library-pill {
+    font-size: 0.76rem;
+  }
+  .cover-intro h1 {
+    font-size: clamp(3rem, min(1rem + 4.4vw, 8.6dvh), 6rem);
+    line-height: 1;
+  }
+  .cover-subtitle {
+    font-size: clamp(1.5rem, min(0.5rem + 1.9vw, 3.8dvh), 2.75rem);
+  }
+  .cover-lead, .epilogue-lead {
+    font-size: clamp(1.05rem, min(0.5rem + 0.9vw, 2.15dvh), 1.35rem);
+    line-height: 1.5;
+  }
+  .cover-stats dt {
+    font-size: clamp(1.35rem, 0.65rem + 0.8vw, 1.7rem);
+  }
+  .cover-stats dd {
+    font-size: 0.76rem;
+  }
+  .btn-primary--hero {
+    padding: 0.9rem 1.85rem;
+    font-size: clamp(1rem, 0.55rem + 0.55vw, 1.25rem);
+  }
+  .prelude-deck {
+    width: min(36rem, calc(100vw - 2.5rem));
+  }
+  .prelude-counter { font-size: 0.84rem; }
+  .prelude-tab strong { font-size: 0.9rem; }
+  .prelude-tab span { font-size: 0.72rem; }
+  .prelude-era { font-size: 0.76rem; }
+  .prelude-card h2 { font-size: 1.75rem; }
+  .prelude-card p { font-size: 1.02rem; line-height: 1.58; }
+  .prelude-step-btn { font-size: 0.9rem; }
+
+  /* Left column: dramatic character dialogue */
+  .dialogue-head {
+    padding: 1.05rem 1.4rem 0.9rem;
+  }
+  .vyuha-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.62rem;
+  }
+  .vyuha-glyph {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .scene-context {
+    font-size: clamp(1.12rem, 0.55rem + 0.65vw, 1.38rem);
+    line-height: 1.25;
+  }
+  .dharma-note {
+    font-size: 0.72rem;
+  }
+  .dialogue-scroll {
+    padding: 0.95rem 1.4rem;
+    gap: 0.78rem;
+  }
+  .dialogue-turn {
+    padding: 0.78rem 1rem;
+    gap: 0.34rem;
+  }
+  .speaker-btn {
+    font-size: 0.8rem;
+  }
+  .speaker-badge, .avatar-dot {
+    width: 1.95rem;
+    height: 1.95rem;
+    font-size: 0.72rem;
+  }
+  .dialogue-turn .has-portrait,
+  .person-chip .has-portrait {
+    width: 2rem;
+    height: 2rem;
+  }
+  .speaker-faction {
+    font-size: 0.68rem;
+  }
+  .dialogue-line {
+    font-size: clamp(1.14rem, 0.58rem + 0.64vw, 1.36rem);
+    line-height: 1.44;
+  }
+  .attrition-label {
+    font-size: 0.7rem;
+  }
+  .dialogue-replay {
+    font-size: 0.78rem;
+    padding: 0.32rem 0.72rem;
+  }
+
+  /* Right column: painting stage + daily chronicle copy + active cast */
+  .art-scrim {
+    background: linear-gradient(0deg, var(--obsidian) 2px, rgba(13, 10, 12, 0.56) 14%, transparent 32%);
+  }
+  .copy-block {
+    margin-top: -1.4rem;
+    padding: 0 var(--pad) clamp(1rem, 2.2dvh, 1.85rem);
+    gap: clamp(0.55rem, 1.1dvh, 0.9rem);
+  }
+  #dayTitle {
+    font-size: clamp(2.5rem, min(1rem + 3.1vw, 6.4dvh), 4.65rem);
+    line-height: 1.02;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  }
+  #dayGist {
+    font-size: clamp(1.04rem, min(0.5rem + 0.9vw, 2.15dvh), 1.34rem);
+    line-height: 1.52;
+  }
+  .cast-label {
+    font-size: 0.74rem;
+  }
+  .cast-row {
+    gap: 0.55rem 0.7rem;
+  }
+  .person-chip {
+    font-size: clamp(0.88rem, 0.5rem + 0.48vw, 1.04rem);
+    padding: 0.24rem 0.85rem 0.24rem 0.28rem;
+    gap: 0.5rem;
+  }
+
+  /* Bottom scrubber ribbon */
+  .day-footer {
+    padding: clamp(0.55rem, 1.25dvh, 1rem) var(--pad);
+  }
+  .footer-phase {
+    font-size: clamp(0.8rem, 0.45rem + 0.42vw, 0.94rem);
+  }
+  .ctrl-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .position-btn {
+    font-size: 0.92rem;
+  }
+  .next-btn {
+    font-size: 0.96rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.35rem;
+  }
+  #progressTip {
+    font-size: 0.82rem;
+  }
+
+  /* Epilogue */
+  .epilogue-header h1 {
+    font-size: clamp(2.8rem, min(1rem + 4vw, 7.6dvh), 5.6rem);
+    line-height: 1.02;
+  }
+  .epilogue-panel h2 {
+    font-size: clamp(1.7rem, 0.8rem + 1.1vw, 2.2rem);
+  }
+  .epilogue-item h3 {
+    font-size: 1.08rem;
+  }
+  .epilogue-item .item-meta {
+    font-size: 0.74rem;
+  }
+  .epilogue-item p {
+    font-size: 0.98rem;
+    line-height: 1.58;
+  }
+  .epilogue-quote {
+    font-size: clamp(1.25rem, 0.65rem + 0.75vw, 1.55rem);
+  }
+
+  /* Drawers & cinema lightbox */
+  .drawer-dialog {
+    width: min(38rem, 94vw);
+  }
+  .panel-top h1 {
+    font-size: 2rem;
+  }
+  .drawer-search {
+    font-size: 1rem;
+  }
+  .phase-heading h2 {
+    font-size: 1.45rem;
+  }
+  .phase-heading span {
+    font-size: 0.76rem;
+  }
+  .timeline-meta small {
+    font-size: 0.74rem;
+  }
+  .timeline-meta strong {
+    font-size: 1.28rem;
+  }
+  .timeline-meta span {
+    font-size: 0.86rem;
+  }
+  .filter-pill {
+    font-size: 0.82rem;
+  }
+  .cast-card-text strong {
+    font-size: 0.98rem;
+  }
+  .cast-card-text span {
+    font-size: 0.8rem;
+  }
+  .profile-vow {
+    font-size: 1.18rem;
+  }
+  .lightbox-caption {
+    font-size: clamp(1.25rem, 0.7rem + 0.9vw, 1.6rem);
+  }
+  .lightbox-caption small {
+    font-size: 0.78rem;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+  :root {
+    --pad: 1.35rem;
+  }
+  .wordmark-title { font-size: 1.4rem; }
+  .wordmark small {
+    font-size: 0.76rem;
+    letter-spacing: 0.11em;
+    padding-left: 0.65rem;
+  }
+  .primary-nav { gap: 1.15rem; }
+  .nav-btn { font-size: 0.88rem; }
+  .nav-btn--icon { padding-left: 0.85rem; }
+}
+
+@media (min-width: 961px) and (max-height: 760px) {
+  :root {
+    --header: 3.75rem;
+  }
+  .copy-block {
+    margin-top: -1rem;
+    padding-bottom: 0.85rem;
+    gap: 0.45rem;
+  }
+  .day-footer {
+    padding-block: 0.48rem;
+  }
+  .ctrl-btn {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .next-btn {
+    min-height: 2.4rem;
+    padding: 0.48rem 1.15rem;
+  }
+}
 
 /* ==================== Tablet & Mobile Responsive (<= 960px & <= 640px) ==================== */
 @media (max-width: 960px) {
