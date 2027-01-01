@@ -294,11 +294,11 @@ function locationName(row) { return places[row.place][0] }
 const focusPoints = {
   welcome: [44, 34], epilogue: [56, 36],
   ismarus: [55, 42], lotus: [32, 25], cyclops: [55, 0], winds: [48, 36],
-  giants: [50, 34], circe: [48, 10], underworld: [56, 28], sirens: [45, 0],
-  scylla: [44, 28], thrinacia: [52, 42], calypso: [52, 34], shroud: [42, 30],
-  sparta: [52, 36], storm: [54, 16], scheria: [48, 40], mist: [42, 8],
-  reunion: [48, 32], argos: [46, 38], scar: [50, 8], bow: [44, 34],
-  hall: [46, 32], bed: [43, 12], orchard: [44, 34], peace: [52, 32]
+  giants: [50, 34], circe: [48, 10], underworld: [56, 3], sirens: [45, 0],
+  scylla: [44, 28], thrinacia: [52, 42], calypso: [52, 6], shroud: [42, 6],
+  sparta: [52, 36], storm: [54, 16], scheria: [48, 10], mist: [42, 8],
+  reunion: [48, 5], argos: [46, 8], scar: [50, 0], bow: [44, 12],
+  hall: [46, 5], bed: [43, 12], orchard: [44, 8], peace: [52, 0]
 }
 
 // Chapter boundary ticks on interactive progress rail
