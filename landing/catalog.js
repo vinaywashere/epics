@@ -19,7 +19,7 @@ window.EPICS_LIBRARY = {
     {
       id: 'vanvas',
       title: 'Vanvas',
-      subtitle: 'The Ramayana Atlas',
+      subtitle: 'The Ramayana',
       tagline: 'Fourteen years, one promise.',
       meta: '52 Episodes · Interactive Map',
       href: '/vanvas/',
