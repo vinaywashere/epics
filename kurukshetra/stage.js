@@ -468,6 +468,7 @@
   /* ==================== 6. Native Modal Drawers ==================== */
   function openDrawer(title, renderFn, pushHistory = false) {
     if (!pushHistory) drawerHistory = [];
+    panelDialog.removeAttribute('data-mode');
     panelTitle.textContent = title;
     panelBack.hidden = drawerHistory.length === 0;
     renderFn();
@@ -642,17 +643,38 @@
     if (current < 0 || current >= DATA.days.length) return;
     const day = DATA.days[current];
     const tac = DAY_TACTICAL[current] || DAY_TACTICAL[0];
+    const pPct = ((tac.p / 18) * 100).toFixed(1);
+    const kPct = ((tac.k / 18) * 100).toFixed(1);
+    const surviveLabel =
+      day.day === 18
+        ? '11 survivors'
+        : `${(tac.p + tac.k).toFixed(1)} of 18 divisions left`;
     openDrawer(`Voices of Day ${day.day}`, () => {
+      panelDialog.dataset.mode = 'dialogue';
       panelContent.innerHTML = `
-        <div class="tactical-strip">
-          <div class="vyuha-glyph">${vyuhaSvg(tac.glyph)}</div>
-          <div class="tactical-meta">
-            <span class="kicker">${escapeHtml(day.parva)} · ${escapeHtml(day.vyuha)}</span>
-            <p class="scene-context">${escapeHtml(day.sceneContext)}</p>
-            <div class="dharma-note${tac.broken ? ' is-broken' : ''}">${escapeHtml(tac.code)}</div>
+        <div class="mobile-dialogue-head">
+          <div class="tactical-strip">
+            <div class="vyuha-glyph">${vyuhaSvg(tac.glyph)}</div>
+            <div class="tactical-meta">
+              <span class="kicker">${escapeHtml(day.parva)} · ${escapeHtml(day.vyuha)}</span>
+              <p class="scene-context">${escapeHtml(day.sceneContext)}</p>
+              <div class="dharma-note${tac.broken ? ' is-broken' : ''}">${escapeHtml(tac.code)}</div>
+            </div>
           </div>
         </div>
-        <div id="mobileDialogueBody" style="display:flex;flex-direction:column;gap:14px"></div>
+        <div id="mobileDialogueBody" class="mobile-dialogue-list"></div>
+        <div class="mobile-dialogue-foot">
+          <div class="attrition-meter" title="Remaining active forces across 18 Akshauhinis">
+            <div class="attrition-label">
+              <span>Commander · ${escapeHtml(day.commander)}</span>
+              <span>${escapeHtml(surviveLabel)}</span>
+            </div>
+            <div class="attrition-bar" aria-hidden="true">
+              <span class="attrition-p" style="width:${pPct}%"></span>
+              <span class="attrition-k" style="width:${kPct}%"></span>
+            </div>
+          </div>
+        </div>
       `;
       renderDialogueList(day, $('mobileDialogueBody'));
     });
